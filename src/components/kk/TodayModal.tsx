@@ -17,11 +17,11 @@ export default function TodayModal({ visible, locale, onClose }: { visible: bool
     <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
       <Pressable onPress={onClose} style={{ flex: 1, backgroundColor: 'rgba(1,10,24,0.75)', alignItems: 'center', justifyContent: 'center', padding: s(22) }}>
         <Pressable onPress={() => {}} style={{ width: '100%', maxWidth: s(420) }}>
-          <KCard style={{ padding: s(20), alignItems: 'center' }}>
-            <KText style={{ fontFamily: fonts.heavy, fontSize: s(16), letterSpacing: 1, color: kk.yellow, textTransform: 'uppercase' }}>{t.todayLabel}</KText>
-            <KText style={{ fontFamily: fonts.condHeavyItalic, fontSize: s(64), lineHeight: s(68), color: kk.white, marginTop: s(4) }}>{fact.year}</KText>
-            <KText style={{ fontFamily: fonts.condHeavyItalic, fontSize: s(27), lineHeight: s(30), color: kk.yellow, textAlign: 'center', marginTop: s(2) }}>{pickText(fact.title, locale)}</KText>
-            <KText style={{ fontFamily: fonts.semi, fontSize: s(18), lineHeight: s(24), color: '#D3E0F2', textAlign: 'center', marginTop: s(12), marginBottom: s(18) }}>{pickText(fact.text, locale)}</KText>
+          <KCard cream style={{ padding: s(20), alignItems: 'center' }}>
+            <KText style={{ fontFamily: fonts.heavy, fontSize: s(16), letterSpacing: 1, color: kk.inkAccent, textTransform: 'uppercase' }}>{t.todayLabel}</KText>
+            <KText style={{ fontFamily: fonts.condHeavyItalic, fontSize: s(64), lineHeight: s(68), color: kk.ink, marginTop: s(4) }}>{fact.year}</KText>
+            <KText style={{ fontFamily: fonts.condHeavyItalic, fontSize: s(27), lineHeight: s(30), color: kk.inkAccent, textAlign: 'center', marginTop: s(2) }}>{pickText(fact.title, locale)}</KText>
+            <KText style={{ fontFamily: fonts.semi, fontSize: s(18), lineHeight: s(24), color: kk.inkSoft, textAlign: 'center', marginTop: s(12), marginBottom: s(18) }}>{pickText(fact.text, locale)}</KText>
             <View style={{ alignSelf: 'stretch' }}><YellowButton label={t.close} onPress={onClose} /></View>
           </KCard>
         </Pressable>

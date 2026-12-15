@@ -262,24 +262,24 @@ export default function DuelScreen({ locale, uid, registered, onBack, onTabPress
       <View style={{ width: s(40) }} />
     </View>
   );
-  const label = (text: string) => <KText style={{ marginHorizontal: s(17), marginTop: s(14), marginBottom: s(6), fontFamily: fonts.condHeavy, fontSize: s(17), letterSpacing: 0.8, color: '#A9C4E4' }}>{text}</KText>;
+  const label = (text: string) => <KText style={{ marginHorizontal: s(17), marginTop: s(14), marginBottom: s(6), fontFamily: fonts.condHeavy, fontSize: s(17), letterSpacing: 0.8, color: kk.inkSoft }}>{text}</KText>;
   const chip = (key: string, text: string, on: boolean, onPress: () => void, flex = true) => (
-    <Pressable key={key} onPress={onPress} accessibilityRole="button" style={{ flex: flex ? 1 : undefined, minHeight: s(42), paddingHorizontal: s(8), borderRadius: s(21), alignItems: 'center', justifyContent: 'center', marginHorizontal: s(3), marginBottom: s(6), backgroundColor: on ? kk.yellowTop : 'rgba(10,45,86,0.9)', borderWidth: 1, borderColor: on ? 'rgba(255,240,150,0.7)' : 'rgba(96,150,215,0.45)' }}>
-      <KText numberOfLines={1} style={{ fontFamily: fonts.condHeavyItalic, fontSize: s(19), color: on ? kk.navyText : kk.white }}>{text}</KText>
+    <Pressable key={key} onPress={onPress} accessibilityRole="button" style={{ flex: flex ? 1 : undefined, minHeight: s(42), paddingHorizontal: s(8), borderRadius: s(21), alignItems: 'center', justifyContent: 'center', marginHorizontal: s(3), marginBottom: s(6), backgroundColor: on ? kk.yellowTop : 'rgba(255,250,233,0.95)', borderWidth: 1, borderColor: on ? 'rgba(255,240,150,0.7)' : kk.creamBorder }}>
+      <KText numberOfLines={1} style={{ fontFamily: fonts.condHeavyItalic, fontSize: s(19), color: on ? kk.navyText : kk.ink }}>{text}</KText>
     </Pressable>
   );
-  const inputStyle = { height: s(44), borderRadius: s(14), borderWidth: 1, borderColor: 'rgba(96,150,215,0.45)', backgroundColor: 'rgba(4,28,60,0.8)', paddingHorizontal: s(14), color: kk.white, fontFamily: fonts.semi, fontSize: s(16) } as const;
+  const inputStyle = { height: s(44), borderRadius: s(14), borderWidth: 1, borderColor: kk.creamBorder, backgroundColor: '#FFFDF4', paddingHorizontal: s(14), color: kk.ink, fontFamily: fonts.semi, fontSize: s(16) } as const;
   const modeName = (m: QuizMode) => MODES.find((x) => x.mode === m)?.name ?? m;
   const modeIcon = (m: QuizMode) => MODES.find((x) => x.mode === m)?.icon ?? '⚽';
 
   const messageBox = message ? (
-    <KText accessibilityRole="alert" style={{ marginHorizontal: s(17), marginTop: s(10), fontFamily: fonts.bold, fontSize: s(14.5), lineHeight: s(19), color: '#FFB3A8' }}>{message}</KText>
+    <KText accessibilityRole="alert" style={{ marginHorizontal: s(17), marginTop: s(10), fontFamily: fonts.bold, fontSize: s(14.5), lineHeight: s(19), color: '#B3261E' }}>{message}</KText>
   ) : null;
 
   const guestCard = (
-    <KCard style={{ marginHorizontal: s(15), marginTop: s(12), padding: s(13), borderColor: 'rgba(255,210,31,0.6)' }}>
-      <KText style={{ fontFamily: fonts.heavy, fontSize: s(17), color: kk.yellow }}>{c.guestTitle}</KText>
-      <KText style={{ marginTop: s(4), fontFamily: fonts.semi, fontSize: s(14.5), lineHeight: s(19), color: '#D3E0F2' }}>{c.guestText}</KText>
+    <KCard cream style={{ marginHorizontal: s(15), marginTop: s(12), padding: s(13), borderColor: 'rgba(200,130,0,0.75)' }}>
+      <KText style={{ fontFamily: fonts.heavy, fontSize: s(17), color: kk.inkAccent }}>{c.guestTitle}</KText>
+      <KText style={{ marginTop: s(4), fontFamily: fonts.semi, fontSize: s(14.5), lineHeight: s(19), color: kk.inkSoft }}>{c.guestText}</KText>
       <Pressable onPress={() => onTabPress('profile')} accessibilityRole="button" style={{ marginTop: s(10), height: s(40), borderRadius: s(20), alignItems: 'center', justifyContent: 'center', backgroundColor: kk.yellowTop }}>
         <KText style={{ fontFamily: fonts.condHeavyItalic, fontSize: s(20), color: kk.navyText }}>{c.guestButton}</KText>
       </Pressable>
@@ -294,34 +294,34 @@ export default function DuelScreen({ locale, uid, registered, onBack, onTabPress
     const theirScore = iAmChallenger ? duel.opponentResult : duel.challengerResult;
     const openCode = duel.status === 'open';
     const title = openCode ? (duel.pool === 'random' ? c.openRandom : c.openCode) : `${c.vs} ${other ?? '—'}`;
-    const color = outcome === 'win' ? '#7BE86D' : outcome === 'loss' ? '#FF8A80' : kk.yellow;
+    const color = outcome === 'win' ? '#1F7A2E' : outcome === 'loss' ? '#B3261E' : kk.inkAccent;
     const canPlay = bucket === 'toPlay' || bucket === 'inProgress';
     return (
       <Pressable key={duel.id} disabled={!canPlay || busy || !registered} onPress={() => (bucket === 'toPlay' ? confirmAndRespond(duel.id) : void respond(duel.id))} accessibilityRole={canPlay ? 'button' : undefined}>
-        <KCard style={{ marginHorizontal: s(15), marginBottom: s(8), padding: s(11), borderColor: canPlay ? 'rgba(255,210,31,0.55)' : kk.cardBorder }}>
+        <KCard cream style={{ marginHorizontal: s(15), marginBottom: s(8), padding: s(11), borderColor: canPlay ? 'rgba(200,130,0,0.75)' : kk.creamBorder }}>
           <View style={{ flexDirection: 'row', alignItems: 'center' }}>
             <KText style={{ fontSize: s(24), marginRight: s(8) }}>{modeIcon(duel.mode)}</KText>
             <View style={{ flex: 1 }}>
-              <KText numberOfLines={1} style={{ fontFamily: fonts.bold, fontSize: s(16.5), color: kk.white }}>{canPlay ? `${c.from} ${duel.challengerNick}` : title}</KText>
-              <KText numberOfLines={1} style={{ fontFamily: fonts.semi, fontSize: s(13.5), color: '#8FB0D6' }}>{modeName(duel.mode)} · {c.stake} {duel.stake} XP{bucket === 'toPlay' || bucket === 'waiting' ? ` · ${c.left} ${remaining(duel.expiresAt - now)}` : ''}</KText>
+              <KText numberOfLines={1} style={{ fontFamily: fonts.bold, fontSize: s(16.5), color: kk.ink }}>{canPlay ? `${c.from} ${duel.challengerNick}` : title}</KText>
+              <KText numberOfLines={1} style={{ fontFamily: fonts.semi, fontSize: s(13.5), color: kk.inkSoft }}>{modeName(duel.mode)} · {c.stake} {duel.stake} XP{bucket === 'toPlay' || bucket === 'waiting' ? ` · ${c.left} ${remaining(duel.expiresAt - now)}` : ''}</KText>
             </View>
             {bucket === 'finished' && outcome ? (
               <View style={{ alignItems: 'flex-end' }}>
                 <KText style={{ fontFamily: fonts.heavy, fontSize: s(15), color }}>{outcome === 'win' ? c.win : outcome === 'loss' ? c.loss : c.draw}</KText>
                 {myScore && theirScore ? (
                   <>
-                    <KText style={{ fontFamily: fonts.bold, fontSize: s(14), color: '#D3E0F2' }}>{myScore.correct} - {theirScore.correct}</KText>
-                    <KText style={{ fontFamily: fonts.semi, fontSize: s(12.5), color: '#8FB0D6' }}>{myScore.points} - {theirScore.points} {c.pts}</KText>
+                    <KText style={{ fontFamily: fonts.bold, fontSize: s(14), color: kk.inkSoft }}>{myScore.correct} - {theirScore.correct}</KText>
+                    <KText style={{ fontFamily: fonts.semi, fontSize: s(12.5), color: kk.inkSoft }}>{myScore.points} - {theirScore.points} {c.pts}</KText>
                   </>
                 ) : null}
               </View>
-            ) : bucket === 'expired' ? <KText style={{ fontFamily: fonts.heavy, fontSize: s(14), color: '#8FB0D6' }}>{c.voidTag}</KText>
-              : bucket === 'toPlay' ? <KText style={{ fontFamily: fonts.condHeavyItalic, fontSize: s(22), color: kk.yellow }}>{c.playNow}</KText>
-              : bucket === 'inProgress' ? <KText style={{ fontFamily: fonts.heavy, fontSize: s(12.5), color: '#FFB3A8' }}>{c.inProgress}</KText> : null}
+            ) : bucket === 'expired' ? <KText style={{ fontFamily: fonts.heavy, fontSize: s(14), color: kk.inkSoft }}>{c.voidTag}</KText>
+              : bucket === 'toPlay' ? <KText style={{ fontFamily: fonts.condHeavyItalic, fontSize: s(22), color: kk.inkAccent }}>{c.playNow}</KText>
+              : bucket === 'inProgress' ? <KText style={{ fontFamily: fonts.heavy, fontSize: s(12.5), color: '#B3261E' }}>{c.inProgress}</KText> : null}
           </View>
           {openCode && iAmChallenger ? (
             <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: s(8) }}>
-              <KText style={{ flex: 1, fontFamily: fonts.condHeavy, fontSize: s(26), letterSpacing: 3, color: kk.yellow }}>{duel.id}</KText>
+              <KText style={{ flex: 1, fontFamily: fonts.condHeavy, fontSize: s(26), letterSpacing: 3, color: kk.inkAccent }}>{duel.id}</KText>
               <Pressable onPress={() => share(duel.id)} accessibilityRole="button" style={{ height: s(34), paddingHorizontal: s(16), borderRadius: s(17), alignItems: 'center', justifyContent: 'center', backgroundColor: kk.yellowTop }}>
                 <KText style={{ fontFamily: fonts.condHeavyItalic, fontSize: s(18), color: kk.navyText }}>{c.share}</KText>
               </Pressable>
@@ -360,24 +360,24 @@ export default function DuelScreen({ locale, uid, registered, onBack, onTabPress
         {oppType === 'user' ? (
           <View style={{ marginHorizontal: s(15), marginTop: s(4) }}>
             {picked ? (
-              <KCard style={{ padding: s(11), flexDirection: 'row', alignItems: 'center' }}>
-                <KText numberOfLines={1} style={{ flex: 1, fontFamily: fonts.bold, fontSize: s(17), color: kk.white }}>{c.chosen} {flag(picked.countryCode)} {picked.nickname}</KText>
-                <Pressable onPress={() => { setPicked(null); setSearch(''); }} hitSlop={8}><KText style={{ fontFamily: fonts.heavy, fontSize: s(18), color: '#55B8FF' }}>✕</KText></Pressable>
+              <KCard cream style={{ padding: s(11), flexDirection: 'row', alignItems: 'center' }}>
+                <KText numberOfLines={1} style={{ flex: 1, fontFamily: fonts.bold, fontSize: s(17), color: kk.ink }}>{c.chosen} {flag(picked.countryCode)} {picked.nickname}</KText>
+                <Pressable onPress={() => { setPicked(null); setSearch(''); }} hitSlop={8}><KText style={{ fontFamily: fonts.heavy, fontSize: s(18), color: kk.inkLink }}>✕</KText></Pressable>
               </KCard>
             ) : (
               <>
-                <TextInput value={search} onChangeText={setSearch} placeholder={c.nickHint} placeholderTextColor="#7186A1" autoCapitalize="none" autoCorrect={false} style={inputStyle} />
-                {hits && hits.length === 0 ? <KText style={{ marginTop: s(8), fontFamily: fonts.semi, fontSize: s(14), color: '#8FB0D6' }}>{c.noHits}</KText> : null}
+                <TextInput value={search} onChangeText={setSearch} placeholder={c.nickHint} placeholderTextColor="#8A7B55" autoCapitalize="none" autoCorrect={false} style={inputStyle} />
+                {hits && hits.length === 0 ? <KText style={{ marginTop: s(8), fontFamily: fonts.semi, fontSize: s(14), color: kk.inkSoft }}>{c.noHits}</KText> : null}
                 {(hits ?? []).map((hit) => (
-                  <Pressable key={hit.uid} onPress={() => { setPicked(hit); setHits(null); }} accessibilityRole="button" style={{ minHeight: s(42), flexDirection: 'row', alignItems: 'center', borderBottomWidth: 1, borderBottomColor: 'rgba(120,170,230,0.16)' }}>
-                    <KText numberOfLines={1} style={{ flex: 1, fontFamily: fonts.bold, fontSize: s(16), color: kk.white }}>{flag(hit.countryCode)} {hit.nickname}</KText>
+                  <Pressable key={hit.uid} onPress={() => { setPicked(hit); setHits(null); }} accessibilityRole="button" style={{ minHeight: s(42), flexDirection: 'row', alignItems: 'center', borderBottomWidth: 1, borderBottomColor: 'rgba(120,80,20,0.25)' }}>
+                    <KText numberOfLines={1} style={{ flex: 1, fontFamily: fonts.bold, fontSize: s(16), color: kk.ink }}>{flag(hit.countryCode)} {hit.nickname}</KText>
                   </Pressable>
                 ))}
               </>
             )}
           </View>
         ) : null}
-        <KText style={{ marginHorizontal: s(17), marginTop: s(12), fontFamily: fonts.semi, fontSize: s(14), lineHeight: s(19), color: '#8FB0D6' }}>{c.startNote}</KText>
+        <KText style={{ marginHorizontal: s(17), marginTop: s(12), fontFamily: fonts.semi, fontSize: s(14), lineHeight: s(19), color: kk.inkSoft }}>{c.startNote}</KText>
         {messageBox}
         <View style={{ marginHorizontal: s(15), marginTop: s(12), marginBottom: s(8) }}><YellowButton label={c.start} onPress={startCreate} /></View>
       </KKScreen>
@@ -390,20 +390,20 @@ export default function DuelScreen({ locale, uid, registered, onBack, onTabPress
         {header(c.join, () => { setView('hub'); setMessage(''); setPreview(null); })}
         {label(c.codeLabel)}
         <View style={{ marginHorizontal: s(15) }}>
-          <TextInput value={codeText} onChangeText={(v) => { setCodeText(normalizeDuelCode(v).slice(0, 8)); setPreview(null); }} placeholder="ABCD2345" placeholderTextColor="#7186A1" autoCapitalize="characters" autoCorrect={false} maxLength={8} style={[inputStyle, { letterSpacing: 4, fontSize: s(20), textAlign: 'center' }]} />
+          <TextInput value={codeText} onChangeText={(v) => { setCodeText(normalizeDuelCode(v).slice(0, 8)); setPreview(null); }} placeholder="ABCD2345" placeholderTextColor="#8A7B55" autoCapitalize="characters" autoCorrect={false} maxLength={8} style={[inputStyle, { letterSpacing: 4, fontSize: s(20), textAlign: 'center' }]} />
         </View>
         <View style={{ marginHorizontal: s(15), marginTop: s(12) }}>
-          {busy ? <ActivityIndicator color={kk.yellow} /> : <YellowButton label={c.find} onPress={() => { if (codeText.length === 8) void findByCode(); else setMessage(c.notFound); }} />}
+          {busy ? <ActivityIndicator color={kk.inkAccent} /> : <YellowButton label={c.find} onPress={() => { if (codeText.length === 8) void findByCode(); else setMessage(c.notFound); }} />}
         </View>
         {preview ? (
-          <KCard style={{ marginHorizontal: s(15), marginTop: s(12), padding: s(13) }}>
-            <KText style={{ fontFamily: fonts.heavy, fontSize: s(18), color: kk.white }}>{c.from} {flag(preview.challengerCountry)} {preview.challengerNick}</KText>
-            <KText style={{ marginTop: s(3), fontFamily: fonts.semi, fontSize: s(15), color: '#D3E0F2' }}>{modeIcon(preview.mode)} {modeName(preview.mode)} · {c.stake} {preview.stake} XP · {c.left} {remaining(preview.expiresAt - now)}</KText>
+          <KCard cream style={{ marginHorizontal: s(15), marginTop: s(12), padding: s(13) }}>
+            <KText style={{ fontFamily: fonts.heavy, fontSize: s(18), color: kk.ink }}>{c.from} {flag(preview.challengerCountry)} {preview.challengerNick}</KText>
+            <KText style={{ marginTop: s(3), fontFamily: fonts.semi, fontSize: s(15), color: kk.inkSoft }}>{modeIcon(preview.mode)} {modeName(preview.mode)} · {c.stake} {preview.stake} XP · {c.left} {remaining(preview.expiresAt - now)}</KText>
             <View style={{ marginTop: s(10) }}><YellowButton label={c.accept} onPress={() => confirmAndRespond(preview.id)} /></View>
           </KCard>
         ) : null}
         {messageBox}
-        <KText style={{ marginHorizontal: s(17), marginTop: s(18), fontFamily: fonts.semi, fontSize: s(14), color: '#8FB0D6' }}>— {c.oppRandom} —</KText>
+        <KText style={{ marginHorizontal: s(17), marginTop: s(18), fontFamily: fonts.semi, fontSize: s(14), color: kk.inkSoft }}>— {c.oppRandom} —</KText>
         <View style={{ marginHorizontal: s(15), marginTop: s(8) }}>
           {busy ? null : <YellowButton label={c.randomBtn} onPress={() => void acceptRandom()} />}
         </View>
@@ -420,9 +420,9 @@ export default function DuelScreen({ locale, uid, registered, onBack, onTabPress
       <View style={{ flexDirection: 'row', marginHorizontal: s(11), marginTop: s(8) }}>
         {[[c.played, stats.played], [c.won, stats.won], [c.drawn, stats.drawn], [c.lost, stats.lost]].map(([text, value]) => (
           <View key={String(text)} style={{ flex: 1, marginHorizontal: s(4) }}>
-            <KCard style={{ paddingVertical: s(8), alignItems: 'center' }}>
-              <KText style={{ fontFamily: fonts.condHeavy, fontSize: s(30), lineHeight: s(32), color: kk.yellow }}>{value}</KText>
-              <KText style={{ fontFamily: fonts.heavy, fontSize: s(11.5), letterSpacing: 0.6, color: '#8FB0D6' }}>{text}</KText>
+            <KCard cream style={{ paddingVertical: s(8), alignItems: 'center' }}>
+              <KText style={{ fontFamily: fonts.condHeavy, fontSize: s(30), lineHeight: s(32), color: kk.inkAccent }}>{value}</KText>
+              <KText style={{ fontFamily: fonts.heavy, fontSize: s(11.5), letterSpacing: 0.6, color: kk.inkSoft }}>{text}</KText>
             </KCard>
           </View>
         ))}
@@ -436,14 +436,14 @@ export default function DuelScreen({ locale, uid, registered, onBack, onTabPress
       ) : null}
       {messageBox}
 
-      <KCard style={{ marginHorizontal: s(15), marginTop: s(12), padding: s(12) }}>
-        <KText style={{ fontFamily: fonts.semi, fontSize: s(14), lineHeight: s(19), color: '#D3E0F2' }}>{c.rules}</KText>
-        {!DUEL_XP_ENABLED ? <KText style={{ marginTop: s(6), fontFamily: fonts.semi, fontSize: s(12.5), lineHeight: s(16), color: '#8FB0D6' }}>{c.xpNote}</KText> : null}
+      <KCard cream style={{ marginHorizontal: s(15), marginTop: s(12), padding: s(12) }}>
+        <KText style={{ fontFamily: fonts.semi, fontSize: s(14), lineHeight: s(19), color: kk.inkSoft }}>{c.rules}</KText>
+        {!DUEL_XP_ENABLED ? <KText style={{ marginTop: s(6), fontFamily: fonts.semi, fontSize: s(12.5), lineHeight: s(16), color: kk.inkSoft }}>{c.xpNote}</KText> : null}
       </KCard>
 
-      {loadError ? <KText style={{ marginHorizontal: s(17), marginTop: s(12), fontFamily: fonts.semi, fontSize: s(15), color: '#FF8A80' }}>{c.loadError}</KText> : null}
-      {duels === null && !loadError ? <ActivityIndicator color={kk.yellow} style={{ marginTop: s(16) }} /> : null}
-      {duels !== null && list.length === 0 ? <KText style={{ marginHorizontal: s(17), marginTop: s(14), fontFamily: fonts.semi, fontSize: s(15), color: '#D3E0F2' }}>{c.empty}</KText> : null}
+      {loadError ? <KText style={{ marginHorizontal: s(17), marginTop: s(12), fontFamily: fonts.semi, fontSize: s(15), color: '#B3261E' }}>{c.loadError}</KText> : null}
+      {duels === null && !loadError ? <ActivityIndicator color={kk.inkAccent} style={{ marginTop: s(16) }} /> : null}
+      {duels !== null && list.length === 0 ? <KText style={{ marginHorizontal: s(17), marginTop: s(14), fontFamily: fonts.semi, fontSize: s(15), color: kk.inkSoft }}>{c.empty}</KText> : null}
 
       {section(c.toPlay, [...buckets.toPlay, ...buckets.inProgress], 'toPlay')}
       {section(c.waiting, buckets.waiting, 'waiting')}

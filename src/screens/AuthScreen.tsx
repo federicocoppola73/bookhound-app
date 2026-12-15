@@ -183,8 +183,8 @@ export default function AuthScreen({ locale, onAuthenticated }: Props) {
 
           {mode === 'choice' ? (
             <View style={styles.actions}>
-              <Pressable disabled={busy} onPress={() => void run(continueAsGuest)} style={({ pressed }) => [styles.primaryButton, pressed && styles.pressed, busy && styles.disabled]}>
-                {busy ? <ActivityIndicator color={kk.yellow} /> : <Text style={styles.primaryText}>{copy.guest}</Text>}
+              <Pressable disabled={busy} onPress={() => void run(continueAsGuest)} style={({ pressed }) => [styles.guestButton, pressed && styles.pressed, busy && styles.disabled]}>
+                {busy ? <ActivityIndicator color={kk.inkAccent} /> : <Text style={styles.guestText}>{copy.guest}</Text>}
               </Pressable>
               <Pressable onPress={() => { setError(''); setMode('login'); }} style={styles.secondaryButton}>
                 <Text style={styles.secondaryText}>{copy.login}</Text>
@@ -211,11 +211,11 @@ export default function AuthScreen({ locale, onAuthenticated }: Props) {
               {!!error && <Text accessibilityRole="alert" style={styles.error}>{error}</Text>}
               <Text style={styles.note}>{socialCopy[locale].intro}</Text>
               <Text style={styles.fieldLabel}>{copy.nickname}</Text>
-              <TextInput value={nickname} onChangeText={setNickname} placeholder={copy.nickname} placeholderTextColor="#7186A1" autoCapitalize="words" maxLength={24} style={styles.input} />
+              <TextInput value={nickname} onChangeText={setNickname} placeholder={copy.nickname} placeholderTextColor="#8A7B55" autoCapitalize="words" maxLength={24} style={styles.input} />
               <Text style={styles.fieldLabel}>{copy.nationality}</Text>
               <CountryPicker locale={locale} value={countryCode} onChange={setCountryCode} />
               <Pressable disabled={busy} onPress={submitSocialProfile} style={({ pressed }) => [styles.primaryButton, styles.formSubmit, pressed && styles.pressed, busy && styles.disabled]}>
-                {busy ? <ActivityIndicator color={kk.yellow} /> : <Text style={styles.primaryText}>{copy.submitRegister}</Text>}
+                {busy ? <ActivityIndicator color={kk.navy} /> : <Text style={styles.primaryText}>{copy.submitRegister}</Text>}
               </Pressable>
             </View>
           ) : (
@@ -227,32 +227,32 @@ export default function AuthScreen({ locale, onAuthenticated }: Props) {
               {mode === 'register' && (
                 <>
                   <Text style={styles.fieldLabel}>{copy.nickname}</Text>
-                  <TextInput value={nickname} onChangeText={setNickname} placeholder={copy.nickname} placeholderTextColor="#7186A1" autoCapitalize="words" maxLength={24} style={styles.input} />
+                  <TextInput value={nickname} onChangeText={setNickname} placeholder={copy.nickname} placeholderTextColor="#8A7B55" autoCapitalize="words" maxLength={24} style={styles.input} />
                   <Text style={styles.fieldLabel}>{copy.nationality}</Text>
                   <CountryPicker locale={locale} value={countryCode} onChange={setCountryCode} />
                 </>
               )}
               <Text style={styles.fieldLabel}>{copy.email}</Text>
-              <TextInput value={email} onChangeText={setEmail} placeholder="name@example.com" placeholderTextColor="#7186A1" keyboardType="email-address" autoCapitalize="none" autoCorrect={false} textContentType="emailAddress" style={styles.input} />
+              <TextInput value={email} onChangeText={setEmail} placeholder="name@example.com" placeholderTextColor="#8A7B55" keyboardType="email-address" autoCapitalize="none" autoCorrect={false} textContentType="emailAddress" style={styles.input} />
               {mode !== 'reset' && (
                 <>
                   <Text style={styles.fieldLabel}>{copy.password}</Text>
-                  <PasswordInput value={password} onChangeText={setPassword} placeholder="••••••••" placeholderTextColor="#7186A1" textContentType={mode === 'register' ? 'newPassword' : 'password'} style={styles.input} />
+                  <PasswordInput value={password} onChangeText={setPassword} placeholder="••••••••" placeholderTextColor="#8A7B55" textContentType={mode === 'register' ? 'newPassword' : 'password'} style={styles.input} />
                   {mode === 'register' && (
                     <>
                       <Text style={styles.fieldLabel}>{copy.confirm}</Text>
-                      <PasswordInput value={confirmPassword} onChangeText={setConfirmPassword} placeholder="••••••••" placeholderTextColor="#7186A1" textContentType="newPassword" style={styles.input} />
+                      <PasswordInput value={confirmPassword} onChangeText={setConfirmPassword} placeholder="••••••••" placeholderTextColor="#8A7B55" textContentType="newPassword" style={styles.input} />
                     </>
                   )}
                 </>
               )}
               {mode === 'reset' ? (
                 <Pressable disabled={busy} onPress={() => void submitReset()} style={({ pressed }) => [styles.primaryButton, styles.formSubmit, pressed && styles.pressed, busy && styles.disabled]}>
-                  {busy ? <ActivityIndicator color={kk.yellow} /> : <Text style={styles.primaryText}>{copy.resetSubmit}</Text>}
+                  {busy ? <ActivityIndicator color={kk.navy} /> : <Text style={styles.primaryText}>{copy.resetSubmit}</Text>}
                 </Pressable>
               ) : (
                 <Pressable disabled={busy} onPress={submit} style={({ pressed }) => [styles.primaryButton, styles.formSubmit, pressed && styles.pressed, busy && styles.disabled]}>
-                  {busy ? <ActivityIndicator color={kk.yellow} /> : <Text style={styles.primaryText}>{mode === 'register' ? copy.submitRegister : copy.submitLogin}</Text>}
+                  {busy ? <ActivityIndicator color={kk.navy} /> : <Text style={styles.primaryText}>{mode === 'register' ? copy.submitRegister : copy.submitLogin}</Text>}
                 </Pressable>
               )}
               {!!notice && <Text style={styles.success}>{notice}</Text>}
@@ -305,11 +305,13 @@ const styles = StyleSheet.create({
   title: { color: kk.ink, fontSize: 30, lineHeight: 36, fontWeight: '900', textAlign: 'center', marginTop: 10 },
   subtitle: { color: kk.inkSoft, fontSize: 13, lineHeight: 20, textAlign: 'center', marginTop: 10, maxWidth: 300 },
   actions: { gap: 12, marginTop: 8 },
-  primaryButton: { minHeight: 54, borderRadius: 14, backgroundColor: kk.navy, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 16 },
-  primaryText: { color: kk.yellow, fontSize: 13, fontWeight: '900', letterSpacing: 0.8 },
+  primaryButton: { minHeight: 54, borderRadius: 14, backgroundColor: kk.yellow, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 16 },
+  primaryText: { color: kk.navy, fontSize: 13, fontWeight: '900', letterSpacing: 0.8 },
+  guestButton: { minHeight: 54, borderRadius: 14, borderWidth: 1.5, borderColor: 'rgba(150,100,25,0.6)', backgroundColor: kk.creamA, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 16 },
+  guestText: { color: kk.ink, fontSize: 13, fontWeight: '900', letterSpacing: 0.8 },
   secondaryButton: { minHeight: 52, borderRadius: 14, backgroundColor: kk.yellow, alignItems: 'center', justifyContent: 'center' },
   secondaryText: { color: kk.navy, fontSize: 13, fontWeight: '900', letterSpacing: 0.8 },
-  outlineButton: { minHeight: 52, borderRadius: 14, borderWidth: 1, borderColor: kk.ink, alignItems: 'center', justifyContent: 'center' },
+  outlineButton: { minHeight: 52, borderRadius: 14, borderWidth: 1.5, borderColor: 'rgba(150,100,25,0.6)', backgroundColor: kk.creamA, alignItems: 'center', justifyContent: 'center' },
   outlineText: { color: kk.ink, fontSize: 13, fontWeight: '900', letterSpacing: 0.8 },
   orRow: { flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 2 },
   orLine: { flex: 1, height: 1, backgroundColor: 'rgba(75,63,34,0.35)' },
@@ -325,7 +327,7 @@ const styles = StyleSheet.create({
   backButton: { alignSelf: 'flex-start', paddingVertical: 3, marginBottom: 2 },
   backText: { color: kk.inkLink, fontSize: 12, fontWeight: '800' },
   fieldLabel: { color: kk.inkAccent, fontSize: 10, fontWeight: '900', letterSpacing: 1, marginTop: 4 },
-  input: { minHeight: 45, borderRadius: 12, borderWidth: 1, borderColor: '#3B6399', backgroundColor: '#10305F', color: colors.white, paddingHorizontal: 14, fontSize: 14 },
+  input: { minHeight: 45, borderRadius: 12, borderWidth: 1, borderColor: kk.creamBorder, backgroundColor: '#FFFDF4', color: kk.ink, paddingHorizontal: 14, fontSize: 14 },
   formSubmit: { marginTop: 8 },
   switchButton: { alignItems: 'center', paddingVertical: 10 },
   switchText: { color: kk.inkLink, fontSize: 12, fontWeight: '700' },

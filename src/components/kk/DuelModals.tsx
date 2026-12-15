@@ -74,13 +74,13 @@ export function DuelConfirmModal({ title, text, cancelLabel, goLabel, onCancel, 
     <Modal visible transparent animationType="fade" onRequestClose={onCancel}>
       <Pressable onPress={onCancel} style={[OVERLAY, { padding: s(22) }]}>
         <Pressable onPress={() => {}} style={{ width: '100%', maxWidth: s(420) }}>
-          <KCard style={{ padding: s(20), alignItems: 'center', borderColor: 'rgba(255,210,31,0.55)' }}>
+          <KCard cream style={{ padding: s(20), alignItems: 'center', borderColor: 'rgba(200,130,0,0.75)' }}>
             <KText style={{ fontSize: s(40) }}>⚔️</KText>
-            <KText style={{ marginTop: s(6), textAlign: 'center', fontFamily: fonts.condHeavyItalic, fontSize: s(32), lineHeight: s(36), color: kk.yellow }}>{title}</KText>
-            <KText style={{ marginTop: s(8), marginBottom: s(18), textAlign: 'center', fontFamily: fonts.semi, fontSize: s(16), lineHeight: s(22), color: '#D3E0F2' }}>{text}</KText>
+            <KText style={{ marginTop: s(6), textAlign: 'center', fontFamily: fonts.condHeavyItalic, fontSize: s(32), lineHeight: s(36), color: kk.inkAccent }}>{title}</KText>
+            <KText style={{ marginTop: s(8), marginBottom: s(18), textAlign: 'center', fontFamily: fonts.semi, fontSize: s(16), lineHeight: s(22), color: kk.inkSoft }}>{text}</KText>
             <View style={{ alignSelf: 'stretch' }}><YellowButton label={goLabel} onPress={onGo} /></View>
             <Pressable onPress={onCancel} accessibilityRole="button" style={{ paddingTop: s(14), paddingBottom: s(2) }}>
-              <KText style={{ fontFamily: fonts.bold, fontSize: s(16), color: '#55B8FF', textTransform: 'uppercase' }}>{cancelLabel}</KText>
+              <KText style={{ fontFamily: fonts.bold, fontSize: s(16), color: kk.inkLink, textTransform: 'uppercase' }}>{cancelLabel}</KText>
             </Pressable>
           </KCard>
         </Pressable>
@@ -92,12 +92,12 @@ export function DuelConfirmModal({ title, text, cancelLabel, goLabel, onCancel, 
 function Column({ title, result, highlight, labels }: { title: string; result: DuelResult; highlight: boolean; labels: { answers: string; pts: string } }) {
   const s = useS();
   return (
-    <View style={{ flex: 1, alignItems: 'center', paddingVertical: s(10), borderRadius: s(14), backgroundColor: highlight ? 'rgba(255,210,31,0.12)' : 'transparent' }}>
-      <KText numberOfLines={1} style={{ maxWidth: '92%', fontFamily: fonts.heavy, fontSize: s(14), letterSpacing: 0.8, color: '#8FB0D6', textTransform: 'uppercase' }}>{title}</KText>
-      <KText style={{ marginTop: s(2), fontFamily: fonts.condHeavy, fontSize: s(54), lineHeight: s(58), color: kk.yellow }}>{result.correct}</KText>
-      <KText style={{ fontFamily: fonts.semi, fontSize: s(13), color: '#8FB0D6' }}>{labels.answers}</KText>
-      <KText style={{ marginTop: s(6), fontFamily: fonts.condHeavy, fontSize: s(26), lineHeight: s(30), color: kk.white }}>{result.points}</KText>
-      <KText style={{ fontFamily: fonts.semi, fontSize: s(13), color: '#8FB0D6' }}>{labels.pts}</KText>
+    <View style={{ flex: 1, alignItems: 'center', paddingVertical: s(10), borderRadius: s(14), backgroundColor: highlight ? 'rgba(255,190,40,0.28)' : 'transparent' }}>
+      <KText numberOfLines={1} style={{ maxWidth: '92%', fontFamily: fonts.heavy, fontSize: s(14), letterSpacing: 0.8, color: kk.inkSoft, textTransform: 'uppercase' }}>{title}</KText>
+      <KText style={{ marginTop: s(2), fontFamily: fonts.condHeavy, fontSize: s(54), lineHeight: s(58), color: kk.inkAccent }}>{result.correct}</KText>
+      <KText style={{ fontFamily: fonts.semi, fontSize: s(13), color: kk.inkSoft }}>{labels.answers}</KText>
+      <KText style={{ marginTop: s(6), fontFamily: fonts.condHeavy, fontSize: s(26), lineHeight: s(30), color: kk.ink }}>{result.points}</KText>
+      <KText style={{ fontFamily: fonts.semi, fontSize: s(13), color: kk.inkSoft }}>{labels.pts}</KText>
     </View>
   );
 }
@@ -111,54 +111,54 @@ export function DuelResultModal({ result, mine, locale, onClose }: { result: Due
 
   let head: React.ReactNode;
   let body: React.ReactNode = null;
-  let borderColor = 'rgba(255,210,31,0.55)';
+  let borderColor = 'rgba(200,130,0,0.75)';
 
   if (result === 'error') {
-    borderColor = 'rgba(255,138,128,0.7)';
-    head = <KText style={{ textAlign: 'center', fontFamily: fonts.condHeavyItalic, fontSize: s(30), lineHeight: s(34), color: '#FF8A80' }}>{t.errorTitle}</KText>;
-    body = <KText style={{ marginTop: s(8), textAlign: 'center', fontFamily: fonts.semi, fontSize: s(16), lineHeight: s(22), color: '#D3E0F2' }}>{t.errorText}</KText>;
+    borderColor = 'rgba(179,38,30,0.7)';
+    head = <KText style={{ textAlign: 'center', fontFamily: fonts.condHeavyItalic, fontSize: s(30), lineHeight: s(34), color: '#B3261E' }}>{t.errorTitle}</KText>;
+    body = <KText style={{ marginTop: s(8), textAlign: 'center', fontFamily: fonts.semi, fontSize: s(16), lineHeight: s(22), color: kk.inkSoft }}>{t.errorText}</KText>;
   } else if (result.kind === 'finished') {
-    const color = result.outcome === 'win' ? '#7BE86D' : result.outcome === 'loss' ? '#FF8A80' : kk.yellow;
-    borderColor = result.outcome === 'win' ? 'rgba(110,230,100,0.8)' : result.outcome === 'loss' ? 'rgba(255,138,128,0.7)' : borderColor;
+    const color = result.outcome === 'win' ? '#1F7A2E' : result.outcome === 'loss' ? '#B3261E' : kk.inkAccent;
+    borderColor = result.outcome === 'win' ? 'rgba(40,140,50,0.8)' : result.outcome === 'loss' ? 'rgba(179,38,30,0.7)' : borderColor;
     const sameAnswers = result.mine.correct === result.theirs.correct;
     head = (
       <>
         <KText style={{ fontSize: s(44) }}>{result.outcome === 'win' ? '🏆' : result.outcome === 'loss' ? '😤' : '🤝'}</KText>
         <KText style={{ marginTop: s(4), textAlign: 'center', fontFamily: fonts.condHeavyItalic, fontSize: s(44), lineHeight: s(48), color }}>{result.outcome === 'win' ? t.win : result.outcome === 'loss' ? t.loss : t.draw}</KText>
-        <KText numberOfLines={1} style={{ marginTop: s(2), fontFamily: fonts.bold, fontSize: s(16), color: '#D3E0F2' }}>{t.vs} {result.theirNick}</KText>
+        <KText numberOfLines={1} style={{ marginTop: s(2), fontFamily: fonts.bold, fontSize: s(16), color: kk.inkSoft }}>{t.vs} {result.theirNick}</KText>
       </>
     );
     body = (
       <>
         <View style={{ alignSelf: 'stretch', flexDirection: 'row', marginTop: s(12) }}>
           <Column title={t.you} result={result.mine} highlight={result.outcome === 'win'} labels={labels} />
-          <View style={{ width: 1, marginVertical: s(8), backgroundColor: 'rgba(120,170,230,0.25)' }} />
+          <View style={{ width: 1, marginVertical: s(8), backgroundColor: 'rgba(120,80,20,0.25)' }} />
           <Column title={result.theirNick} result={result.theirs} highlight={result.outcome === 'loss'} labels={labels} />
         </View>
-        {sameAnswers ? <KText style={{ marginTop: s(8), textAlign: 'center', fontFamily: fonts.semi, fontSize: s(14), lineHeight: s(19), color: '#8FB0D6' }}>{result.outcome === 'draw' ? t.drawNote : t.tiebreak}</KText> : null}
+        {sameAnswers ? <KText style={{ marginTop: s(8), textAlign: 'center', fontFamily: fonts.semi, fontSize: s(14), lineHeight: s(19), color: kk.inkSoft }}>{result.outcome === 'draw' ? t.drawNote : t.tiebreak}</KText> : null}
       </>
     );
   } else {
     head = (
       <>
         <KText style={{ fontSize: s(44) }}>⚔️</KText>
-        <KText style={{ marginTop: s(4), textAlign: 'center', fontFamily: fonts.condHeavyItalic, fontSize: s(34), lineHeight: s(38), color: kk.yellow }}>{result.pool === 'user' ? t.sentUser : t.sentOpen}</KText>
+        <KText style={{ marginTop: s(4), textAlign: 'center', fontFamily: fonts.condHeavyItalic, fontSize: s(34), lineHeight: s(38), color: kk.inkAccent }}>{result.pool === 'user' ? t.sentUser : t.sentOpen}</KText>
       </>
     );
     body = (
       <>
         {mine ? (
           <View style={{ alignSelf: 'stretch', marginTop: s(10) }}>
-            <KText style={{ textAlign: 'center', fontFamily: fonts.heavy, fontSize: s(13), letterSpacing: 0.8, color: '#8FB0D6' }}>{t.yourRound}</KText>
-            <KText style={{ textAlign: 'center', fontFamily: fonts.condHeavy, fontSize: s(30), lineHeight: s(34), color: kk.white }}>{mine.correct} {t.answers} · {mine.points} {t.pts}</KText>
+            <KText style={{ textAlign: 'center', fontFamily: fonts.heavy, fontSize: s(13), letterSpacing: 0.8, color: kk.inkSoft }}>{t.yourRound}</KText>
+            <KText style={{ textAlign: 'center', fontFamily: fonts.condHeavy, fontSize: s(30), lineHeight: s(34), color: kk.ink }}>{mine.correct} {t.answers} · {mine.points} {t.pts}</KText>
           </View>
         ) : null}
-        <KText style={{ marginTop: s(10), textAlign: 'center', fontFamily: fonts.semi, fontSize: s(16), lineHeight: s(22), color: '#D3E0F2' }}>
+        <KText style={{ marginTop: s(10), textAlign: 'center', fontFamily: fonts.semi, fontSize: s(16), lineHeight: s(22), color: kk.inkSoft }}>
           {result.pool === 'user' ? t.sentUserText(result.opponentNick ?? '') : result.pool === 'random' ? t.sentRandomText : t.sentCodeText}
         </KText>
         {result.pool === 'code' ? (
           <>
-            <KText style={{ marginTop: s(8), fontFamily: fonts.condHeavy, fontSize: s(34), letterSpacing: 4, color: kk.yellow }}>{result.code}</KText>
+            <KText style={{ marginTop: s(8), fontFamily: fonts.condHeavy, fontSize: s(34), letterSpacing: 4, color: kk.inkAccent }}>{result.code}</KText>
             <Pressable onPress={() => { void Share.share({ message: t.shareText(result.code) }).catch(() => undefined); }} accessibilityRole="button" style={{ marginTop: s(6), height: s(38), paddingHorizontal: s(20), borderRadius: s(19), alignItems: 'center', justifyContent: 'center', backgroundColor: kk.yellowTop }}>
               <KText style={{ fontFamily: fonts.condHeavyItalic, fontSize: s(19), color: kk.navyText }}>{t.share}</KText>
             </Pressable>
@@ -172,7 +172,7 @@ export function DuelResultModal({ result, mine, locale, onClose }: { result: Due
     <Modal visible transparent animationType="fade" onRequestClose={onClose}>
       <Pressable onPress={onClose} style={[OVERLAY, { padding: s(22) }]}>
         <Pressable onPress={() => {}} style={{ width: '100%', maxWidth: s(420) }}>
-          <KCard style={{ padding: s(20), alignItems: 'center', borderColor }}>
+          <KCard cream style={{ padding: s(20), alignItems: 'center', borderColor }}>
             {head}
             {body}
             <View style={{ alignSelf: 'stretch', marginTop: s(18) }}><YellowButton label={close} onPress={onClose} /></View>
