@@ -6,7 +6,11 @@ import type { SupportedLocale } from '../i18n/locales';
 import { kkCopy } from '../i18n/kkCopy';
 import type { QuizMode } from '../data/challenges';
 
-export type PlayMode = QuizMode;
+/** Le tre modalita' Cronologia (ordinare 4 carte per anno); la schermata di gioco arriva dopo. */
+export type ChronoMode = 'chrono-author' | 'chrono-book' | 'chrono-character';
+export type PlayMode = QuizMode | ChronoMode;
+/** Mostra le tessere Cronologia nella schermata Gioca: da tenere a false finche' la schermata di gioco non e' pronta. */
+export const SHOW_CHRONO = true;
 import KKScreen from '../components/kk/KKScreen';
 import { img } from '../components/kk/images';
 import { Art, KText, ScreenHeaderBack } from '../components/kk/parts';
@@ -25,6 +29,9 @@ const modes: { mode: PlayMode; lines: [string, string]; art: number; border: str
   { mode: 'author', lines: ['AUTHOR', 'ID'], art: img.modeAuthor, border: 'rgba(255,170,70,0.9)', ratio: 1.03 },
   { mode: 'book', lines: ['BOOK', 'ID'], art: img.modeBook, border: 'rgba(205,150,255,0.9)', ratio: 1.03 },
   { mode: 'character', lines: ['CHARACTER', 'ID'], art: img.modeCharacter, border: 'rgba(120,235,150,0.9)', ratio: 1.03 },
+  { mode: 'chrono-author', lines: ['CHRONO', 'AUTHOR'], art: img.modeChronoAuthor, border: 'rgba(255,170,70,0.9)', ratio: 1.03 },
+  { mode: 'chrono-book', lines: ['CHRONO', 'BOOK'], art: img.modeChronoBook, border: 'rgba(205,150,255,0.9)', ratio: 1.03 },
+  { mode: 'chrono-character', lines: ['CHRONO', 'CHARACTER'], art: img.modeChronoCharacter, border: 'rgba(120,235,150,0.9)', ratio: 1.03 },
 ];
 
 export default function PlayScreen({ locale, hints, onStartMode, onBack, onTabPress }: Props) {
@@ -41,7 +48,8 @@ export default function PlayScreen({ locale, hints, onStartMode, onBack, onTabPr
     </View>
   );
   const rows: (typeof modes)[number][][] = [];
-  for (let i = 0; i < modes.length; i += 2) rows.push(modes.slice(i, i + 2));
+  const shown = SHOW_CHRONO ? modes : modes.filter((m) => !m.mode.startsWith('chrono-'));
+  for (let i = 0; i < shown.length; i += 2) rows.push(shown.slice(i, i + 2));
 
   return (
     <KKScreen locale={locale} activeTab="play" onTabPress={onTabPress} backdrop={backdrop}>

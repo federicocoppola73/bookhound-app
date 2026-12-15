@@ -380,8 +380,11 @@ function AppContent() {
     setDuelRun(null);
     setScreen('duels');
   }, [lastNotification, authUser, screen]);
-  const quizScreens: Record<PlayMode, Screen> = { author: 'authorQuiz', book: 'bookQuiz', character: 'characterQuiz' };
-  const startMode = (mode: PlayMode) => { setDailyRun(false); setDuelRun(null); setScreen(quizScreens[mode]); };
+  const quizScreens: Record<QuizMode, Screen> = { author: 'authorQuiz', book: 'bookQuiz', character: 'characterQuiz' };
+  const startMode = (mode: PlayMode) => {
+    if (mode.startsWith('chrono-')) return;   // la schermata di gioco Cronologia non c'e' ancora
+    setDailyRun(false); setDuelRun(null); setScreen(quizScreens[mode as QuizMode]);
+  };
   const startDuel = (run: DuelRun) => { setDailyRun(false); setDuelRun(run); setScreen(quizScreens[run.mode]); };
   const quizScreenNames: Record<string, true> = { authorQuiz: true, bookQuiz: true, characterQuiz: true };
   const leaveQuiz = () => { const wasDuel = duelRun !== null; setDailyRun(false); setDuelRun(null); setScreen(wasDuel ? 'duels' : 'home'); };
