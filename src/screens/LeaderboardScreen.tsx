@@ -102,6 +102,7 @@ export default function LeaderboardScreen({ locale, uid, xp, points, countryCode
         <Text style={styles.meta}>{ownScore.toLocaleString()} {scoreLabel}{scope === 'national' && !countryCode ? (' · ' + copy.setCountry) : ownRank !== null && ownRank > 50 ? (' · ' + copy.outside) : ''}</Text>
       </View>
 
+      <LinearGradient colors={[kk.creamA, kk.creamB]} style={styles.listCard}>
       <View style={styles.headerRow}><Text style={styles.headerText}>{copy.rank}</Text><Text style={[styles.headerText, styles.playerColumn]}>{copy.player}</Text><Text style={styles.headerText}>{scoreLabel}</Text></View>
       {loading ? <ActivityIndicator color={kk.inkAccent} style={{ marginTop: 28 }} /> :
         error ? <Text style={styles.message}>{copy.error}</Text> :
@@ -115,6 +116,7 @@ export default function LeaderboardScreen({ locale, uid, xp, points, countryCode
           </View>
           <Text style={styles.xp}>{(metric === 'xp' ? entry.xp : entry.points).toLocaleString()}</Text>
         </View>)}
+      </LinearGradient>
       <Text style={styles.footer}>{metric === 'xp' ? copy.footer : copy.pointsFooter}</Text>
     </ScrollView>
   </SafeAreaView>;
@@ -136,6 +138,7 @@ const styles = StyleSheet.create({
   ownCard: { marginBottom: 16, padding: 15, backgroundColor: '#FDEBB4', borderWidth: 1, borderColor: kk.inkAccent, borderRadius: 14, alignItems: 'center' },
   ownLabel: { color: kk.inkAccent, fontSize: 10, fontWeight: '900', letterSpacing: 1 },
   ownValue: { color: kk.ink, fontSize: 27, fontWeight: '900', marginTop: 5 },
+  listCard: { borderRadius: 16, borderWidth: 1, borderColor: kk.creamBorder, overflow: 'hidden', paddingHorizontal: 4, paddingBottom: 4, shadowColor: '#6B4A10', shadowOpacity: 0.2, shadowRadius: 8, shadowOffset: { width: 0, height: 3 }, elevation: 3 },
   headerRow: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 12, paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: kk.creamBorder },
   headerText: { color: kk.inkAccent, fontSize: 9, fontWeight: '900', letterSpacing: 1, width: 44 },
   playerColumn: { flex: 1 },
