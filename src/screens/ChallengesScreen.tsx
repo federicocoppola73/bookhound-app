@@ -49,7 +49,7 @@ export default function ChallengesScreen({ locale, dailyChallenge, missions, sho
       {/* header */}
       <View style={{ height: s(50), marginTop: s(2), flexDirection: 'row', alignItems: 'center', paddingHorizontal: s(10) }}>
         <ScreenHeaderBack onPress={onBack} label={t.back} />
-        <KText numberOfLines={1} style={{ flex: 1, textAlign: 'center', fontFamily: fonts.condHeavyItalic, fontSize: s(33), color: kk.white, textShadowColor: 'rgba(0,0,0,0.4)', textShadowOffset: { width: 0, height: 2 }, textShadowRadius: 3 }}>{t.challengesTitle}</KText>
+        <KText numberOfLines={1} style={{ flex: 1, textAlign: 'center', fontFamily: fonts.condHeavyItalic, fontSize: s(33), color: kk.ink }}>{t.challengesTitle}</KText>
         <Pressable onPress={onOpenLeaderboard} accessibilityRole="button" accessibilityLabel={t.leaderboard} hitSlop={10} style={{ width: s(40), height: s(40), alignItems: 'center', justifyContent: 'center' }}>
           <Image source={img.iconTrophyHeader} resizeMode="contain" style={{ width: s(34), height: s(36) }} />
         </Pressable>
@@ -88,7 +88,7 @@ export default function ChallengesScreen({ locale, dailyChallenge, missions, sho
         <>
           <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: s(17), marginLeft: s(13), marginBottom: s(8) }}>
             <Star size={s(27)} />
-            <KText style={{ fontFamily: fonts.condHeavyItalic, fontSize: s(25), color: kk.white, marginLeft: s(10) }}>{t.weeklyMissions}</KText>
+            <KText style={{ fontFamily: fonts.condHeavyItalic, fontSize: s(25), color: kk.ink, marginLeft: s(10) }}>{t.weeklyMissions}</KText>
           </View>
           <View style={{ marginHorizontal: s(9), gap: s(9) }}>
             {missions.map((mission) => <MissionRow key={mission.id} mission={mission} locale={locale} s={s} onPress={() => onOpenMission(mission)} />)}

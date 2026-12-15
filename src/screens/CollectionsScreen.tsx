@@ -32,11 +32,11 @@ export default function CollectionsScreen({ locale, uid, onBack, onTabPress }: P
     <KKScreen locale={locale} activeTab="profile" onTabPress={onTabPress}>
       <View style={{ height: s(50), flexDirection: 'row', alignItems: 'center', paddingHorizontal: s(10), marginTop: s(2) }}>
         <ScreenHeaderBack onPress={onBack} label={t.back} />
-        <KText style={{ flex: 1, textAlign: 'center', fontFamily: fonts.condHeavyItalic, fontSize: s(29), color: kk.white }}>{t.title}</KText>
+        <KText style={{ flex: 1, textAlign: 'center', fontFamily: fonts.condHeavyItalic, fontSize: s(29), color: kk.ink }}>{t.title}</KText>
         <View style={{ width: s(40) }} />
       </View>
 
-      <KText style={{ marginHorizontal: s(18), marginTop: s(6), fontFamily: fonts.semi, fontSize: s(14), lineHeight: s(19), color: '#B8CDE8' }}>{t.info}</KText>
+      <KText style={{ marginHorizontal: s(18), marginTop: s(6), fontFamily: fonts.semi, fontSize: s(14), lineHeight: s(19), color: kk.inkSoft }}>{t.info}</KText>
 
       {failed ? <KText style={{ margin: s(20), textAlign: 'center', fontFamily: fonts.bold, color: '#FF6A5F' }}>{t.error}</KText> : null}
       {!counts && !failed ? <ActivityIndicator style={{ marginTop: s(30) }} color={kk.yellow} /> : null}

@@ -36,8 +36,8 @@ export default function PlayScreen({ locale, hints, onStartMode, onBack, onTabPr
   const backdrop = (
     <View pointerEvents="none" style={StyleSheet.absoluteFill}>
       <Image source={img.bgGiocaTop} resizeMode="cover" style={{ position: 'absolute', left: 0, top: s(-6), width: '100%', height: s(252) }} />
-      <LinearGradient colors={[kk.bgTop, 'rgba(4,40,78,0)']} style={{ position: 'absolute', left: 0, right: 0, top: s(-10), height: s(46) }} />
-      <LinearGradient colors={['rgba(1,32,71,0)', kk.bgLow]} style={{ position: 'absolute', left: 0, right: 0, top: s(206), height: s(44) }} />
+      <LinearGradient colors={[kk.bgTop, 'rgba(251,235,181,0)']} style={{ position: 'absolute', left: 0, right: 0, top: s(-10), height: s(46) }} />
+      <LinearGradient colors={['rgba(233,190,98,0)', kk.bgLow]} style={{ position: 'absolute', left: 0, right: 0, top: s(206), height: s(44) }} />
     </View>
   );
   const rows: (typeof modes)[number][][] = [];
@@ -47,20 +47,16 @@ export default function PlayScreen({ locale, hints, onStartMode, onBack, onTabPr
     <KKScreen locale={locale} activeTab="play" onTabPress={onTabPress} backdrop={backdrop}>
       <View style={{ height: s(50), marginTop: s(2), flexDirection: 'row', alignItems: 'center', paddingHorizontal: s(10) }}>
         <ScreenHeaderBack onPress={onBack} label={t.back} />
-        <KText numberOfLines={1} style={{ flex: 1, textAlign: 'center', fontFamily: fonts.condHeavy, fontSize: s(27), color: kk.white, letterSpacing: 0.3, textShadowColor: 'rgba(0,0,0,0.45)', textShadowOffset: { width: 0, height: 2 }, textShadowRadius: 3 }}>{t.playTitle}</KText>
+        <KText numberOfLines={1} style={{ flex: 1, textAlign: 'center', fontFamily: fonts.condHeavy, fontSize: s(27), color: kk.ink, letterSpacing: 0.3 }}>{t.playTitle}</KText>
         <View style={{ width: s(40) }} />
       </View>
 
-      {/* big title: original lettering for Italian, live text elsewhere */}
+      {/* big title */}
       <View style={{ height: s(108), alignItems: 'center', justifyContent: 'center', marginTop: s(-2) }}>
-        {locale === 'it' ? (
-          <Image source={img.titleMomentIt} resizeMode="contain" style={{ width: s(202), height: s(108) }} />
-        ) : (
-          <View style={{ transform: [{ rotate: '-4deg' }], alignItems: 'center' }}>
-            <KText style={{ fontFamily: fonts.condBlackItalic, fontSize: s(30), color: '#DCEBFF', textShadowColor: 'rgba(20,70,150,0.9)', textShadowOffset: { width: 0, height: 3 }, textShadowRadius: 4 }}>{t.momentTop}</KText>
-            <KText style={{ fontFamily: fonts.condBlackItalic, fontSize: s(50), lineHeight: s(52), color: kk.yellow, textShadowColor: 'rgba(150,80,0,0.85)', textShadowOffset: { width: 0, height: 4 }, textShadowRadius: 4 }}>{t.momentBottom}</KText>
-          </View>
-        )}
+        <View style={{ transform: [{ rotate: '-4deg' }], alignItems: 'center' }}>
+            <KText style={{ fontFamily: fonts.condBlackItalic, fontSize: s(30), color: kk.ink }}>{t.momentTop}</KText>
+            <KText style={{ fontFamily: fonts.condBlackItalic, fontSize: s(50), lineHeight: s(52), color: kk.inkAccent }}>{t.momentBottom}</KText>
+        </View>
       </View>
 
       <View style={{ marginTop: s(4), gap: s(12), alignItems: 'center' }}>
@@ -74,7 +70,7 @@ export default function PlayScreen({ locale, hints, onStartMode, onBack, onTabPr
       {/* tagline */}
       <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', marginTop: s(12) }}>
         <Image source={img.boltLeft} resizeMode="contain" style={{ width: s(46), height: s(18) }} />
-        <KText numberOfLines={1} style={{ flexShrink: 1, fontFamily: fonts.semiItalic, fontSize: s(20), color: '#DCE8F8', marginHorizontal: s(8) }}>{t.tagline}</KText>
+        <KText numberOfLines={1} style={{ flexShrink: 1, fontFamily: fonts.semiItalic, fontSize: s(20), color: kk.inkSoft, marginHorizontal: s(8) }}>{t.tagline}</KText>
         <Image source={img.boltRight} resizeMode="contain" style={{ width: s(46), height: s(18) }} />
       </View>
 

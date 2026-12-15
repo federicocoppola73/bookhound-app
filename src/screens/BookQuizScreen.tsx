@@ -58,14 +58,14 @@ export default function BookQuizScreen({ kind, locale, onBack, daily = null, due
   const copy = kkCopy[locale];
   return (
     <View style={{ flex: 1, backgroundColor: kk.bgBottom }}>
-      <StatusBar barStyle="light-content" />
+      <StatusBar barStyle="dark-content" />
       <LinearGradient colors={[kk.bgTop, kk.bgMid, kk.bgLow, kk.bgBottom]} locations={[0, 0.3, 0.55, 1]} style={StyleSheet.absoluteFill} />
       <View style={{ paddingTop: insets.top + s(8), paddingHorizontal: s(10) }}>
         <ScreenHeaderBack onPress={onBack} label={copy.back} />
       </View>
       <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: s(30) }}>
-        {!tried && <ActivityIndicator size="large" color={kk.white} style={{ marginBottom: s(18) }} />}
-        <KText style={{ textAlign: 'center', fontFamily: fonts.bold, fontSize: s(18), lineHeight: s(24), color: kk.white }}>{tried ? BOOK_UNAVAILABLE[locale] : BOOK_LOADING[locale]}</KText>
+        {!tried && <ActivityIndicator size="large" color={kk.ink} style={{ marginBottom: s(18) }} />}
+        <KText style={{ textAlign: 'center', fontFamily: fonts.bold, fontSize: s(18), lineHeight: s(24), color: kk.ink }}>{tried ? BOOK_UNAVAILABLE[locale] : BOOK_LOADING[locale]}</KText>
       </View>
     </View>
   );

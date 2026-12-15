@@ -258,7 +258,7 @@ export default function DuelScreen({ locale, uid, registered, onBack, onTabPress
   const header = (title: string, onPress: () => void) => (
     <View style={{ height: s(50), marginTop: s(2), flexDirection: 'row', alignItems: 'center', paddingHorizontal: s(10) }}>
       <ScreenHeaderBack onPress={onPress} label={k.back} />
-      <KText numberOfLines={1} style={{ flex: 1, textAlign: 'center', fontFamily: fonts.condHeavyItalic, fontSize: s(33), color: kk.white }}>{title}</KText>
+      <KText numberOfLines={1} style={{ flex: 1, textAlign: 'center', fontFamily: fonts.condHeavyItalic, fontSize: s(33), color: kk.ink }}>{title}</KText>
       <View style={{ width: s(40) }} />
     </View>
   );

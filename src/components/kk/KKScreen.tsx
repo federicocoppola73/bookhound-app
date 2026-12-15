@@ -25,7 +25,7 @@ export default function KKScreen({ locale, activeTab, onTabPress, backdrop, chil
   const bottom = Platform.OS === 'android' ? Math.max(insets.bottom, 20) + 10 : insets.bottom;
   return (
     <View style={styles.root}>
-      <StatusBar barStyle="light-content" />
+      <StatusBar barStyle="dark-content" />
       <LinearGradient colors={[kk.bgTop, kk.bgMid, kk.bgLow, kk.bgBottom]} locations={[0, 0.3, 0.55, 1]} style={StyleSheet.absoluteFill} />
       <View style={[styles.safe, { paddingTop: top }]}>
         <View pointerEvents="none" style={{ position: 'absolute', left: 0, right: 0, top, bottom: 0 }}>{backdrop}</View>

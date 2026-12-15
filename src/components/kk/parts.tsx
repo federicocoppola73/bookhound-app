@@ -68,7 +68,7 @@ export function ScreenHeaderBack({ onPress, label }: { onPress: () => void; labe
   const s = useS();
   return (
     <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={label} hitSlop={12} style={{ width: s(40), height: s(40), alignItems: 'center', justifyContent: 'center' }}>
-      <Chevron direction="left" size={s(17)} thickness={s(3.4)} />
+      <Chevron direction="left" size={s(17)} thickness={s(3.4)} color={kk.ink} />
     </Pressable>
   );
 }

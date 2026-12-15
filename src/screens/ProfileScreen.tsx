@@ -276,10 +276,10 @@ export default function ProfileScreen({ locale, authUser, userProfile, onBack, o
   const SectionTitle = ({ icon, text, action }: { icon?: number; text: string; action?: { label: string; onPress: () => void } }) => (
     <View style={{ flexDirection: 'row', alignItems: 'center', marginHorizontal: s(13), marginTop: s(16), marginBottom: s(8) }}>
       {icon ? <Image source={icon} resizeMode="contain" style={{ width: s(26), height: s(26), marginRight: s(9) }} /> : null}
-      <KText numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7} style={{ flex: 1, fontFamily: fonts.condHeavyItalic, fontSize: s(24), color: kk.white, textTransform: 'uppercase' }}>{text}</KText>
+      <KText numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7} style={{ flex: 1, fontFamily: fonts.condHeavyItalic, fontSize: s(24), color: kk.ink, textTransform: 'uppercase' }}>{text}</KText>
       {action ? (
         <Pressable onPress={action.onPress} hitSlop={8}>
-          <KText style={{ fontFamily: fonts.heavy, fontSize: s(14), letterSpacing: 0.8, color: '#55B8FF', textTransform: 'uppercase' }}>{action.label}</KText>
+          <KText style={{ fontFamily: fonts.heavy, fontSize: s(14), letterSpacing: 0.8, color: kk.inkLink, textTransform: 'uppercase' }}>{action.label}</KText>
         </Pressable>
       ) : null}
     </View>
@@ -303,7 +303,7 @@ export default function ProfileScreen({ locale, authUser, userProfile, onBack, o
     <KKScreen locale={locale} activeTab="profile" onTabPress={onTabPress}>
       <View style={{ height: s(50), flexDirection: 'row', alignItems: 'center', paddingHorizontal: s(10), marginTop: s(2) }}>
         <ScreenHeaderBack onPress={onBack} label={labels.back} />
-        <KText style={{ flex: 1, textAlign: 'center', fontFamily: fonts.condHeavyItalic, fontSize: s(29), color: kk.white, textTransform: 'uppercase' }}>{labels.title}</KText>
+        <KText style={{ flex: 1, textAlign: 'center', fontFamily: fonts.condHeavyItalic, fontSize: s(29), color: kk.ink, textTransform: 'uppercase' }}>{labels.title}</KText>
         <View style={{ width: s(40) }} />
       </View>
 

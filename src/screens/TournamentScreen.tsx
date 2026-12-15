@@ -119,7 +119,7 @@ export default function TournamentScreen({ locale, uid, registered, onBack, onTa
     <KKScreen locale={locale} activeTab="challenges" onTabPress={onTabPress}>
       <View style={{ height: s(50), marginTop: s(2), flexDirection: 'row', alignItems: 'center', paddingHorizontal: s(10) }}>
         <ScreenHeaderBack onPress={onBack} label={k.back} />
-        <KText numberOfLines={1} style={{ flex: 1, textAlign: 'center', fontFamily: fonts.condHeavyItalic, fontSize: s(33), color: kk.white }}>{c.title}</KText>
+        <KText numberOfLines={1} style={{ flex: 1, textAlign: 'center', fontFamily: fonts.condHeavyItalic, fontSize: s(33), color: kk.ink }}>{c.title}</KText>
         <View style={{ width: s(40) }} />
       </View>
 

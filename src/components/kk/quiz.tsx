@@ -45,13 +45,13 @@ export function QuizFrame({ kind, onBack, points, index, total, question, hideBo
   const lift = Platform.OS === 'android' ? Math.max(insets.bottom, 20) + 10 : insets.bottom;
   return (
     <View style={{ flex: 1, backgroundColor: kk.bgBottom }}>
-      <StatusBar barStyle="light-content" />
+      <StatusBar barStyle="dark-content" />
       <LinearGradient colors={[kk.bgTop, kk.bgMid, kk.bgLow, kk.bgBottom]} locations={[0, 0.3, 0.55, 1]} style={StyleSheet.absoluteFill} />
       <View style={{ flex: 1, paddingTop: top }}>
         <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: (footer ? s(190) : s(28)) + lift }}>
           <View style={{ height: s(50), flexDirection: 'row', alignItems: 'center', paddingHorizontal: s(10), marginTop: s(2) }}>
             <ScreenHeaderBack onPress={onBack} label="Back" />
-            <KText style={{ flex: 1, textAlign: 'center', fontFamily: fonts.condHeavyItalic, fontSize: s(29), color: kk.white }}>{MODE_TITLE[kind]}</KText>
+            <KText style={{ flex: 1, textAlign: 'center', fontFamily: fonts.condHeavyItalic, fontSize: s(29), color: kk.ink }}>{MODE_TITLE[kind]}</KText>
             <View style={{ minWidth: s(40), alignItems: 'flex-end' }}>
               <View style={{ flexDirection: 'row', alignItems: 'center', height: s(32), paddingLeft: s(8), paddingRight: s(11), borderRadius: s(16), backgroundColor: 'rgba(10,45,86,0.9)', borderWidth: 1, borderColor: 'rgba(96,150,215,0.4)' }}>
                 <Star size={s(19)} />
@@ -62,7 +62,7 @@ export function QuizFrame({ kind, onBack, points, index, total, question, hideBo
           {hideBody ? null : (
             <>
           <View style={{ flexDirection: 'row', alignItems: 'center', marginHorizontal: s(16), marginTop: s(2) }}>
-            <KText style={{ minWidth: s(62), fontFamily: fonts.heavy, fontSize: s(20), color: kk.white }}>{String(index + 1).padStart(2, '0')} / {total}</KText>
+            <KText style={{ minWidth: s(62), fontFamily: fonts.heavy, fontSize: s(20), color: kk.ink }}>{String(index + 1).padStart(2, '0')} / {total}</KText>
             <View style={{ flex: 1, height: s(11), borderRadius: s(6), backgroundColor: kk.track, overflow: 'hidden' }}>
               <LinearGradient colors={[kk.yellowTop, kk.yellowBottom]} style={{ width: `${((index + 1) / total) * 100}%`, height: '100%', borderRadius: s(6) }} />
             </View>
