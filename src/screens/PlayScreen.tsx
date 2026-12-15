@@ -75,13 +75,13 @@ export default function PlayScreen({ locale, hints, onStartMode, onBack, onTabPr
       </View>
 
       {/* hints pill */}
-      <LinearGradient colors={['rgba(14,48,92,0.95)', 'rgba(8,32,66,0.95)']} style={{ marginHorizontal: s(30), marginTop: s(9), height: s(44), borderRadius: s(22), borderWidth: 1, borderColor: 'rgba(96,150,215,0.40)', flexDirection: 'row', alignItems: 'center', justifyContent: 'center' }}>
-        <KText numberOfLines={1} style={{ fontFamily: fonts.bold, fontSize: s(16), color: kk.white }}>{t.hintsLabel}</KText>
+      <LinearGradient colors={[kk.creamA, kk.creamB]} style={{ marginHorizontal: s(30), marginTop: s(9), height: s(44), borderRadius: s(22), borderWidth: 1, borderColor: kk.creamBorder, flexDirection: 'row', alignItems: 'center', justifyContent: 'center' }}>
+        <KText numberOfLines={1} style={{ fontFamily: fonts.bold, fontSize: s(16), color: kk.ink }}>{t.hintsLabel}</KText>
         <Image source={img.iconScissors} resizeMode="contain" style={{ width: s(24), height: s(24), marginLeft: s(9) }} />
-        <KText style={{ fontFamily: fonts.bold, fontSize: s(16), color: kk.white, marginLeft: s(4) }}>50/50 × {hints.fiftyFifty}</KText>
-        <View style={{ width: 1.5, height: s(22), backgroundColor: 'rgba(255,255,255,0.85)', marginHorizontal: s(10) }} />
+        <KText style={{ fontFamily: fonts.bold, fontSize: s(16), color: kk.ink, marginLeft: s(4) }}>50/50 × {hints.fiftyFifty}</KText>
+        <View style={{ width: 1.5, height: s(22), backgroundColor: 'rgba(120,80,20,0.45)', marginHorizontal: s(10) }} />
         <Image source={img.iconBulb} resizeMode="contain" style={{ width: s(24), height: s(24) }} />
-        <KText style={{ fontFamily: fonts.bold, fontSize: s(16), color: kk.white, marginLeft: s(4) }}>{t.hintAnswer.charAt(0) + t.hintAnswer.slice(1).toLowerCase()} × {hints.revealAnswer}</KText>
+        <KText style={{ fontFamily: fonts.bold, fontSize: s(16), color: kk.ink, marginLeft: s(4) }}>{t.hintAnswer.charAt(0) + t.hintAnswer.slice(1).toLowerCase()} × {hints.revealAnswer}</KText>
       </LinearGradient>
     </KKScreen>
   );
