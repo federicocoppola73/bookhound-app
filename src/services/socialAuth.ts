@@ -10,7 +10,7 @@ import type { SupportedLocale } from '../i18n/locales';
 
 const GOOGLE_WEB_CLIENT_ID = process.env.EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID;
 // ID client OAuth iOS (non è un segreto): serve su iPhone perché l'app non usa il file GoogleService-Info.plist.
-const GOOGLE_IOS_CLIENT_ID = process.env.EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID ?? '177867688081-omn5f63pov9fdbh47rrqcu0fk57f05ns.apps.googleusercontent.com';
+const GOOGLE_IOS_CLIENT_ID = process.env.EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID ?? '509832104288-tigu292vhpv0ik6ib3gjr7so2606hefc.apps.googleusercontent.com';
 
 function loadGoogleModule(): any {
   try {

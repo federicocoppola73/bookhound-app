@@ -32,7 +32,7 @@
       [
         "@react-native-google-signin/google-signin",
         {
-          "iosUrlScheme": "com.googleusercontent.apps.DA-SOSTITUIRE"
+          "iosUrlScheme": "com.googleusercontent.apps.509832104288-tigu292vhpv0ik6ib3gjr7so2606hefc"
         }
       ],
       "expo-apple-authentication",
