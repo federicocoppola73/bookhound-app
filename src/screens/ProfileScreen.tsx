@@ -20,6 +20,7 @@ import { getAppleCredential, getGoogleCredential, isAppleAvailable, socialCopy }
 import PasswordInput from '../components/PasswordInput';
 import { isValidEmail, MIN_PASSWORD_LENGTH } from '../utils/validation';
 import CountryPicker from '../components/CountryPicker';
+import { translations } from '../i18n/translations';
 import { DeleteAccountModal, deleteAccountLabel } from '../components/kk/DeleteAccountModal';
 import { ChangePasswordCard } from '../components/kk/ChangePasswordCard';
 import { getCountryName } from '../data/countries';
@@ -488,14 +489,14 @@ export default function ProfileScreen({ locale, authUser, userProfile, onBack, o
         accessibilityRole="button"
         style={{ alignItems: 'center', paddingTop: s(20), paddingBottom: s(6) }}
       >
-        <KText style={{ fontFamily: fonts.bold, fontSize: s(17), color: '#FF6A5F', textTransform: 'uppercase' }}>{labels.signOut}</KText>
+        <KText style={{ fontFamily: fonts.bold, fontSize: s(17), color: '#B3261E', textTransform: 'uppercase' }}>{labels.signOut}</KText>
       </Pressable>
-      {authUser.isAnonymous ? <KText style={[hintStyle, { textAlign: 'center', marginHorizontal: s(24) }]}>{labels.signOutHint}</KText> : null}
+      {authUser.isAnonymous ? <KText style={[hintStyle, { textAlign: 'center', marginHorizontal: s(24), color: kk.inkSoft }]}>{labels.signOutHint}</KText> : null}
       <Pressable onPress={() => setDeleteOpen(true)} accessibilityRole="button" style={{ alignItems: 'center', paddingTop: s(16), paddingBottom: s(4) }}>
-        <KText style={{ fontFamily: fonts.semi, fontSize: s(14), color: '#8FB0D6', textDecorationLine: 'underline', textTransform: 'uppercase' }}>{deleteAccountLabel(locale)}</KText>
+        <KText style={{ fontFamily: fonts.semi, fontSize: s(14), color: kk.inkLink, textDecorationLine: 'underline', textTransform: 'uppercase' }}>{deleteAccountLabel(locale)}</KText>
       </Pressable>
       {deleteOpen ? <DeleteAccountModal locale={locale} onClose={() => setDeleteOpen(false)} /> : null}
-      <KText style={[hintStyle, { textAlign: 'center', marginHorizontal: s(24), marginTop: s(10), color: '#7186A1' }]}>{labels.footer}</KText>
+      <KText style={[hintStyle, { textAlign: 'center', marginHorizontal: s(24), marginTop: s(10), color: kk.inkSoft }]}>{translations[locale].slogan}</KText>
     </KKScreen>
   );
 }

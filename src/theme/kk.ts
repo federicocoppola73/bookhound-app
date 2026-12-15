@@ -9,8 +9,17 @@ export const kk = {
   card: '#0A2D56',
   cardDark: '#07224A',
   cardBorder: 'rgba(96,150,215,0.38)',
-  tabBar: '#13294B',
-  tabBorder: 'rgba(255,210,31,0.40)',
+  /** Blu notte (bottoni su sfondo chiaro). */
+  navy: '#13294B',
+  /** Barra in basso color crema. */
+  tabBar: '#FFF1C9',
+  tabBorder: 'rgba(150,100,25,0.40)',
+  tabLabelOff: '#5B6A88',
+  /** Box color crema (scritte scure al loro interno). */
+  creamA: '#FFFAE9',
+  creamB: '#FBEDC4',
+  creamBorder: 'rgba(150,100,25,0.38)',
+  creamTrack: '#E3CC8E',
   yellow: '#FFD21F',
   yellowTop: '#FFDC23',
   yellowBottom: '#F7B904',

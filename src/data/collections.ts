@@ -1,4 +1,6 @@
-/** Raccolte di figurine di LitMyst: stati del mondo, stati USA e geografia fisica. */
+/** Raccolte di figurine di LitMyst: scrittori, personaggi leggendari e generi letterari.
+ *  Gli id interni (mondo / usa / natura) restano quelli di prima perche' sono scritti anche in firestore.rules:
+ *  mondo = scrittori, usa = personaggi, natura = generi. */
 export type Rarity = 'common' | 'rare' | 'legendary';
 export type AlbumId = 'mondo' | 'usa' | 'natura';
 export type Card = { id: string; number: number; name: string; rarity: Rarity; image: number; albumId: AlbumId };
@@ -13,42 +15,42 @@ const make = (albumId: AlbumId, prefix: string, rows: [string, Rarity, number][]
   rows.map(([name, rarity, image], index) => ({ id: `${prefix}${String(index + 1).padStart(2, '0')}`, number: index + 1, name, rarity, image, albumId }));
 
 const mondo = make('mondo', 'm', [
-  ["Italia", 'common', require('../../assets/cards/m01.jpg')],
-  ["Francia", 'common', require('../../assets/cards/m02.jpg')],
-  ["Giappone", 'legendary', require('../../assets/cards/m03.jpg')],
-  ["Brasile", 'rare', require('../../assets/cards/m04.jpg')],
-  ["India", 'rare', require('../../assets/cards/m05.jpg')],
-  ["Canada", 'common', require('../../assets/cards/m06.jpg')],
-  ["Cina", 'common', require('../../assets/cards/m07.jpg')],
-  ["Grecia", 'common', require('../../assets/cards/m08.jpg')],
-  ["Sudafrica", 'rare', require('../../assets/cards/m09.jpg')],
-  ["Australia", 'legendary', require('../../assets/cards/m10.jpg')],
+  ["Dante Alighieri", 'legendary', require('../../assets/cards/m01.jpg')],
+  ["William Shakespeare", 'legendary', require('../../assets/cards/m02.jpg')],
+  ["Miguel de Cervantes", 'rare', require('../../assets/cards/m03.jpg')],
+  ["Victor Hugo", 'rare', require('../../assets/cards/m04.jpg')],
+  ["Lev Tolstoj", 'rare', require('../../assets/cards/m05.jpg')],
+  ["Jane Austen", 'common', require('../../assets/cards/m06.jpg')],
+  ["Johann Wolfgang von Goethe", 'common', require('../../assets/cards/m07.jpg')],
+  ["Edgar Allan Poe", 'common', require('../../assets/cards/m08.jpg')],
+  ["Fëdor Dostoevskij", 'common', require('../../assets/cards/m09.jpg')],
+  ["Natsume Sōseki", 'common', require('../../assets/cards/m10.jpg')],
 ]);
 
 const usa = make('usa', 'u', [
-  ["California", 'rare', require('../../assets/cards/u01.jpg')],
-  ["New York", 'common', require('../../assets/cards/u02.jpg')],
-  ["Texas", 'common', require('../../assets/cards/u03.jpg')],
-  ["Florida", 'common', require('../../assets/cards/u04.jpg')],
-  ["Alaska", 'legendary', require('../../assets/cards/u05.jpg')],
-  ["Hawaii", 'legendary', require('../../assets/cards/u06.jpg')],
-  ["Arizona", 'rare', require('../../assets/cards/u07.jpg')],
-  ["Nevada", 'common', require('../../assets/cards/u08.jpg')],
-  ["Washington", 'common', require('../../assets/cards/u09.jpg')],
-  ["Colorado", 'rare', require('../../assets/cards/u10.jpg')],
+  ["Ulisse", 'legendary', require('../../assets/cards/u01.jpg')],
+  ["Sherlock Holmes", 'legendary', require('../../assets/cards/u02.jpg')],
+  ["Amleto", 'rare', require('../../assets/cards/u03.jpg')],
+  ["Don Chisciotte", 'rare', require('../../assets/cards/u04.jpg')],
+  ["Dracula", 'rare', require('../../assets/cards/u05.jpg')],
+  ["Alice", 'common', require('../../assets/cards/u06.jpg')],
+  ["Pinocchio", 'common', require('../../assets/cards/u07.jpg')],
+  ["Capitano Achab", 'common', require('../../assets/cards/u08.jpg')],
+  ["Conte di Montecristo", 'common', require('../../assets/cards/u09.jpg')],
+  ["La creatura di Frankenstein", 'common', require('../../assets/cards/u10.jpg')],
 ]);
 
 const natura = make('natura', 'n', [
-  ["Montagna", 'common', require('../../assets/cards/n01.jpg')],
-  ["Lago", 'common', require('../../assets/cards/n02.jpg')],
-  ["Vulcano", 'legendary', require('../../assets/cards/n03.jpg')],
-  ["Deserto", 'common', require('../../assets/cards/n04.jpg')],
-  ["Ghiacciaio", 'rare', require('../../assets/cards/n05.jpg')],
-  ["Fiume", 'common', require('../../assets/cards/n06.jpg')],
-  ["Isola", 'rare', require('../../assets/cards/n07.jpg')],
-  ["Foresta", 'rare', require('../../assets/cards/n08.jpg')],
-  ["Oceano", 'rare', require('../../assets/cards/n09.jpg')],
-  ["Cascata", 'legendary', require('../../assets/cards/n10.jpg')],
+  ["Epica", 'legendary', require('../../assets/cards/n01.jpg')],
+  ["Fantasy", 'legendary', require('../../assets/cards/n02.jpg')],
+  ["Giallo", 'rare', require('../../assets/cards/n03.jpg')],
+  ["Fantascienza", 'rare', require('../../assets/cards/n04.jpg')],
+  ["Horror gotico", 'rare', require('../../assets/cards/n05.jpg')],
+  ["Poesia", 'common', require('../../assets/cards/n06.jpg')],
+  ["Romanzo storico", 'common', require('../../assets/cards/n07.jpg')],
+  ["Avventura", 'common', require('../../assets/cards/n08.jpg')],
+  ["Teatro", 'common', require('../../assets/cards/n09.jpg')],
+  ["Fiaba", 'common', require('../../assets/cards/n10.jpg')],
 ]);
 
 /** Gli album entrano nell'estrazione giornaliera solo se elencati qui. */

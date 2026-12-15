@@ -14,7 +14,9 @@ import {
   View,
 } from 'react-native';
 import type { SupportedLocale } from '../i18n/locales';
+import { LinearGradient } from 'expo-linear-gradient';
 import { colors } from '../theme/colors';
+import { kk } from '../theme/kk';
 import { translations } from '../i18n/translations';
 import CountryPicker from '../components/CountryPicker';
 import PasswordInput from '../components/PasswordInput';
@@ -44,11 +46,11 @@ export default function AuthScreen({ locale, onAuthenticated }: Props) {
   useEffect(() => { void isAppleAvailable().then(setAppleAvailable); }, []);
 
   const copyByLocale = {
-    it: { eyebrow:'BENVENUTO NEL GIOCO', title:'ENTRA IN PARTITA.', subtitle:'Accedi per salvare i tuoi progressi e scalare la classifica.', guest:'CONTINUA COME OSPITE', login:'ACCEDI', register:'CREA ACCOUNT', email:'EMAIL', nickname:'NICKNAME', nationality:'NAZIONALITÀ (FACOLTATIVA)', password:'PASSWORD', confirm:'CONFERMA PASSWORD', submitLogin:'ACCEDI', submitRegister:'CREA ACCOUNT', back:'INDIETRO', switchLogin:'Hai già un account? Accedi', switchRegister:'Non hai un account? Registrati', guestNote:'Potrai creare un account in seguito e conservare i tuoi progressi.', footer:'SEGUI GLI INDIZI. SCOPRI IL MONDO.', passwordMismatch:'Le password non coincidono.', required:'Compila tutti i campi richiesti.', genericError:'Operazione non riuscita. Controlla i dati e riprova.', resetLink:'Password dimenticata?', resetTitle:'RECUPERA PASSWORD', resetSubmit:'INVIA LINK DI RESET', resetSent:'Se l’indirizzo è associato a un account, riceverai un’email con le istruzioni per reimpostare la password.', resetBack:'TORNA AL LOGIN', },
-    en: { eyebrow:'WELCOME TO THE GAME', title:'GET IN THE GAME.', subtitle:'Sign in to save your progress and climb the leaderboard.', guest:'CONTINUE AS GUEST', login:'LOG IN', register:'CREATE ACCOUNT', email:'EMAIL', nickname:'NICKNAME', nationality:'NATIONALITY (OPTIONAL)', password:'PASSWORD', confirm:'CONFIRM PASSWORD', submitLogin:'LOG IN', submitRegister:'CREATE ACCOUNT', back:'BACK', switchLogin:'Already have an account? Log in', switchRegister:"Don't have an account? Sign up", guestNote:'You can create an account later and keep your progress.', footer:'FOLLOW THE CLUES. EXPLORE THE WORLD.', passwordMismatch:'Passwords do not match.', required:'Please complete all required fields.', genericError:'Something went wrong. Check your details and try again.', resetLink:'Forgot password?', resetTitle:'RESET PASSWORD', resetSubmit:'SEND RESET LINK', resetSent:'If the address is associated with an account, you will receive an email with instructions to reset your password.', resetBack:'BACK TO LOG IN', },
-    es: { eyebrow:'TE DAMOS LA BIENVENIDA', title:'ENTRA EN EL JUEGO.', subtitle:'Inicia sesión para guardar tu progreso y subir en la clasificación.', guest:'CONTINUAR COMO INVITADO', login:'INICIAR SESIÓN', register:'CREAR CUENTA', email:'CORREO ELECTRÓNICO', nickname:'APODO', nationality:'NACIONALIDAD (OPCIONAL)', password:'CONTRASEÑA', confirm:'CONFIRMAR CONTRASEÑA', submitLogin:'INICIAR SESIÓN', submitRegister:'CREAR CUENTA', back:'VOLVER', switchLogin:'¿Ya tienes una cuenta? Inicia sesión', switchRegister:'¿No tienes cuenta? Regístrate', guestNote:'Puedes crear una cuenta más adelante y conservar tu progreso.', footer:'SIGUE LAS PISTAS. EXPLORA EL MUNDO.', passwordMismatch:'Las contraseñas no coinciden.', required:'Completa todos los campos obligatorios.', genericError:'No se pudo completar la operación. Comprueba los datos e inténtalo de nuevo.', resetLink:'¿Olvidaste tu contraseña?', resetTitle:'RESTABLECER CONTRASEÑA', resetSubmit:'ENVIAR ENLACE', resetSent:'Si la dirección está asociada a una cuenta, recibirás un correo con instrucciones para restablecer la contraseña.', resetBack:'VOLVER AL INICIO DE SESIÓN', },
-    fr: { eyebrow:'BIENVENUE DANS LE JEU', title:'ENTREZ DANS LE JEU.', subtitle:'Connectez-vous pour sauvegarder votre progression et grimper au classement.', guest:'CONTINUER EN INVITÉ', login:'SE CONNECTER', register:'CRÉER UN COMPTE', email:'E-MAIL', nickname:'PSEUDONYME', nationality:'NATIONALITÉ (FACULTATIVE)', password:'MOT DE PASSE', confirm:'CONFIRMER LE MOT DE PASSE', submitLogin:'SE CONNECTER', submitRegister:'CRÉER UN COMPTE', back:'RETOUR', switchLogin:'Vous avez déjà un compte ? Connectez-vous', switchRegister:'Pas encore de compte ? Inscrivez-vous', guestNote:'Vous pourrez créer un compte plus tard et conserver votre progression.', footer:'SUIVEZ LES INDICES. EXPLOREZ LE MONDE.', passwordMismatch:'Les mots de passe ne correspondent pas.', required:'Veuillez remplir tous les champs obligatoires.', genericError:'Échec de l’opération. Vérifiez vos informations et réessayez.', resetLink:'Mot de passe oublié ?', resetTitle:'RÉINITIALISER LE MOT DE PASSE', resetSubmit:'ENVOYER LE LIEN', resetSent:'Si cette adresse est associée à un compte, vous recevrez un e-mail avec les instructions de réinitialisation.', resetBack:'RETOUR À LA CONNEXION', },
-    de: { eyebrow:'WILLKOMMEN IM SPIEL', title:'SEI DABEI.', subtitle:'Melde dich an, um deinen Fortschritt zu speichern und in der Rangliste aufzusteigen.', guest:'ALS GAST FORTFAHREN', login:'ANMELDEN', register:'KONTO ERSTELLEN', email:'E-MAIL', nickname:'SPITZNAME', nationality:'NATIONALITÄT (OPTIONAL)', password:'PASSWORT', confirm:'PASSWORT BESTÄTIGEN', submitLogin:'ANMELDEN', submitRegister:'KONTO ERSTELLEN', back:'ZURÜCK', switchLogin:'Du hast bereits ein Konto? Anmelden', switchRegister:'Noch kein Konto? Registrieren', guestNote:'Du kannst später ein Konto erstellen und deinen Fortschritt behalten.', footer:'FOLGE DEN HINWEISEN. ENTDECKE DIE WELT.', passwordMismatch:'Die Passwörter stimmen nicht überein.', required:'Bitte fülle alle Pflichtfelder aus.', genericError:'Der Vorgang ist fehlgeschlagen. Prüfe deine Angaben und versuche es erneut.', resetLink:'Passwort vergessen?', resetTitle:'PASSWORT ZURÜCKSETZEN', resetSubmit:'RESET-LINK SENDEN', resetSent:'Wenn die Adresse mit einem Konto verknüpft ist, erhältst du eine E-Mail mit Anweisungen zum Zurücksetzen des Passworts.', resetBack:'ZURÜCK ZUR ANMELDUNG' }
+    it: { eyebrow:'BENVENUTO NEL GIOCO', title:'ENTRA NELLA STORIA.', subtitle:'Accedi per salvare i tuoi progressi e scalare la classifica.', guest:'CONTINUA COME OSPITE', login:'ACCEDI', register:'CREA ACCOUNT', email:'EMAIL', nickname:'NICKNAME', nationality:'NAZIONALITÀ (FACOLTATIVA)', password:'PASSWORD', confirm:'CONFERMA PASSWORD', submitLogin:'ACCEDI', submitRegister:'CREA ACCOUNT', back:'INDIETRO', switchLogin:'Hai già un account? Accedi', switchRegister:'Non hai un account? Registrati', guestNote:'Potrai creare un account in seguito e conservare i tuoi progressi.', footer:'SEGUI GLI INDIZI. SCOPRI IL MONDO.', passwordMismatch:'Le password non coincidono.', required:'Compila tutti i campi richiesti.', genericError:'Operazione non riuscita. Controlla i dati e riprova.', resetLink:'Password dimenticata?', resetTitle:'RECUPERA PASSWORD', resetSubmit:'INVIA LINK DI RESET', resetSent:'Se l’indirizzo è associato a un account, riceverai un’email con le istruzioni per reimpostare la password.', resetBack:'TORNA AL LOGIN', },
+    en: { eyebrow:'WELCOME TO THE GAME', title:'STEP INTO THE STORY.', subtitle:'Sign in to save your progress and climb the leaderboard.', guest:'CONTINUE AS GUEST', login:'LOG IN', register:'CREATE ACCOUNT', email:'EMAIL', nickname:'NICKNAME', nationality:'NATIONALITY (OPTIONAL)', password:'PASSWORD', confirm:'CONFIRM PASSWORD', submitLogin:'LOG IN', submitRegister:'CREATE ACCOUNT', back:'BACK', switchLogin:'Already have an account? Log in', switchRegister:"Don't have an account? Sign up", guestNote:'You can create an account later and keep your progress.', footer:'FOLLOW THE CLUES. EXPLORE THE WORLD.', passwordMismatch:'Passwords do not match.', required:'Please complete all required fields.', genericError:'Something went wrong. Check your details and try again.', resetLink:'Forgot password?', resetTitle:'RESET PASSWORD', resetSubmit:'SEND RESET LINK', resetSent:'If the address is associated with an account, you will receive an email with instructions to reset your password.', resetBack:'BACK TO LOG IN', },
+    es: { eyebrow:'TE DAMOS LA BIENVENIDA', title:'ENTRA EN LA HISTORIA.', subtitle:'Inicia sesión para guardar tu progreso y subir en la clasificación.', guest:'CONTINUAR COMO INVITADO', login:'INICIAR SESIÓN', register:'CREAR CUENTA', email:'CORREO ELECTRÓNICO', nickname:'APODO', nationality:'NACIONALIDAD (OPCIONAL)', password:'CONTRASEÑA', confirm:'CONFIRMAR CONTRASEÑA', submitLogin:'INICIAR SESIÓN', submitRegister:'CREAR CUENTA', back:'VOLVER', switchLogin:'¿Ya tienes una cuenta? Inicia sesión', switchRegister:'¿No tienes cuenta? Regístrate', guestNote:'Puedes crear una cuenta más adelante y conservar tu progreso.', footer:'SIGUE LAS PISTAS. EXPLORA EL MUNDO.', passwordMismatch:'Las contraseñas no coinciden.', required:'Completa todos los campos obligatorios.', genericError:'No se pudo completar la operación. Comprueba los datos e inténtalo de nuevo.', resetLink:'¿Olvidaste tu contraseña?', resetTitle:'RESTABLECER CONTRASEÑA', resetSubmit:'ENVIAR ENLACE', resetSent:'Si la dirección está asociada a una cuenta, recibirás un correo con instrucciones para restablecer la contraseña.', resetBack:'VOLVER AL INICIO DE SESIÓN', },
+    fr: { eyebrow:'BIENVENUE DANS LE JEU', title:'ENTREZ DANS L’HISTOIRE.', subtitle:'Connectez-vous pour sauvegarder votre progression et grimper au classement.', guest:'CONTINUER EN INVITÉ', login:'SE CONNECTER', register:'CRÉER UN COMPTE', email:'E-MAIL', nickname:'PSEUDONYME', nationality:'NATIONALITÉ (FACULTATIVE)', password:'MOT DE PASSE', confirm:'CONFIRMER LE MOT DE PASSE', submitLogin:'SE CONNECTER', submitRegister:'CRÉER UN COMPTE', back:'RETOUR', switchLogin:'Vous avez déjà un compte ? Connectez-vous', switchRegister:'Pas encore de compte ? Inscrivez-vous', guestNote:'Vous pourrez créer un compte plus tard et conserver votre progression.', footer:'SUIVEZ LES INDICES. EXPLOREZ LE MONDE.', passwordMismatch:'Les mots de passe ne correspondent pas.', required:'Veuillez remplir tous les champs obligatoires.', genericError:'Échec de l’opération. Vérifiez vos informations et réessayez.', resetLink:'Mot de passe oublié ?', resetTitle:'RÉINITIALISER LE MOT DE PASSE', resetSubmit:'ENVOYER LE LIEN', resetSent:'Si cette adresse est associée à un compte, vous recevrez un e-mail avec les instructions de réinitialisation.', resetBack:'RETOUR À LA CONNEXION', },
+    de: { eyebrow:'WILLKOMMEN IM SPIEL', title:'TRITT IN DIE GESCHICHTE EIN.', subtitle:'Melde dich an, um deinen Fortschritt zu speichern und in der Rangliste aufzusteigen.', guest:'ALS GAST FORTFAHREN', login:'ANMELDEN', register:'KONTO ERSTELLEN', email:'E-MAIL', nickname:'SPITZNAME', nationality:'NATIONALITÄT (OPTIONAL)', password:'PASSWORT', confirm:'PASSWORT BESTÄTIGEN', submitLogin:'ANMELDEN', submitRegister:'KONTO ERSTELLEN', back:'ZURÜCK', switchLogin:'Du hast bereits ein Konto? Anmelden', switchRegister:'Noch kein Konto? Registrieren', guestNote:'Du kannst später ein Konto erstellen und deinen Fortschritt behalten.', footer:'FOLGE DEN HINWEISEN. ENTDECKE DIE WELT.', passwordMismatch:'Die Passwörter stimmen nicht überein.', required:'Bitte fülle alle Pflichtfelder aus.', genericError:'Der Vorgang ist fehlgeschlagen. Prüfe deine Angaben und versuche es erneut.', resetLink:'Passwort vergessen?', resetTitle:'PASSWORT ZURÜCKSETZEN', resetSubmit:'RESET-LINK SENDEN', resetSent:'Wenn die Adresse mit einem Konto verknüpft ist, erhältst du eine E-Mail mit Anweisungen zum Zurücksetzen des Passworts.', resetBack:'ZURÜCK ZUR ANMELDUNG' }
   } as const;
   const copy = { ...copyByLocale[locale], footer: t.slogan };
 
@@ -162,12 +164,13 @@ export default function AuthScreen({ locale, onAuthenticated }: Props) {
   };
 
   return (
-    <SafeAreaView style={styles.safe}>
-      <StatusBar barStyle="light-content" />
+    <LinearGradient colors={[kk.bgTop, kk.bgMid, kk.bgLow, kk.bgBottom]} style={styles.safe}>
+    <SafeAreaView style={styles.safeInner}>
+      <StatusBar barStyle="dark-content" />
       <KeyboardAvoidingView style={styles.flex} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
         <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
           <View style={styles.brandRow}>
-            <Text style={styles.brand}>TERRA<Text style={styles.brandAccent}>HOUND</Text></Text>
+            <Text style={styles.brand}>LIT<Text style={styles.brandAccent}>MYST</Text></Text>
             <Text style={styles.kicker}>{t.kicker}</Text>
           </View>
 
@@ -181,7 +184,7 @@ export default function AuthScreen({ locale, onAuthenticated }: Props) {
           {mode === 'choice' ? (
             <View style={styles.actions}>
               <Pressable disabled={busy} onPress={() => void run(continueAsGuest)} style={({ pressed }) => [styles.primaryButton, pressed && styles.pressed, busy && styles.disabled]}>
-                {busy ? <ActivityIndicator color={colors.midnightNavy} /> : <Text style={styles.primaryText}>{copy.guest}</Text>}
+                {busy ? <ActivityIndicator color={kk.yellow} /> : <Text style={styles.primaryText}>{copy.guest}</Text>}
               </Pressable>
               <Pressable onPress={() => { setError(''); setMode('login'); }} style={styles.secondaryButton}>
                 <Text style={styles.secondaryText}>{copy.login}</Text>
@@ -212,7 +215,7 @@ export default function AuthScreen({ locale, onAuthenticated }: Props) {
               <Text style={styles.fieldLabel}>{copy.nationality}</Text>
               <CountryPicker locale={locale} value={countryCode} onChange={setCountryCode} />
               <Pressable disabled={busy} onPress={submitSocialProfile} style={({ pressed }) => [styles.primaryButton, styles.formSubmit, pressed && styles.pressed, busy && styles.disabled]}>
-                {busy ? <ActivityIndicator color={colors.midnightNavy} /> : <Text style={styles.primaryText}>{copy.submitRegister}</Text>}
+                {busy ? <ActivityIndicator color={kk.yellow} /> : <Text style={styles.primaryText}>{copy.submitRegister}</Text>}
               </Pressable>
             </View>
           ) : (
@@ -245,11 +248,11 @@ export default function AuthScreen({ locale, onAuthenticated }: Props) {
               )}
               {mode === 'reset' ? (
                 <Pressable disabled={busy} onPress={() => void submitReset()} style={({ pressed }) => [styles.primaryButton, styles.formSubmit, pressed && styles.pressed, busy && styles.disabled]}>
-                  {busy ? <ActivityIndicator color={colors.midnightNavy} /> : <Text style={styles.primaryText}>{copy.resetSubmit}</Text>}
+                  {busy ? <ActivityIndicator color={kk.yellow} /> : <Text style={styles.primaryText}>{copy.resetSubmit}</Text>}
                 </Pressable>
               ) : (
                 <Pressable disabled={busy} onPress={submit} style={({ pressed }) => [styles.primaryButton, styles.formSubmit, pressed && styles.pressed, busy && styles.disabled]}>
-                  {busy ? <ActivityIndicator color={colors.midnightNavy} /> : <Text style={styles.primaryText}>{mode === 'register' ? copy.submitRegister : copy.submitLogin}</Text>}
+                  {busy ? <ActivityIndicator color={kk.yellow} /> : <Text style={styles.primaryText}>{mode === 'register' ? copy.submitRegister : copy.submitLogin}</Text>}
                 </Pressable>
               )}
               {!!notice && <Text style={styles.success}>{notice}</Text>}
@@ -281,52 +284,54 @@ export default function AuthScreen({ locale, onAuthenticated }: Props) {
         </ScrollView>
       </KeyboardAvoidingView>
     </SafeAreaView>
+    </LinearGradient>
   );
 }
 
 const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: '#17407F' },
+  safe: { flex: 1 },
+  safeInner: { flex: 1 },
   flex: { flex: 1 },
   content: { flexGrow: 1, paddingHorizontal: 24, paddingTop: (StatusBar.currentHeight ?? 0) + 22, paddingBottom: 46, justifyContent: 'space-between' },
   brandRow: { alignItems: 'center' },
-  brand: { color: colors.white, fontSize: 25, fontWeight: '900', letterSpacing: 2 },
-  brandAccent: { color: colors.iceBlue },
-  kicker: { color: colors.muted, fontSize: 9, fontWeight: '800', letterSpacing: 2, marginTop: 5 },
+  brand: { color: kk.ink, fontSize: 25, fontWeight: '900', letterSpacing: 2 },
+  brandAccent: { color: kk.inkAccent },
+  kicker: { color: kk.inkSoft, fontSize: 9, fontWeight: '800', letterSpacing: 2, marginTop: 5 },
   hero: { alignItems: 'center', marginTop: 24, marginBottom: 20 },
   logoMark: { width: 120, height: 120, borderRadius: 28, marginBottom: 18 },
   ballMark: { width: 66, height: 66, borderRadius: 22, backgroundColor: '#142F4D', borderWidth: 1, borderColor: '#28527A', alignItems: 'center', justifyContent: 'center', marginBottom: 22 },
   ball: { fontSize: 32 },
-  eyebrow: { color: colors.gold, fontSize: 10, fontWeight: '900', letterSpacing: 2 },
-  title: { color: colors.white, fontSize: 30, lineHeight: 36, fontWeight: '900', textAlign: 'center', marginTop: 10 },
-  subtitle: { color: colors.muted, fontSize: 13, lineHeight: 20, textAlign: 'center', marginTop: 10, maxWidth: 300 },
+  eyebrow: { color: kk.inkAccent, fontSize: 10, fontWeight: '900', letterSpacing: 2 },
+  title: { color: kk.ink, fontSize: 30, lineHeight: 36, fontWeight: '900', textAlign: 'center', marginTop: 10 },
+  subtitle: { color: kk.inkSoft, fontSize: 13, lineHeight: 20, textAlign: 'center', marginTop: 10, maxWidth: 300 },
   actions: { gap: 12, marginTop: 8 },
-  primaryButton: { minHeight: 54, borderRadius: 14, backgroundColor: colors.gold, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 16 },
-  primaryText: { color: colors.midnightNavy, fontSize: 13, fontWeight: '900', letterSpacing: 0.8 },
-  secondaryButton: { minHeight: 52, borderRadius: 14, backgroundColor: colors.electricBlue, alignItems: 'center', justifyContent: 'center' },
-  secondaryText: { color: colors.white, fontSize: 13, fontWeight: '900', letterSpacing: 0.8 },
-  outlineButton: { minHeight: 52, borderRadius: 14, borderWidth: 1, borderColor: colors.iceBlue, alignItems: 'center', justifyContent: 'center' },
-  outlineText: { color: colors.iceBlue, fontSize: 13, fontWeight: '900', letterSpacing: 0.8 },
+  primaryButton: { minHeight: 54, borderRadius: 14, backgroundColor: kk.navy, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 16 },
+  primaryText: { color: kk.yellow, fontSize: 13, fontWeight: '900', letterSpacing: 0.8 },
+  secondaryButton: { minHeight: 52, borderRadius: 14, backgroundColor: kk.yellow, alignItems: 'center', justifyContent: 'center' },
+  secondaryText: { color: kk.navy, fontSize: 13, fontWeight: '900', letterSpacing: 0.8 },
+  outlineButton: { minHeight: 52, borderRadius: 14, borderWidth: 1, borderColor: kk.ink, alignItems: 'center', justifyContent: 'center' },
+  outlineText: { color: kk.ink, fontSize: 13, fontWeight: '900', letterSpacing: 0.8 },
   orRow: { flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 2 },
-  orLine: { flex: 1, height: 1, backgroundColor: '#3B6399' },
-  orText: { color: colors.muted, fontSize: 10, fontWeight: '900', letterSpacing: 1.4 },
+  orLine: { flex: 1, height: 1, backgroundColor: 'rgba(75,63,34,0.35)' },
+  orText: { color: kk.inkSoft, fontSize: 10, fontWeight: '900', letterSpacing: 1.4 },
   googleButton: { minHeight: 52, borderRadius: 14, backgroundColor: '#FFFFFF', flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10 },
   googleG: { color: '#4285F4', fontSize: 20, fontWeight: '900' },
   googleText: { color: '#1F1F1F', fontSize: 13, fontWeight: '900', letterSpacing: 0.6 },
   appleButton: { minHeight: 52, borderRadius: 14, backgroundColor: '#000000', borderWidth: 1, borderColor: '#3A3A3A', flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10 },
   appleMark: { color: '#FFFFFF', fontSize: 22 },
   appleText: { color: '#FFFFFF', fontSize: 13, fontWeight: '900', letterSpacing: 0.6 },
-  note: { color: colors.muted, fontSize: 11, lineHeight: 17, textAlign: 'center', marginTop: 3 },
+  note: { color: kk.inkSoft, fontSize: 11, lineHeight: 17, textAlign: 'center', marginTop: 3 },
   form: { gap: 7, marginTop: 2 },
   backButton: { alignSelf: 'flex-start', paddingVertical: 3, marginBottom: 2 },
-  backText: { color: colors.iceBlue, fontSize: 12, fontWeight: '800' },
-  fieldLabel: { color: colors.gold, fontSize: 10, fontWeight: '900', letterSpacing: 1, marginTop: 4 },
+  backText: { color: kk.inkLink, fontSize: 12, fontWeight: '800' },
+  fieldLabel: { color: kk.inkAccent, fontSize: 10, fontWeight: '900', letterSpacing: 1, marginTop: 4 },
   input: { minHeight: 45, borderRadius: 12, borderWidth: 1, borderColor: '#3B6399', backgroundColor: '#10305F', color: colors.white, paddingHorizontal: 14, fontSize: 14 },
   formSubmit: { marginTop: 8 },
   switchButton: { alignItems: 'center', paddingVertical: 10 },
-  switchText: { color: colors.iceBlue, fontSize: 12, fontWeight: '700' },
+  switchText: { color: kk.inkLink, fontSize: 12, fontWeight: '700' },
   error: { color: '#7A3212', backgroundColor: '#FFF0D6', borderWidth: 1, borderColor: '#E8B96A', borderRadius: 10, paddingVertical: 8, paddingHorizontal: 10, fontSize: 12, lineHeight: 16, fontWeight: '700', textAlign: 'center', marginTop: 2, marginBottom: 3 },
-  success: { color: '#A8E6B0', fontSize: 12, lineHeight: 17, fontWeight: '700', textAlign: 'center', marginTop: 4 },
-  footer: { color: colors.iceBlue, fontSize: 9, fontWeight: '900', letterSpacing: 1.4, textAlign: 'center', marginTop: 30 },
+  success: { color: '#1F5C2A', fontSize: 12, lineHeight: 17, fontWeight: '700', textAlign: 'center', marginTop: 4 },
+  footer: { color: kk.inkSoft, fontSize: 9, fontWeight: '900', letterSpacing: 1.4, textAlign: 'center', marginTop: 30 },
   pressed: { opacity: 0.82 },
   disabled: { opacity: 0.6 },
 });

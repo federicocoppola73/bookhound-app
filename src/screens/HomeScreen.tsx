@@ -61,16 +61,16 @@ export default function HomeScreen({ locale, xp, level, hints, dailyChallenge, d
 
       {/* XP / LEVEL */}
       <View style={{ marginHorizontal: s(15), marginTop: s(4) }}>
-        <LinearGradient colors={['#0B315C', '#07244B']} style={[styles.card, { height: s(69), borderRadius: s(20) }]}>
+        <LinearGradient colors={[kk.creamA, kk.creamB]} style={[styles.card, { height: s(69), borderRadius: s(20) }]}>
           <View style={{ paddingLeft: s(95), paddingRight: s(12), flex: 1, justifyContent: 'center' }}>
-            <KText style={{ fontFamily: fonts.heavy, fontSize: s(27), lineHeight: s(30), color: kk.white }}>{xpLabel} XP</KText>
-            <View style={{ marginTop: s(4), width: s(187), height: s(11), borderRadius: s(6), backgroundColor: kk.track, overflow: 'hidden' }}>
+            <KText style={{ fontFamily: fonts.heavy, fontSize: s(27), lineHeight: s(30), color: kk.ink }}>{xpLabel} XP</KText>
+            <View style={{ marginTop: s(4), width: s(187), height: s(11), borderRadius: s(6), backgroundColor: kk.creamTrack, overflow: 'hidden' }}>
               <LinearGradient colors={[kk.yellowTop, kk.yellowBottom]} style={{ width: `${Math.round(fraction * 100)}%`, height: '100%', borderRadius: s(6) }} />
             </View>
           </View>
           <View style={{ position: 'absolute', right: s(14), top: 0, bottom: 0, justifyContent: 'center', alignItems: 'flex-end' }}>
-            <KText style={{ fontFamily: fonts.heavy, fontSize: s(22), lineHeight: s(25), color: kk.yellow }}>{xp === null ? '—' : `${formatNumber(xpToNext, locale)} XP`}</KText>
-            <KText style={{ fontFamily: fonts.semi, fontSize: s(15), lineHeight: s(19), color: '#9FB4D0' }}>{t.toLevel} {nextLevel}</KText>
+            <KText style={{ fontFamily: fonts.heavy, fontSize: s(22), lineHeight: s(25), color: kk.inkAccent }}>{xp === null ? '—' : `${formatNumber(xpToNext, locale)} XP`}</KText>
+            <KText style={{ fontFamily: fonts.semi, fontSize: s(15), lineHeight: s(19), color: kk.inkSoft }}>{t.toLevel} {nextLevel}</KText>
           </View>
         </LinearGradient>
         <Pressable onPress={() => onTabPress('profile')} accessibilityRole="button" accessibilityLabel={t.tabProfile} style={{ position: 'absolute', left: s(6), top: s(-5), width: s(65), height: s(78), alignItems: 'center', justifyContent: 'center' }}>
@@ -110,12 +110,12 @@ export default function HomeScreen({ locale, xp, level, hints, dailyChallenge, d
       {/* TODAY IN FOOTBALL */}
       <Pressable onPress={() => setShowToday(true)} accessibilityRole="button" accessibilityLabel={t.todayLabel} style={{ flexDirection: 'row', marginHorizontal: s(7), marginTop: s(10), height: s(74) }}>
         <Image source={img.thumbToday} resizeMode="cover" style={{ width: s(100), height: s(74), borderRadius: s(16), borderWidth: 1.5, borderColor: 'rgba(60,150,230,0.7)' }} />
-        <LinearGradient colors={['#0B315C', '#07244B']} style={[styles.card, { flex: 1, marginLeft: s(8), borderRadius: s(20), paddingLeft: s(12), paddingRight: s(14), flexDirection: 'row', alignItems: 'center' }]}>
+        <LinearGradient colors={[kk.creamA, kk.creamB]} style={[styles.card, { flex: 1, marginLeft: s(8), borderRadius: s(20), paddingLeft: s(12), paddingRight: s(14), flexDirection: 'row', alignItems: 'center' }]}>
           <View style={{ flex: 1 }}>
-            <KText style={{ fontFamily: fonts.heavy, fontSize: s(16.5), lineHeight: s(19), color: kk.yellow, letterSpacing: 0.2 }}>{t.todayLabel}</KText>
-            <KText numberOfLines={2} style={{ maxWidth: s(170), fontFamily: fonts.semi, fontSize: s(21), lineHeight: s(24), color: kk.white, marginTop: s(2) }}>{t.todayTitle}</KText>
+            <KText style={{ fontFamily: fonts.heavy, fontSize: s(16.5), lineHeight: s(19), color: kk.inkAccent, letterSpacing: 0.2 }}>{t.todayLabel}</KText>
+            <KText numberOfLines={2} style={{ maxWidth: s(170), fontFamily: fonts.semi, fontSize: s(21), lineHeight: s(24), color: kk.ink, marginTop: s(2) }}>{t.todayTitle}</KText>
           </View>
-          <Chevron size={s(14)} thickness={s(3.4)} />
+          <Chevron size={s(14)} thickness={s(3.4)} color={kk.ink} />
         </LinearGradient>
       </Pressable>
       <TodayModal visible={showToday} locale={locale} onClose={() => setShowToday(false)} />
@@ -125,12 +125,12 @@ export default function HomeScreen({ locale, xp, level, hints, dailyChallenge, d
 
 function HintCard({ s, icon, title, count, caption }: { s: (n: number) => number; icon: number; title: string; count: number; caption: string }) {
   return (
-    <LinearGradient colors={['#0B315C', '#07244B']} style={[styles.card, { flex: 1, height: s(70), borderRadius: s(20), flexDirection: 'row', alignItems: 'center', paddingLeft: s(14) }]}>
+    <LinearGradient colors={[kk.creamA, kk.creamB]} style={[styles.card, { flex: 1, height: s(70), borderRadius: s(20), flexDirection: 'row', alignItems: 'center', paddingLeft: s(14) }]}>
       <Image source={icon} resizeMode="contain" style={{ width: s(42), height: s(42) }} />
       <View style={{ marginLeft: s(14), flex: 1 }}>
-        <KText numberOfLines={1} style={{ fontFamily: fonts.condHeavy, fontSize: s(23), lineHeight: s(25), color: kk.white, letterSpacing: 0.3 }}>{title}</KText>
-        <KText style={{ fontFamily: fonts.bold, fontSize: s(21), lineHeight: s(24), color: kk.white }}>× {count}</KText>
-        <KText numberOfLines={1} style={{ fontFamily: fonts.semi, fontSize: s(14), lineHeight: s(16), color: '#D5E4F7' }}>{caption}</KText>
+        <KText numberOfLines={1} style={{ fontFamily: fonts.condHeavy, fontSize: s(23), lineHeight: s(25), color: kk.ink, letterSpacing: 0.3 }}>{title}</KText>
+        <KText style={{ fontFamily: fonts.bold, fontSize: s(21), lineHeight: s(24), color: kk.ink }}>× {count}</KText>
+        <KText numberOfLines={1} style={{ fontFamily: fonts.semi, fontSize: s(14), lineHeight: s(16), color: kk.inkSoft }}>{caption}</KText>
       </View>
     </LinearGradient>
   );
@@ -138,5 +138,5 @@ function HintCard({ s, icon, title, count, caption }: { s: (n: number) => number
 
 const styles = StyleSheet.create({
   gear: { position: 'absolute', backgroundColor: 'rgba(5,22,48,0.55)', alignItems: 'center', justifyContent: 'center' },
-  card: { borderWidth: 1, borderColor: kk.cardBorder, shadowColor: '#000', shadowOpacity: 0.3, shadowRadius: 8, shadowOffset: { width: 0, height: 4 }, elevation: 4 },
+  card: { borderWidth: 1, borderColor: kk.creamBorder, shadowColor: '#6B4A10', shadowOpacity: 0.22, shadowRadius: 8, shadowOffset: { width: 0, height: 4 }, elevation: 4 },
 });
