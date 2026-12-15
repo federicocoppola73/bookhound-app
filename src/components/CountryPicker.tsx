@@ -76,7 +76,7 @@ export default function CountryPicker({ locale, value, onChange, placeholder }: 
 }
 
 const styles = StyleSheet.create({
-  selector: { minHeight: 49, borderRadius: 12, borderWidth: 1, borderColor: kk.creamBorder, backgroundColor: '#FFFDF4', paddingHorizontal: 14, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  selector: { minHeight: 49, borderRadius: 12, borderWidth: 1, borderColor: kk.creamBorder, backgroundColor: '#FFF4D2', paddingHorizontal: 14, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   selectorText: { color: kk.ink, fontSize: 13, flex: 1 },
   placeholder: { color: '#8A7B55' },
   chevron: { color: kk.inkLink, fontSize: 20, marginLeft: 8 },
@@ -85,7 +85,7 @@ const styles = StyleSheet.create({
   header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14 },
   title: { color: kk.inkAccent, fontSize: 12, fontWeight: '900', letterSpacing: 1 },
   close: { color: kk.inkLink, fontSize: 20, paddingHorizontal: 6 },
-  search: { minHeight: 46, borderRadius: 11, borderWidth: 1, borderColor: kk.creamBorder, backgroundColor: '#FFFDF4', color: kk.ink, paddingHorizontal: 13, marginBottom: 10 },
+  search: { minHeight: 46, borderRadius: 11, borderWidth: 1, borderColor: kk.creamBorder, backgroundColor: '#FFF4D2', color: kk.ink, paddingHorizontal: 13, marginBottom: 10 },
   countryRow: { minHeight: 46, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', borderBottomWidth: 1, borderBottomColor: 'rgba(120,80,20,0.25)', paddingHorizontal: 4 },
   countryName: { color: kk.ink, fontSize: 13 },
   countryCode: { color: kk.inkSoft, fontSize: 11, fontWeight: '800' },

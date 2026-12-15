@@ -327,7 +327,7 @@ const styles = StyleSheet.create({
   backButton: { alignSelf: 'flex-start', paddingVertical: 3, marginBottom: 2 },
   backText: { color: kk.inkLink, fontSize: 12, fontWeight: '800' },
   fieldLabel: { color: kk.inkAccent, fontSize: 10, fontWeight: '900', letterSpacing: 1, marginTop: 4 },
-  input: { minHeight: 45, borderRadius: 12, borderWidth: 1, borderColor: kk.creamBorder, backgroundColor: '#FFFDF4', color: kk.ink, paddingHorizontal: 14, fontSize: 14 },
+  input: { minHeight: 45, borderRadius: 12, borderWidth: 1, borderColor: kk.creamBorder, backgroundColor: '#FFF4D2', color: kk.ink, paddingHorizontal: 14, fontSize: 14 },
   formSubmit: { marginTop: 8 },
   switchButton: { alignItems: 'center', paddingVertical: 10 },
   switchText: { color: kk.inkLink, fontSize: 12, fontWeight: '700' },

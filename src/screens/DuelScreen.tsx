@@ -264,11 +264,11 @@ export default function DuelScreen({ locale, uid, registered, onBack, onTabPress
   );
   const label = (text: string) => <KText style={{ marginHorizontal: s(17), marginTop: s(14), marginBottom: s(6), fontFamily: fonts.condHeavy, fontSize: s(17), letterSpacing: 0.8, color: kk.inkSoft }}>{text}</KText>;
   const chip = (key: string, text: string, on: boolean, onPress: () => void, flex = true) => (
-    <Pressable key={key} onPress={onPress} accessibilityRole="button" style={{ flex: flex ? 1 : undefined, minHeight: s(42), paddingHorizontal: s(8), borderRadius: s(21), alignItems: 'center', justifyContent: 'center', marginHorizontal: s(3), marginBottom: s(6), backgroundColor: on ? kk.yellowTop : 'rgba(255,250,233,0.95)', borderWidth: 1, borderColor: on ? 'rgba(255,240,150,0.7)' : kk.creamBorder }}>
+    <Pressable key={key} onPress={onPress} accessibilityRole="button" style={{ flex: flex ? 1 : undefined, minHeight: s(42), paddingHorizontal: s(8), borderRadius: s(21), alignItems: 'center', justifyContent: 'center', marginHorizontal: s(3), marginBottom: s(6), backgroundColor: on ? kk.yellowTop : 'rgba(255,237,184,0.95)', borderWidth: 1, borderColor: on ? 'rgba(255,240,150,0.7)' : kk.creamBorder }}>
       <KText numberOfLines={1} style={{ fontFamily: fonts.condHeavyItalic, fontSize: s(19), color: on ? kk.navyText : kk.ink }}>{text}</KText>
     </Pressable>
   );
-  const inputStyle = { height: s(44), borderRadius: s(14), borderWidth: 1, borderColor: kk.creamBorder, backgroundColor: '#FFFDF4', paddingHorizontal: s(14), color: kk.ink, fontFamily: fonts.semi, fontSize: s(16) } as const;
+  const inputStyle = { height: s(44), borderRadius: s(14), borderWidth: 1, borderColor: kk.creamBorder, backgroundColor: '#FFF4D2', paddingHorizontal: s(14), color: kk.ink, fontFamily: fonts.semi, fontSize: s(16) } as const;
   const modeName = (m: QuizMode) => MODES.find((x) => x.mode === m)?.name ?? m;
   const modeIcon = (m: QuizMode) => MODES.find((x) => x.mode === m)?.icon ?? '⚽';
 

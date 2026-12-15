@@ -12,14 +12,14 @@ export const kk = {
   /** Blu notte (bottoni su sfondo chiaro). */
   navy: '#13294B',
   /** Barra in basso color crema. */
-  tabBar: '#FFF1C9',
+  tabBar: '#FDE7A6',
   tabBorder: 'rgba(150,100,25,0.40)',
   tabLabelOff: '#5B6A88',
   /** Box color crema (scritte scure al loro interno). */
-  creamA: '#FFFAE9',
-  creamB: '#FBEDC4',
+  creamA: '#FFEDB8',
+  creamB: '#F6D98A',
   creamBorder: 'rgba(150,100,25,0.38)',
-  creamTrack: '#E3CC8E',
+  creamTrack: '#DDB968',
   yellow: '#FFD21F',
   yellowTop: '#FFDC23',
   yellowBottom: '#F7B904',

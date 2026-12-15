@@ -27,7 +27,7 @@ export function ChangePasswordCard({ locale }: { locale: SupportedLocale }) {
   const [message, setMessage] = useState('');
   const [isError, setIsError] = useState(false);
   const disabled = busy || !current || !next || !confirm;
-  const input = { height: s(46), borderRadius: s(14), borderWidth: 1, borderColor: kk.creamBorder, backgroundColor: '#FFFDF4', paddingHorizontal: s(14), color: kk.ink, fontFamily: fonts.semi, fontSize: s(16) } as const;
+  const input = { height: s(46), borderRadius: s(14), borderWidth: 1, borderColor: kk.creamBorder, backgroundColor: '#FFF4D2', paddingHorizontal: s(14), color: kk.ink, fontFamily: fonts.semi, fontSize: s(16) } as const;
 
   const submit = async () => {
     setMessage(''); setIsError(false);
