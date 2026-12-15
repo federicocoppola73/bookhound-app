@@ -424,7 +424,7 @@ function AppContent() {
     return (
       <View style={styles.splash}>
         <StatusBar hidden />
-        <Image source={require('./assets/brand/splash.png')} style={styles.splashImage} resizeMode="contain" accessibilityLabel="LitMyst" />
+        <Image source={require('./assets/brand/splash.png')} style={styles.splashImage} resizeMode="cover" accessibilityLabel="LitMyst" />
         <Text style={styles.version}>{({it:'VERSIONE',en:'VERSION',es:'VERSIÓN',fr:'VERSION',de:'VERSION'} as const)[activeLocale]} {appConfig.expo.version}</Text>
       </View>
     );
@@ -497,7 +497,7 @@ function AppContent() {
 }
 
 const styles = StyleSheet.create({
-  splash: { flex: 1, backgroundColor: '#0B1830', alignItems: 'center', justifyContent: 'center' },
+  splash: { flex: 1, backgroundColor: '#E9BE62', alignItems: 'center', justifyContent: 'center' },
   splashImage: { width: '100%', height: '100%' },
-  version: { position: 'absolute', bottom: 72, color: '#8DA8C5', fontSize: 11, fontWeight: '600', letterSpacing: 1.5 },
+  version: { position: 'absolute', bottom: 72, color: '#4B3F22', fontSize: 11, fontWeight: '600', letterSpacing: 1.5 },
 });
