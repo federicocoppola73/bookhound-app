@@ -49,7 +49,7 @@ const natura = make('natura', 'n', [
   ["Poesia", 'common', require('../../assets/cards/n06.jpg')],
   ["Romanzo storico", 'common', require('../../assets/cards/n07.jpg')],
   ["Avventura", 'common', require('../../assets/cards/n08.jpg')],
-  ["Teatro", 'common', require('../../assets/cards/n09.jpg')],
+  ["Romanzo rosa", 'common', require('../../assets/cards/n09.jpg')],
   ["Fiaba", 'common', require('../../assets/cards/n10.jpg')],
 ]);
 
