@@ -1,0 +1,50 @@
+{
+  "expo": {
+    "name": "BookHound",
+    "slug": "bookhound",
+    "scheme": "bookhound",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "icon": "./assets/brand/icon.png",
+    "splash": {
+      "image": "./assets/brand/splash.png",
+      "resizeMode": "cover",
+      "backgroundColor": "#082882"
+    },
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.bookhound.app",
+      "usesAppleSignIn": true,
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "package": "com.bookhound.app",
+      "googleServicesFile": "./google-services.json",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/brand/adaptive-icon.png",
+        "backgroundColor": "#023A87"
+      }
+    },
+    "plugins": [
+      [
+        "@react-native-google-signin/google-signin",
+        {
+          "iosUrlScheme": "com.googleusercontent.apps.DA-SOSTITUIRE"
+        }
+      ],
+      "expo-apple-authentication",
+      [
+        "expo-notifications",
+        {
+          "color": "#0B1830",
+          "defaultChannel": "duels"
+        }
+      ]
+    ],
+    "extra": {},
+    "owner": "fc.developer"
+  }
+}
