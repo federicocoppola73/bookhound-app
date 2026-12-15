@@ -28,8 +28,8 @@ export const img = {
   tabHomeOff: require('../../../assets/ui/tab_home_off.png'),
   tabTrophyOn: require('../../../assets/ui/tab_trophy_on.png'),
   tabTrophyOff: require('../../../assets/ui/tab_trophy_off.png'),
-  tabBallOn: require('../../../assets/ui/tab_ball_on.png'),
-  tabBallOff: require('../../../assets/ui/tab_ball_off.png'),
+  tabBallOn: require('../../../assets/ui/tab_book_on.png'),
+  tabBallOff: require('../../../assets/ui/tab_book_off.png'),
   tabPersonOn: require('../../../assets/ui/tab_person_on.png'),
   tabPersonOff: require('../../../assets/ui/tab_person_off.png'),
 };
