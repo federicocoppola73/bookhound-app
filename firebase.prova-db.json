@@ -1,5 +1,0 @@
-{
-  "firestore": [
-    { "database": "geoquiz", "rules": "firestore.rules" }
-  ]
-}

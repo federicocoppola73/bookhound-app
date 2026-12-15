@@ -8,7 +8,7 @@ const DAILY_KEY = '@litmyst/report-daily-count';
 const MAX_PER_DAY = 5;
 
 export type ReportCategory = 'crash' | 'quiz' | 'dati' | 'punti' | 'grafica' | 'suggerimento' | 'altro';
-type Report = { id: string; chiave: string; nickname: string; categoria: ReportCategory; descrizione: string; email: string; lingua: string; versioneApp: string; sistemaOperativo: string; dispositivo: string };
+type Report = { id: string; app: string; chiave: string; nickname: string; categoria: ReportCategory; descrizione: string; email: string; lingua: string; versioneApp: string; sistemaOperativo: string; dispositivo: string };
 
 async function queueRead(): Promise<Report[]> {
   try { const raw = await AsyncStorage.getItem(QUEUE_KEY); const data = raw ? JSON.parse(raw) : []; return Array.isArray(data) ? data : []; }
@@ -37,8 +37,8 @@ export async function submitReport(input: { category: ReportCategory; descriptio
   try { const raw = await AsyncStorage.getItem(DAILY_KEY); const saved = raw ? JSON.parse(raw) : null; if (saved?.day === day) count = Number(saved.count) || 0; } catch {}
   if (count >= MAX_PER_DAY) return 'limit';
   const report: Report = {
-    id: `th-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
-    chiave: SHARED_KEY, nickname: input.nickname.trim().slice(0, 24), categoria: input.category, descrizione: input.description.trim().slice(0, 3000),
+    id: `lm-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+    app: 'LitMyst', chiave: SHARED_KEY, nickname: input.nickname.trim().slice(0, 24), categoria: input.category, descrizione: input.description.trim().slice(0, 3000),
     email: input.email.trim().slice(0, 200), lingua: input.locale, versioneApp: input.appVersion,
     sistemaOperativo: `${Platform.OS} ${String(Platform.Version)}`, dispositivo: 'Dispositivo mobile',
   };

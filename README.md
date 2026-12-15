@@ -1,6 +1,6 @@
 # LitMyst — App
 
-Quiz a indizi su **autori**, **libri** e **personaggi** della letteratura. Partita dal motore di TerraHound (stesse schermate: login, profilo, sfide del giorno, missioni, duelli, tornei, classifiche).
+Quiz a indizi su **autori**, **libri** e **personaggi** della letteratura. Schermate: login, profilo, sfide del giorno, missioni, duelli, tornei, classifiche, figurine.
 
 Dati: repository `bookhound-data` (Wikidata, CC0). L'app ne tiene una copia inclusa (`assets/data/`) e si aggiorna da sola da `https://raw.githubusercontent.com/federicocoppola73/bookhound-data/main/generated/`.
 
@@ -16,10 +16,13 @@ Dati: repository `bookhound-data` (Wikidata, CC0). L'app ne tiene una copia incl
 3. Pubblicare `firestore.rules` e le funzioni in `functions/` sul nuovo progetto; aggiornare `tools/prova-regole.js` (`PROJECT`).
 4. Progetto EAS (`eas init`).
 
-## Ancora da rifare (contenuti di TerraHound)
-- Figurine e album (`src/data/collections.ts`, `assets/cards/`), "Oggi nel mondo" (`src/data/todayInWorld.ts`) e fatti del giorno (`src/data/dailyFacts.ts`): sono ancora di geografia.
-- Grafica: icona, splash, immagini delle modalità (`assets/brand/`, `assets/ui/`) e colori (`src/theme/`).
+## Ancora da fare
+- Testi residui di calcio in `src/i18n/kkCopy.ts`.
 - Gioco degli incipit (rimandato): i dati sono già in `libri.json` (campo `inc`).
+- Quarta raccolta "Oggetti dello scrittore" (serve un nuovo album nelle regole Firestore).
+
+## Segnalazioni
+L'app invia le segnalazioni all'indirizzo `EXPO_PUBLIC_REPORTS_URL` con la chiave `EXPO_PUBLIC_REPORTS_SHARED_KEY` (vedi `.env.example`); ogni segnalazione porta `app: "LitMyst"`.
 
 ## Dati inclusi
 ```
