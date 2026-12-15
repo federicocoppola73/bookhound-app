@@ -6,7 +6,7 @@ const fs = require('fs');
 const path = require('path');
 const { spawnSync } = require('child_process');
 
-const PROJECT = 'bookhound-b01cb';
+const PROJECT = 'bookhound-80391';
 const root = path.join(__dirname, '..');
 const rulesFile = path.join(root, 'firestore.rules');
 const tmpRules = path.join(root, 'firestore.prova.rules');
