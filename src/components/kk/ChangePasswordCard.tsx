@@ -27,7 +27,7 @@ export function ChangePasswordCard({ locale }: { locale: SupportedLocale }) {
   const [message, setMessage] = useState('');
   const [isError, setIsError] = useState(false);
   const disabled = busy || !current || !next || !confirm;
-  const input = { height: s(46), borderRadius: s(14), borderWidth: 1, borderColor: 'rgba(96,150,215,0.45)', backgroundColor: 'rgba(4,28,60,0.8)', paddingHorizontal: s(14), color: kk.white, fontFamily: fonts.semi, fontSize: s(16) } as const;
+  const input = { height: s(46), borderRadius: s(14), borderWidth: 1, borderColor: kk.creamBorder, backgroundColor: '#FFFDF4', paddingHorizontal: s(14), color: kk.ink, fontFamily: fonts.semi, fontSize: s(16) } as const;
 
   const submit = async () => {
     setMessage(''); setIsError(false);
@@ -48,23 +48,23 @@ export function ChangePasswordCard({ locale }: { locale: SupportedLocale }) {
   };
 
   return (
-    <KCard style={{ marginHorizontal: s(15), marginTop: s(10), padding: s(14) }}>
-      <KText style={{ fontFamily: fonts.heavy, fontSize: s(14), letterSpacing: 0.8, color: '#8FB0D6' }}>{t.section}</KText>
-      <KText style={{ marginTop: s(4), fontFamily: fonts.semi, fontSize: s(14), color: '#B9CCE6' }}>{t.description}</KText>
-      <Pressable onPress={() => setOpen((v) => !v)} accessibilityRole="button" style={{ marginTop: s(10), height: s(42), borderRadius: s(21), borderWidth: 1, borderColor: 'rgba(85,184,255,0.7)', alignItems: 'center', justifyContent: 'center' }}>
-        <KText style={{ fontFamily: fonts.condHeavy, fontSize: s(19), color: '#55B8FF' }}>{t.open}</KText>
+    <KCard cream style={{ marginHorizontal: s(15), marginTop: s(10), padding: s(14) }}>
+      <KText style={{ fontFamily: fonts.heavy, fontSize: s(14), letterSpacing: 0.8, color: kk.inkSoft }}>{t.section}</KText>
+      <KText style={{ marginTop: s(4), fontFamily: fonts.semi, fontSize: s(14), color: kk.inkSoft }}>{t.description}</KText>
+      <Pressable onPress={() => setOpen((v) => !v)} accessibilityRole="button" style={{ marginTop: s(10), height: s(42), borderRadius: s(21), borderWidth: 1, borderColor: kk.inkLink, alignItems: 'center', justifyContent: 'center' }}>
+        <KText style={{ fontFamily: fonts.condHeavy, fontSize: s(19), color: kk.inkLink }}>{t.open}</KText>
       </Pressable>
       {open ? (
         <View style={{ marginTop: s(10), gap: s(9) }}>
-          <PasswordInput value={current} onChangeText={setCurrent} placeholder={t.current} placeholderTextColor="#7186A1" style={input} />
-          <PasswordInput value={next} onChangeText={setNext} placeholder={t.next} placeholderTextColor="#7186A1" style={input} />
-          <PasswordInput value={confirm} onChangeText={setConfirm} placeholder={t.confirm} placeholderTextColor="#7186A1" style={input} />
+          <PasswordInput value={current} onChangeText={setCurrent} placeholder={t.current} placeholderTextColor="#8A7B55" style={input} />
+          <PasswordInput value={next} onChangeText={setNext} placeholder={t.next} placeholderTextColor="#8A7B55" style={input} />
+          <PasswordInput value={confirm} onChangeText={setConfirm} placeholder={t.confirm} placeholderTextColor="#8A7B55" style={input} />
           <Pressable disabled={disabled} onPress={() => void submit()} accessibilityRole="button" style={{ height: s(44), borderRadius: s(22), backgroundColor: kk.yellow, alignItems: 'center', justifyContent: 'center', opacity: disabled ? 0.5 : 1 }}>
             <KText style={{ fontFamily: fonts.condHeavy, fontSize: s(20), color: kk.navyText }}>{busy ? '…' : t.save}</KText>
           </Pressable>
         </View>
       ) : null}
-      {message ? <KText style={{ marginTop: s(8), fontFamily: fonts.bold, fontSize: s(14), color: isError ? '#FF6A5F' : kk.green }}>{message}</KText> : null}
+      {message ? <KText style={{ marginTop: s(8), fontFamily: fonts.bold, fontSize: s(14), color: isError ? '#B3261E' : '#1F5C2A' }}>{message}</KText> : null}
     </KCard>
   );
 }

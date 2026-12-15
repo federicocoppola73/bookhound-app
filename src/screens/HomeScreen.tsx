@@ -109,7 +109,7 @@ export default function HomeScreen({ locale, xp, level, hints, dailyChallenge, d
 
       {/* TODAY IN FOOTBALL */}
       <Pressable onPress={() => setShowToday(true)} accessibilityRole="button" accessibilityLabel={t.todayLabel} style={{ flexDirection: 'row', marginHorizontal: s(7), marginTop: s(10), height: s(74) }}>
-        <Image source={img.thumbToday} resizeMode="cover" style={{ width: s(100), height: s(74), borderRadius: s(16), borderWidth: 1.5, borderColor: 'rgba(60,150,230,0.7)' }} />
+        <Image source={img.thumbToday} resizeMode="cover" style={{ width: s(100), height: s(74), borderRadius: s(16), borderWidth: 1.5, borderColor: kk.creamBorder }} />
         <LinearGradient colors={[kk.creamA, kk.creamB]} style={[styles.card, { flex: 1, marginLeft: s(8), borderRadius: s(20), paddingLeft: s(12), paddingRight: s(14), flexDirection: 'row', alignItems: 'center' }]}>
           <View style={{ flex: 1 }}>
             <KText style={{ fontFamily: fonts.heavy, fontSize: s(16.5), lineHeight: s(19), color: kk.inkAccent, letterSpacing: 0.2 }}>{t.todayLabel}</KText>

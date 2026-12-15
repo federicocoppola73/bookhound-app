@@ -287,18 +287,18 @@ export default function ProfileScreen({ locale, authUser, userProfile, onBack, o
   );
   const Tile = ({ value, label, onPress }: { value: string; label: string; onPress?: () => void }) => (
     <Pressable disabled={!onPress} onPress={onPress} accessibilityRole={onPress ? 'button' : undefined} style={{ flex: 1 }}>
-      <KCard style={{ paddingVertical: s(9), paddingHorizontal: s(6), alignItems: 'center' }}>
-        <KText style={{ fontFamily: fonts.condHeavy, fontSize: s(30), lineHeight: s(32), color: kk.yellow }}>{value}</KText>
-        <KText numberOfLines={2} style={{ fontFamily: fonts.heavy, fontSize: s(12), letterSpacing: 0.6, color: '#8FB0D6', marginTop: s(2), textAlign: 'center', textTransform: 'uppercase' }}>{label}</KText>
+      <KCard cream style={{ paddingVertical: s(9), paddingHorizontal: s(6), alignItems: 'center' }}>
+        <KText style={{ fontFamily: fonts.condHeavy, fontSize: s(30), lineHeight: s(32), color: kk.inkAccent }}>{value}</KText>
+        <KText numberOfLines={2} style={{ fontFamily: fonts.heavy, fontSize: s(12), letterSpacing: 0.6, color: kk.inkSoft, marginTop: s(2), textAlign: 'center', textTransform: 'uppercase' }}>{label}</KText>
       </KCard>
     </Pressable>
   );
   const Row = ({ children }: { children: React.ReactNode }) => <View style={{ flexDirection: 'row', marginHorizontal: s(15), columnGap: s(8), marginBottom: s(8) }}>{children}</View>;
-  const fieldLabel = { fontFamily: fonts.heavy, fontSize: s(13), letterSpacing: 0.8, color: '#8FB0D6', marginTop: s(10), marginBottom: s(4), textTransform: 'uppercase' as const };
-  const inputStyle = { height: s(44), borderRadius: s(14), borderWidth: 1, borderColor: 'rgba(96,150,215,0.45)', backgroundColor: 'rgba(4,28,60,0.8)', paddingHorizontal: s(14), color: kk.white, fontFamily: fonts.semi, fontSize: s(16) };
+  const fieldLabel = { fontFamily: fonts.heavy, fontSize: s(13), letterSpacing: 0.8, color: kk.inkSoft, marginTop: s(10), marginBottom: s(4), textTransform: 'uppercase' as const };
+  const inputStyle = { height: s(44), borderRadius: s(14), borderWidth: 1, borderColor: kk.creamBorder, backgroundColor: '#FFFDF4', paddingHorizontal: s(14), color: kk.ink, fontFamily: fonts.semi, fontSize: s(16) };
   const modeArt = (mode: string) => (mode === 'author' ? img.modeAuthor : mode === 'book' ? img.modeBook : img.modeCharacter);
-  const errorStyle = { fontFamily: fonts.bold, fontSize: s(14), color: '#FF6A5F', marginTop: s(8) };
-  const hintStyle = { fontFamily: fonts.semi, fontSize: s(13), lineHeight: s(17), color: '#8FB0D6', marginTop: s(6) };
+  const errorStyle = { fontFamily: fonts.bold, fontSize: s(14), color: '#B3261E', marginTop: s(8) };
+  const hintStyle = { fontFamily: fonts.semi, fontSize: s(13), lineHeight: s(17), color: kk.inkSoft, marginTop: s(6) };
 
   return (
     <KKScreen locale={locale} activeTab="profile" onTabPress={onTabPress}>
@@ -308,7 +308,7 @@ export default function ProfileScreen({ locale, authUser, userProfile, onBack, o
         <View style={{ width: s(40) }} />
       </View>
 
-      <KCard style={{ marginHorizontal: s(15), marginTop: s(6), padding: s(14), flexDirection: 'row', alignItems: 'center' }}>
+      <KCard cream style={{ marginHorizontal: s(15), marginTop: s(6), padding: s(14), flexDirection: 'row', alignItems: 'center' }}>
         <Pressable onPress={() => setAvatarOpen(true)} accessibilityRole="button" accessibilityLabel={collectionsCopy(locale).avatarTitle}>
           <View style={{ width: s(74), height: s(74), borderRadius: s(37), borderWidth: 3, borderColor: kk.yellow, backgroundColor: '#134C8E', alignItems: 'center', justifyContent: 'center' }}>
             {shownAvatar !== 'none'
@@ -320,16 +320,16 @@ export default function ProfileScreen({ locale, authUser, userProfile, onBack, o
           </View>
         </Pressable>
         <View style={{ flex: 1, marginLeft: s(14) }}>
-          <KText numberOfLines={1} style={{ fontFamily: fonts.condHeavyItalic, fontSize: s(30), lineHeight: s(32), color: kk.white }}>{nickname}</KText>
-          <KText numberOfLines={1} style={{ fontFamily: fonts.bold, fontSize: s(14), color: '#8FB0D6', marginTop: s(2) }}>
+          <KText numberOfLines={1} style={{ fontFamily: fonts.condHeavyItalic, fontSize: s(30), lineHeight: s(32), color: kk.ink }}>{nickname}</KText>
+          <KText numberOfLines={1} style={{ fontFamily: fonts.bold, fontSize: s(14), color: kk.inkSoft, marginTop: s(2) }}>
             {userProfile?.countryCode ? `${getCountryName(userProfile.countryCode, locale)} · ` : ''}{authUser.isAnonymous ? labels.guest : labels.registered}
           </KText>
-          {!!email && <KText numberOfLines={1} style={{ fontFamily: fonts.semi, fontSize: s(13), color: '#8FB0D6' }}>{email}</KText>}
+          {!!email && <KText numberOfLines={1} style={{ fontFamily: fonts.semi, fontSize: s(13), color: kk.inkSoft }}>{email}</KText>}
           <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: s(6) }}>
-            <KText style={{ fontFamily: fonts.heavy, fontSize: s(15), color: kk.white }}>{k.level} {shownLevel}</KText>
-            <KText numberOfLines={1} style={{ flexShrink: 1, marginLeft: s(8), textAlign: 'right', fontFamily: fonts.bold, fontSize: s(13), color: '#8FB0D6' }}>{userProfile ? `${num(userProfile.xp)} XP · ${xpToNext} ${k.toLevel} ${nextLevel}` : '—'}</KText>
+            <KText style={{ fontFamily: fonts.heavy, fontSize: s(15), color: kk.ink }}>{k.level} {shownLevel}</KText>
+            <KText numberOfLines={1} style={{ flexShrink: 1, marginLeft: s(8), textAlign: 'right', fontFamily: fonts.bold, fontSize: s(13), color: kk.inkSoft }}>{userProfile ? `${num(userProfile.xp)} XP · ${xpToNext} ${k.toLevel} ${nextLevel}` : '—'}</KText>
           </View>
-          <View style={{ height: s(9), borderRadius: s(5), backgroundColor: kk.track, overflow: 'hidden', marginTop: s(5) }}>
+          <View style={{ height: s(9), borderRadius: s(5), backgroundColor: kk.creamTrack, overflow: 'hidden', marginTop: s(5) }}>
             <LinearGradient colors={[kk.yellowTop, kk.yellowBottom]} style={{ width: `${fraction * 100}%`, height: '100%', borderRadius: s(5) }} />
           </View>
         </View>
@@ -338,16 +338,16 @@ export default function ProfileScreen({ locale, authUser, userProfile, onBack, o
       {avatarOpen ? <AvatarModal locale={locale} initial={nickname.slice(0, 1).toUpperCase()} current={shownAvatar} completed={cards.completed} onSelect={chooseAvatar} onClose={() => setAvatarOpen(false)} /> : null}
 
       <Pressable onPress={onViewCollections} accessibilityRole="button">
-        <KCard style={{ marginHorizontal: s(15), marginTop: s(10), padding: s(14), flexDirection: 'row', justifyContent: 'space-between' }}>
-          <KText style={{ fontFamily: fonts.condHeavyItalic, fontSize: s(22), color: kk.white }}>{collectionsCopy(locale).open}</KText>
-          <KText style={{ fontFamily: fonts.condHeavy, fontSize: s(22), color: kk.yellow }}>{cards.owned}/{TOTAL_CARDS}  ›</KText>
+        <KCard cream style={{ marginHorizontal: s(15), marginTop: s(10), padding: s(14), flexDirection: 'row', justifyContent: 'space-between' }}>
+          <KText style={{ fontFamily: fonts.condHeavyItalic, fontSize: s(22), color: kk.ink }}>{collectionsCopy(locale).open}</KText>
+          <KText style={{ fontFamily: fonts.condHeavy, fontSize: s(22), color: kk.inkAccent }}>{cards.owned}/{TOTAL_CARDS}  ›</KText>
         </KCard>
       </Pressable>
 
       {authUser.isAnonymous && !showRegistration && !registrationSuccess ? (
-        <KCard style={{ marginHorizontal: s(15), marginTop: s(10), padding: s(12), flexDirection: 'row', alignItems: 'center', borderColor: 'rgba(255,210,31,0.6)' }}>
+        <KCard cream style={{ marginHorizontal: s(15), marginTop: s(10), padding: s(12), flexDirection: 'row', alignItems: 'center', borderColor: 'rgba(200,130,0,0.75)' }}>
           <View style={{ flex: 1, paddingRight: s(10) }}>
-            <KText numberOfLines={3} style={{ fontFamily: fonts.heavy, fontSize: s(16), lineHeight: s(19), color: kk.white, textTransform: 'uppercase' }}>{labels.createAccount}</KText>
+            <KText numberOfLines={3} style={{ fontFamily: fonts.heavy, fontSize: s(16), lineHeight: s(19), color: kk.ink, textTransform: 'uppercase' }}>{labels.createAccount}</KText>
           </View>
           <Pressable onPress={() => { setRegistrationError(''); setShowRegistration(true); }} accessibilityRole="button">
             <LinearGradient colors={[kk.yellowTop, kk.yellowBottom]} style={{ height: s(36), paddingHorizontal: s(16), borderRadius: s(18), alignItems: 'center', justifyContent: 'center' }}>
@@ -357,13 +357,13 @@ export default function ProfileScreen({ locale, authUser, userProfile, onBack, o
         </KCard>
       ) : null}
       {showVerifyBanner ? (
-        <KCard style={{ marginHorizontal: s(15), marginTop: s(10), padding: s(12), borderColor: 'rgba(255,210,31,0.6)' }}>
-          <KText style={{ fontFamily: fonts.heavy, fontSize: s(16), letterSpacing: 0.8, color: kk.yellow }}>{verifyCopy.title}</KText>
-          <KText style={{ marginTop: s(4), fontFamily: fonts.semi, fontSize: s(14), lineHeight: s(19), color: '#B8CDE8' }}>{verifyCopy.text}</KText>
+        <KCard cream style={{ marginHorizontal: s(15), marginTop: s(10), padding: s(12), borderColor: 'rgba(200,130,0,0.75)' }}>
+          <KText style={{ fontFamily: fonts.heavy, fontSize: s(16), letterSpacing: 0.8, color: kk.inkAccent }}>{verifyCopy.title}</KText>
+          <KText style={{ marginTop: s(4), fontFamily: fonts.semi, fontSize: s(14), lineHeight: s(19), color: kk.inkSoft }}>{verifyCopy.text}</KText>
           <View style={{ flexDirection: 'row', gap: s(10), marginTop: s(10) }}>
             <Pressable disabled={verifyBusy} onPress={() => void resendVerification()} style={{ flex: 1, opacity: verifyBusy ? 0.6 : 1 }}>
-              <View style={{ height: s(40), borderRadius: s(20), borderWidth: 1.5, borderColor: '#55B8FF', alignItems: 'center', justifyContent: 'center' }}>
-                <KText style={{ fontFamily: fonts.heavy, fontSize: s(14), letterSpacing: 0.6, color: '#55B8FF' }}>{verifyCopy.resend}</KText>
+              <View style={{ height: s(40), borderRadius: s(20), borderWidth: 1.5, borderColor: kk.inkLink, alignItems: 'center', justifyContent: 'center' }}>
+                <KText style={{ fontFamily: fonts.heavy, fontSize: s(14), letterSpacing: 0.6, color: kk.inkLink }}>{verifyCopy.resend}</KText>
               </View>
             </Pressable>
             <Pressable onPress={() => void checkVerified(false)} style={{ flex: 1 }}>
@@ -372,15 +372,15 @@ export default function ProfileScreen({ locale, authUser, userProfile, onBack, o
               </LinearGradient>
             </Pressable>
           </View>
-          {!!verifyMessage && <KText style={{ marginTop: s(8), fontFamily: fonts.bold, fontSize: s(13), color: '#8FB0D6' }}>{verifyMessage}</KText>}
+          {!!verifyMessage && <KText style={{ marginTop: s(8), fontFamily: fonts.bold, fontSize: s(13), color: kk.inkSoft }}>{verifyMessage}</KText>}
         </KCard>
       ) : null}
-      {registrationSuccess ? <KText style={{ marginHorizontal: s(15), marginTop: s(10), fontFamily: fonts.bold, fontSize: s(15), color: kk.green }}>{labels.linked}</KText> : null}
+      {registrationSuccess ? <KText style={{ marginHorizontal: s(15), marginTop: s(10), fontFamily: fonts.bold, fontSize: s(15), color: '#1F5C2A' }}>{labels.linked}</KText> : null}
       {authUser.isAnonymous && showRegistration ? (
-        <KCard style={{ marginHorizontal: s(15), marginTop: s(10), padding: s(14) }}>
+        <KCard cream style={{ marginHorizontal: s(15), marginTop: s(10), padding: s(14) }}>
           <KText style={hintStyle}>{labels.guestInfo}</KText>
           <KText style={fieldLabel}>{labels.nicknameLabel}</KText>
-          <TextInput value={registrationNickname} onChangeText={setRegistrationNickname} placeholder={labels.nicknameLabel} placeholderTextColor="#7186A1" autoCapitalize="words" maxLength={24} style={inputStyle} />
+          <TextInput value={registrationNickname} onChangeText={setRegistrationNickname} placeholder={labels.nicknameLabel} placeholderTextColor="#8A7B55" autoCapitalize="words" maxLength={24} style={inputStyle} />
           {!userProfile?.countryCode && (
             <>
               <KText style={fieldLabel}>{labels.nationalityLabel}</KText>
@@ -388,20 +388,20 @@ export default function ProfileScreen({ locale, authUser, userProfile, onBack, o
             </>
           )}
           <KText style={fieldLabel}>{labels.emailLabel}</KText>
-          <TextInput value={registrationEmail} onChangeText={setRegistrationEmail} placeholder="name@example.com" placeholderTextColor="#7186A1" keyboardType="email-address" autoCapitalize="none" autoCorrect={false} style={inputStyle} />
+          <TextInput value={registrationEmail} onChangeText={setRegistrationEmail} placeholder="name@example.com" placeholderTextColor="#8A7B55" keyboardType="email-address" autoCapitalize="none" autoCorrect={false} style={inputStyle} />
           <KText style={fieldLabel}>{labels.passwordLabel}</KText>
-          <PasswordInput value={password} onChangeText={setPassword} placeholder="••••••••" placeholderTextColor="#7186A1" style={inputStyle} />
+          <PasswordInput value={password} onChangeText={setPassword} placeholder="••••••••" placeholderTextColor="#8A7B55" style={inputStyle} />
           <KText style={fieldLabel}>{labels.confirmLabel}</KText>
-          <PasswordInput value={confirmPassword} onChangeText={setConfirmPassword} placeholder="••••••••" placeholderTextColor="#7186A1" style={inputStyle} />
+          <PasswordInput value={confirmPassword} onChangeText={setConfirmPassword} placeholder="••••••••" placeholderTextColor="#8A7B55" style={inputStyle} />
           <Pressable disabled={registrationBusy} onPress={() => void submitRegistration()} accessibilityRole="button" style={{ marginTop: s(14), opacity: registrationBusy ? 0.6 : 1 }}>
             <LinearGradient colors={[kk.yellowTop, kk.yellowBottom]} style={{ height: s(48), borderRadius: s(24), alignItems: 'center', justifyContent: 'center' }}>
               {registrationBusy ? <ActivityIndicator color={kk.navyText} /> : <KText style={{ fontFamily: fonts.condHeavy, fontSize: s(24), color: kk.navyText }}>{labels.linkAccount}</KText>}
             </LinearGradient>
           </Pressable>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: s(10), marginTop: s(14) }}>
-            <View style={{ flex: 1, height: 1, backgroundColor: 'rgba(96,150,215,0.35)' }} />
-            <KText style={{ fontFamily: fonts.heavy, fontSize: s(13), letterSpacing: 1, color: '#8FB0D6' }}>{socialCopy[locale].or}</KText>
-            <View style={{ flex: 1, height: 1, backgroundColor: 'rgba(96,150,215,0.35)' }} />
+            <View style={{ flex: 1, height: 1, backgroundColor: 'rgba(120,80,20,0.30)' }} />
+            <KText style={{ fontFamily: fonts.heavy, fontSize: s(13), letterSpacing: 1, color: kk.inkSoft }}>{socialCopy[locale].or}</KText>
+            <View style={{ flex: 1, height: 1, backgroundColor: 'rgba(120,80,20,0.30)' }} />
           </View>
           <Pressable disabled={registrationBusy} onPress={() => void submitSocialLink('google')} accessibilityRole="button" style={{ marginTop: s(12), opacity: registrationBusy ? 0.6 : 1 }}>
             <View style={{ height: s(46), borderRadius: s(23), backgroundColor: '#FFFFFF', flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: s(10) }}>
@@ -418,7 +418,7 @@ export default function ProfileScreen({ locale, authUser, userProfile, onBack, o
             </Pressable>
           ) : null}
           <Pressable disabled={registrationBusy} onPress={() => { setShowRegistration(false); setRegistrationError(''); }} style={{ alignItems: 'center', paddingTop: s(12) }}>
-            <KText style={{ fontFamily: fonts.bold, fontSize: s(16), color: '#55B8FF' }}>{labels.cancel}</KText>
+            <KText style={{ fontFamily: fonts.bold, fontSize: s(16), color: kk.inkLink }}>{labels.cancel}</KText>
           </Pressable>
         </KCard>
       ) : null}
@@ -427,7 +427,7 @@ export default function ProfileScreen({ locale, authUser, userProfile, onBack, o
       {!userProfile?.countryCode ? (
         <>
           <SectionTitle text={labels.nationalitySaved} />
-          <KCard style={{ marginHorizontal: s(15), padding: s(12) }}>
+          <KCard cream style={{ marginHorizontal: s(15), padding: s(12) }}>
             <KText style={hintStyle}>{labels.chooseCountry}</KText>
             <View style={{ marginTop: s(8) }}><CountryPicker locale={locale} value={null} onChange={(code) => void saveCountry(code)} /></View>
             {countrySaving && <ActivityIndicator color={kk.yellow} style={{ marginTop: s(10) }} />}
@@ -454,21 +454,21 @@ export default function ProfileScreen({ locale, authUser, userProfile, onBack, o
 
       <SectionTitle icon={img.iconClock} text={labels.history.split(/\s[-–•]\s/)[0]} action={!historyLoading && !historyError && results.length > 5 ? { label: labels.viewAll, onPress: onViewAllHistory } : undefined} />
       {historyLoading || historyError || results.length === 0 ? (
-        <KCard style={{ marginHorizontal: s(15), padding: s(14) }}>
-          <KText style={{ fontFamily: fonts.semi, fontSize: s(15), color: '#8FB0D6' }}>{historyLoading ? labels.loading : historyError ? labels.loadError : labels.empty}</KText>
+        <KCard cream style={{ marginHorizontal: s(15), padding: s(14) }}>
+          <KText style={{ fontFamily: fonts.semi, fontSize: s(15), color: kk.inkSoft }}>{historyLoading ? labels.loading : historyError ? labels.loadError : labels.empty}</KText>
         </KCard>
       ) : (
-        <KCard style={{ marginHorizontal: s(15), paddingHorizontal: s(14), paddingVertical: s(2) }}>
+        <KCard cream style={{ marginHorizontal: s(15), paddingHorizontal: s(14), paddingVertical: s(2) }}>
           {results.slice(0, 5).map((result, index, list) => (
-            <View key={result.id} style={{ flexDirection: 'row', alignItems: 'center', minHeight: s(48), borderBottomWidth: index === list.length - 1 ? 0 : 1, borderBottomColor: 'rgba(120,170,230,0.16)' }}>
+            <View key={result.id} style={{ flexDirection: 'row', alignItems: 'center', minHeight: s(48), borderBottomWidth: index === list.length - 1 ? 0 : 1, borderBottomColor: 'rgba(120,80,20,0.18)' }}>
               <Image source={modeArt(result.mode)} resizeMode="cover" style={{ width: s(30), height: s(30), borderRadius: s(9) }} />
               <View style={{ flex: 1, marginLeft: s(10) }}>
-                <KText numberOfLines={1} style={{ fontFamily: fonts.bold, fontSize: s(16), color: kk.white }}>{modeName(result.mode)}</KText>
-                <KText numberOfLines={1} style={{ fontFamily: fonts.semi, fontSize: s(13), color: '#8FB0D6' }}>
+                <KText numberOfLines={1} style={{ fontFamily: fonts.bold, fontSize: s(16), color: kk.ink }}>{modeName(result.mode)}</KText>
+                <KText numberOfLines={1} style={{ fontFamily: fonts.semi, fontSize: s(13), color: kk.inkSoft }}>
                   {result.correctAnswers}/{result.totalQuestions} {labels.correct}{result.completedAt ? `  ·  ${result.completedAt.toLocaleDateString(locale === 'en' ? 'en-GB' : locale)}` : ''}
                 </KText>
               </View>
-              <KText style={{ fontFamily: fonts.heavy, fontSize: s(16), color: kk.yellow }}>{num(result.points)} {labels.pointsUnit}</KText>
+              <KText style={{ fontFamily: fonts.heavy, fontSize: s(16), color: kk.inkAccent }}>{num(result.points)} {labels.pointsUnit}</KText>
             </View>
           ))}
         </KCard>

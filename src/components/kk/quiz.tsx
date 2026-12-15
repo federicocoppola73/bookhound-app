@@ -14,10 +14,13 @@ const MODE_ART = { author: img.modeAuthor, book: img.modeBook, character: img.mo
 const MODE_TITLE: Record<QuizKind, string> = { author: 'AUTHOR ID', book: 'BOOK ID', character: 'CHARACTER ID' };
 
 /** Card with the same look as the Home / Sfide cards. */
-export function KCard({ children, style }: { children: React.ReactNode; style?: object }) {
+export function KCard({ children, style, cream = false }: { children: React.ReactNode; style?: object; cream?: boolean }) {
   const s = useS();
   return (
-    <LinearGradient colors={['#0B315C', '#07244B']} style={[{ borderRadius: s(20), borderWidth: 1, borderColor: kk.cardBorder, overflow: 'hidden' }, style]}>
+    <LinearGradient
+      colors={cream ? [kk.creamA, kk.creamB] : ['#0B315C', '#07244B']}
+      style={[{ borderRadius: s(20), borderWidth: 1, borderColor: cream ? kk.creamBorder : kk.cardBorder, overflow: 'hidden' }, cream ? { shadowColor: '#6B4A10', shadowOpacity: 0.2, shadowRadius: 8, shadowOffset: { width: 0, height: 3 }, elevation: 3 } : null, style]}
+    >
       {children}
     </LinearGradient>
   );
