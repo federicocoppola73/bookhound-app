@@ -3,11 +3,11 @@ import { Linking, Modal, Pressable, StyleSheet, Text, View } from 'react-native'
 import type { SupportedLocale } from '../../i18n/locales';
 
 const COPY: Record<SupportedLocale, { title: string; body: string; button: string }> = {
-  it: { title: 'Aggiornamento necessario', body: 'È disponibile una nuova versione di BookHound con domande, dati e funzioni nuove. Per continuare a giocare aggiorna l’app.', button: 'Aggiorna ora' },
-  en: { title: 'Update required', body: 'A new version of BookHound is available with new questions, data and features. Please update the app to keep playing.', button: 'Update now' },
-  es: { title: 'Actualización necesaria', body: 'Hay una nueva versión de BookHound con preguntas, datos y funciones nuevas. Actualiza la app para seguir jugando.', button: 'Actualizar ahora' },
-  fr: { title: 'Mise à jour nécessaire', body: 'Une nouvelle version de BookHound est disponible, avec de nouvelles questions, données et fonctions. Mets l’app à jour pour continuer à jouer.', button: 'Mettre à jour' },
-  de: { title: 'Update erforderlich', body: 'Es gibt eine neue Version von BookHound mit neuen Fragen, Daten und Funktionen. Bitte aktualisiere die App, um weiterzuspielen.', button: 'Jetzt aktualisieren' },
+  it: { title: 'Aggiornamento necessario', body: 'È disponibile una nuova versione di LitMyst con domande, dati e funzioni nuove. Per continuare a giocare aggiorna l’app.', button: 'Aggiorna ora' },
+  en: { title: 'Update required', body: 'A new version of LitMyst is available with new questions, data and features. Please update the app to keep playing.', button: 'Update now' },
+  es: { title: 'Actualización necesaria', body: 'Hay una nueva versión de LitMyst con preguntas, datos y funciones nuevas. Actualiza la app para seguir jugando.', button: 'Actualizar ahora' },
+  fr: { title: 'Mise à jour nécessaire', body: 'Une nouvelle version de LitMyst est disponible, avec de nouvelles questions, données et fonctions. Mets l’app à jour pour continuer à jouer.', button: 'Mettre à jour' },
+  de: { title: 'Update erforderlich', body: 'Es gibt eine neue Version von LitMyst mit neuen Fragen, Daten und Funktionen. Bitte aktualisiere die App, um weiterzuspielen.', button: 'Jetzt aktualisieren' },
 };
 
 /** Finestra a tutto schermo che non si puo' chiudere: l'unica uscita e' lo store. */

@@ -59,7 +59,7 @@ import MissionRewardModal, { type MissionReward } from './src/components/kk/Miss
 import UpdateRequiredModal from './src/components/kk/UpdateRequiredModal';
 import { checkUpdateRequired, type UpdateRequired } from './src/services/updateCheck';
 
-const LANGUAGE_KEY = '@bookhound/language';
+const LANGUAGE_KEY = '@litmyst/language';
 
 type Screen = 'splash' | 'gate' | 'home' | 'challenges' | 'play' | 'authorQuiz' | 'bookQuiz' | 'characterQuiz' | 'settings' | 'profile' | 'matchHistory' | 'statistics' | 'leaderboard' | 'tournament' | 'duels' | 'collections';
 
@@ -129,8 +129,8 @@ function AppContent() {
     (async () => {
       let first = true;
       try {
-        first = (await AsyncStorage.getItem('@bookhound/splash-seen')) !== '1';
-        if (first) await AsyncStorage.setItem('@bookhound/splash-seen', '1');
+        first = (await AsyncStorage.getItem('@litmyst/splash-seen')) !== '1';
+        if (first) await AsyncStorage.setItem('@litmyst/splash-seen', '1');
       } catch {}
       if (cancelled) return;
       splashTimer = setTimeout(() => setSplashDone(true), first ? 4000 : 2700);
@@ -424,7 +424,7 @@ function AppContent() {
     return (
       <View style={styles.splash}>
         <StatusBar hidden />
-        <Image source={require('./assets/brand/splash.png')} style={styles.splashImage} resizeMode="contain" accessibilityLabel="BookHound" />
+        <Image source={require('./assets/brand/splash.png')} style={styles.splashImage} resizeMode="contain" accessibilityLabel="LitMyst" />
         <Text style={styles.version}>{({it:'VERSIONE',en:'VERSION',es:'VERSIÓN',fr:'VERSION',de:'VERSION'} as const)[activeLocale]} {appConfig.expo.version}</Text>
       </View>
     );

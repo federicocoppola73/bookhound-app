@@ -1,4 +1,4 @@
-# BookHound — App
+# LitMyst — App
 
 Quiz a indizi su **autori**, **libri** e **personaggi** della letteratura. Partita dal motore di TerraHound (stesse schermate: login, profilo, sfide del giorno, missioni, duelli, tornei, classifiche).
 
@@ -11,7 +11,7 @@ Dati: repository `bookhound-data` (Wikidata, CC0). L'app ne tiene una copia incl
 - Livelli (facile/medio/difficile) già nei dati, dalle pagine Wikipedia di ogni voce.
 
 ## Prima di provarla
-1. Creare il progetto Firebase di BookHound (Authentication con email, Google e Apple; Firestore; Functions) e compilare `.env` (vedi `.env.example`).
+1. Creare il progetto Firebase di LitMyst (Authentication con email, Google e Apple; Firestore; Functions) e compilare `.env` (vedi `.env.example`).
 2. Aggiungere `google-services.json` del nuovo progetto e sostituire `iosUrlScheme` in `app.json` (`DA-SOSTITUIRE`).
 3. Pubblicare `firestore.rules` e le funzioni in `functions/` sul nuovo progetto; aggiornare `tools/prova-regole.js` (`PROJECT`).
 4. Progetto EAS (`eas init`).

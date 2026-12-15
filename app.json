@@ -1,8 +1,8 @@
 {
   "expo": {
-    "name": "BookHound",
-    "slug": "bookhound",
-    "scheme": "bookhound",
+    "name": "LitMyst",
+    "slug": "litmyst",
+    "scheme": "litmyst",
     "version": "1.0.0",
     "orientation": "portrait",
     "userInterfaceStyle": "dark",
@@ -14,14 +14,14 @@
     },
     "ios": {
       "supportsTablet": false,
-      "bundleIdentifier": "com.bookhound.app",
+      "bundleIdentifier": "com.litmyst.app",
       "usesAppleSignIn": true,
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false
       }
     },
     "android": {
-      "package": "com.bookhound.app",
+      "package": "com.litmyst.app",
       "googleServicesFile": "./google-services.json",
       "adaptiveIcon": {
         "foregroundImage": "./assets/brand/adaptive-icon.png",

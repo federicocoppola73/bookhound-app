@@ -1,7 +1,7 @@
 import type { SupportedLocale } from './locales';
 import type { Rarity } from '../data/collections';
 
-/** Testi delle figurine di BookHound: nome, ruolo e curiosità per lingua. */
+/** Testi delle figurine di LitMyst: nome, ruolo e curiosità per lingua. */
 type CardsCopy = {
   rarity: Record<Rarity, string>;
   duplicateXp: (xp: number) => string;

@@ -3,8 +3,8 @@ import { Platform } from 'react-native';
 
 const ENDPOINT = process.env.EXPO_PUBLIC_REPORTS_URL ?? '';
 const SHARED_KEY = process.env.EXPO_PUBLIC_REPORTS_SHARED_KEY ?? '';
-const QUEUE_KEY = '@bookhound/report-queue';
-const DAILY_KEY = '@bookhound/report-daily-count';
+const QUEUE_KEY = '@litmyst/report-queue';
+const DAILY_KEY = '@litmyst/report-daily-count';
 const MAX_PER_DAY = 5;
 
 export type ReportCategory = 'crash' | 'quiz' | 'dati' | 'punti' | 'grafica' | 'suggerimento' | 'altro';

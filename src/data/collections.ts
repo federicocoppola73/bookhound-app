@@ -1,4 +1,4 @@
-/** Raccolte di figurine di BookHound: stati del mondo, stati USA e geografia fisica. */
+/** Raccolte di figurine di LitMyst: stati del mondo, stati USA e geografia fisica. */
 export type Rarity = 'common' | 'rare' | 'legendary';
 export type AlbumId = 'mondo' | 'usa' | 'natura';
 export type Card = { id: string; number: number; name: string; rarity: Rarity; image: number; albumId: AlbumId };
