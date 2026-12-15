@@ -3,7 +3,8 @@ import { ActivityIndicator, Pressable, SafeAreaView, ScrollView, StatusBar, Styl
 import { collection, getCountFromServer, limit, onSnapshot, orderBy, query, where, type DocumentData } from 'firebase/firestore';
 import type { SupportedLocale } from '../i18n/locales';
 import { db } from '../services/firebase';
-import { colors } from '../theme/colors';
+import { kk } from '../theme/kk';
+import { LinearGradient } from 'expo-linear-gradient';
 
 type Entry = { uid: string; nickname: string; countryCode: string | null; xp: number; points: number; level: number };
 type Metric = 'xp' | 'points';
@@ -75,7 +76,8 @@ export default function LeaderboardScreen({ locale, uid, xp, points, countryCode
   const ownScore = metric === 'xp' ? xp : points;
 
   return <SafeAreaView style={styles.safe}>
-    <StatusBar barStyle="light-content" />
+    <StatusBar barStyle="dark-content" />
+      <LinearGradient colors={[kk.bgTop, kk.bgMid, kk.bgLow, kk.bgBottom]} locations={[0, 0.3, 0.55, 1]} style={StyleSheet.absoluteFill} />
     <ScrollView contentContainerStyle={styles.container} showsVerticalScrollIndicator={false}>
       <Pressable onPress={onBack} style={styles.back}><Text style={styles.backText}>‹  {copy.back}</Text></Pressable>
       <Text style={styles.eyebrow}>LITMYST</Text>
@@ -101,7 +103,7 @@ export default function LeaderboardScreen({ locale, uid, xp, points, countryCode
       </View>
 
       <View style={styles.headerRow}><Text style={styles.headerText}>{copy.rank}</Text><Text style={[styles.headerText, styles.playerColumn]}>{copy.player}</Text><Text style={styles.headerText}>{scoreLabel}</Text></View>
-      {loading ? <ActivityIndicator color={colors.gold} style={{ marginTop: 28 }} /> :
+      {loading ? <ActivityIndicator color={kk.inkAccent} style={{ marginTop: 28 }} /> :
         error ? <Text style={styles.message}>{copy.error}</Text> :
         scope === 'national' && !countryCode ? <Text style={styles.message}>{copy.noCountry}</Text> :
         entries.length === 0 ? <Text style={styles.message}>{copy.empty}</Text> :
@@ -119,30 +121,30 @@ export default function LeaderboardScreen({ locale, uid, xp, points, countryCode
 }
 
 const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: colors.midnightNavy },
+  safe: { flex: 1, backgroundColor: kk.bgBottom },
   container: { flexGrow: 1, padding: 20, paddingTop: (StatusBar.currentHeight ?? 0) + 10, paddingBottom: 48 },
   back: { alignSelf: 'flex-start', paddingVertical: 8, marginBottom: 22 },
-  backText: { color: colors.iceBlue, fontSize: 13, fontWeight: '800' },
-  eyebrow: { color: colors.iceBlue, fontSize: 10, fontWeight: '900', letterSpacing: 2 },
-  title: { color: colors.white, fontSize: 25, fontWeight: '900', marginTop: 6 },
-  subtitle: { color: colors.muted, fontSize: 11, marginTop: 7, marginBottom: 16 },
-  tabs: { flexDirection: 'row', backgroundColor: '#102746', borderRadius: 12, padding: 4, marginBottom: 14 },
+  backText: { color: kk.inkLink, fontSize: 13, fontWeight: '800' },
+  eyebrow: { color: kk.inkAccent, fontSize: 10, fontWeight: '900', letterSpacing: 2 },
+  title: { color: kk.ink, fontSize: 25, fontWeight: '900', marginTop: 6 },
+  subtitle: { color: kk.inkSoft, fontSize: 11, marginTop: 7, marginBottom: 16 },
+  tabs: { flexDirection: 'row', backgroundColor: '#FDEBB4', borderRadius: 12, padding: 4, marginBottom: 14 },
   tab: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingVertical: 11, borderRadius: 9 },
-  activeTab: { backgroundColor: colors.electricBlue },
-  tabText: { color: colors.muted, fontSize: 10, fontWeight: '900', letterSpacing: 0.8 },
-  activeTabText: { color: colors.white },
-  ownCard: { marginBottom: 16, padding: 15, backgroundColor: '#102746', borderWidth: 1, borderColor: colors.gold, borderRadius: 14, alignItems: 'center' },
-  ownLabel: { color: colors.gold, fontSize: 10, fontWeight: '900', letterSpacing: 1 },
-  ownValue: { color: colors.white, fontSize: 27, fontWeight: '900', marginTop: 5 },
-  headerRow: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 12, paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: '#294968' },
-  headerText: { color: colors.gold, fontSize: 9, fontWeight: '900', letterSpacing: 1, width: 44 },
+  activeTab: { backgroundColor: kk.navy },
+  tabText: { color: kk.inkSoft, fontSize: 10, fontWeight: '900', letterSpacing: 0.8 },
+  activeTabText: { color: kk.yellow },
+  ownCard: { marginBottom: 16, padding: 15, backgroundColor: '#FDEBB4', borderWidth: 1, borderColor: kk.inkAccent, borderRadius: 14, alignItems: 'center' },
+  ownLabel: { color: kk.inkAccent, fontSize: 10, fontWeight: '900', letterSpacing: 1 },
+  ownValue: { color: kk.ink, fontSize: 27, fontWeight: '900', marginTop: 5 },
+  headerRow: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 12, paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: kk.creamBorder },
+  headerText: { color: kk.inkAccent, fontSize: 9, fontWeight: '900', letterSpacing: 1, width: 44 },
   playerColumn: { flex: 1 },
-  row: { flexDirection: 'row', alignItems: 'center', minHeight: 62, paddingHorizontal: 12, paddingVertical: 9, borderBottomWidth: 1, borderBottomColor: '#203A57' },
-  ownRow: { backgroundColor: '#173653', borderRadius: 10, borderBottomWidth: 0 },
-  position: { color: colors.gold, width: 44, fontSize: 16, fontWeight: '900' },
-  nickname: { color: colors.white, fontSize: 12, fontWeight: '900' },
-  meta: { color: colors.muted, fontSize: 9, marginTop: 4 },
-  xp: { color: colors.white, fontSize: 13, fontWeight: '900', minWidth: 62, textAlign: 'right' },
-  message: { color: colors.muted, fontSize: 12, lineHeight: 18, textAlign: 'center', marginTop: 28 },
-  footer: { color: colors.muted, fontSize: 9, lineHeight: 14, textAlign: 'center', marginTop: 22 },
+  row: { flexDirection: 'row', alignItems: 'center', minHeight: 62, paddingHorizontal: 12, paddingVertical: 9, borderBottomWidth: 1, borderBottomColor: 'rgba(120,80,20,0.25)' },
+  ownRow: { backgroundColor: 'rgba(255,190,40,0.35)', borderRadius: 10, borderBottomWidth: 0 },
+  position: { color: kk.inkAccent, width: 44, fontSize: 16, fontWeight: '900' },
+  nickname: { color: kk.ink, fontSize: 12, fontWeight: '900' },
+  meta: { color: kk.inkSoft, fontSize: 9, marginTop: 4 },
+  xp: { color: kk.ink, fontSize: 13, fontWeight: '900', minWidth: 62, textAlign: 'right' },
+  message: { color: kk.inkSoft, fontSize: 12, lineHeight: 18, textAlign: 'center', marginTop: 28 },
+  footer: { color: kk.inkSoft, fontSize: 9, lineHeight: 14, textAlign: 'center', marginTop: 22 },
 });

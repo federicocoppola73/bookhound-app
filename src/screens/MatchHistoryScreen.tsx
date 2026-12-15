@@ -2,7 +2,8 @@ import React, { useEffect, useState } from 'react';
 import { Pressable, SafeAreaView, ScrollView, StatusBar, StyleSheet, Text, View } from 'react-native';
 import type { User } from 'firebase/auth';
 import { collection, onSnapshot, orderBy, query, Timestamp } from 'firebase/firestore';
-import { colors } from '../theme/colors';
+import { kk } from '../theme/kk';
+import { LinearGradient } from 'expo-linear-gradient';
 import type { SupportedLocale } from '../i18n/locales';
 import { db } from '../services/firebase';
 
@@ -64,7 +65,8 @@ export default function MatchHistoryScreen({ locale, authUser, onBack }: Props) 
 
   return (
     <SafeAreaView style={styles.safe}>
-      <StatusBar barStyle="light-content" />
+      <StatusBar barStyle="dark-content" />
+      <LinearGradient colors={[kk.bgTop, kk.bgMid, kk.bgLow, kk.bgBottom]} locations={[0, 0.3, 0.55, 1]} style={StyleSheet.absoluteFill} />
       <ScrollView contentContainerStyle={styles.container} showsVerticalScrollIndicator={false}>
         <Pressable onPress={onBack} style={styles.back}>
           <Text style={styles.backText}>‹  {labels.back}</Text>
@@ -94,19 +96,19 @@ export default function MatchHistoryScreen({ locale, authUser, onBack }: Props) 
 }
 
 const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: colors.midnightNavy },
+  safe: { flex: 1, backgroundColor: kk.bgBottom },
   container: { flexGrow: 1, padding: 22, paddingTop: (StatusBar.currentHeight ?? 0) + 12, paddingBottom: 56 },
   back: { alignSelf: 'flex-start', paddingVertical: 8, marginBottom: 24 },
-  backText: { color: colors.iceBlue, fontSize: 14, fontWeight: '800' },
-  eyebrow: { color: colors.iceBlue, fontSize: 10, fontWeight: '900', letterSpacing: 2 },
-  title: { color: colors.white, fontSize: 26, fontWeight: '900', marginTop: 6, marginBottom: 22 },
-  infoCard: { padding: 15, borderRadius: 14, backgroundColor: '#102746', borderWidth: 1, borderColor: '#294968' },
-  infoText: { color: colors.white, fontSize: 12, lineHeight: 18 },
-  matchCard: { padding: 14, borderRadius: 14, backgroundColor: '#102746', borderWidth: 1, borderColor: '#294968', marginBottom: 9 },
+  backText: { color: kk.inkLink, fontSize: 14, fontWeight: '800' },
+  eyebrow: { color: kk.inkAccent, fontSize: 10, fontWeight: '900', letterSpacing: 2 },
+  title: { color: kk.ink, fontSize: 26, fontWeight: '900', marginTop: 6, marginBottom: 22 },
+  infoCard: { padding: 15, borderRadius: 14, backgroundColor: '#FDEBB4', borderWidth: 1, borderColor: kk.creamBorder },
+  infoText: { color: kk.ink, fontSize: 12, lineHeight: 18 },
+  matchCard: { padding: 14, borderRadius: 14, backgroundColor: '#FDEBB4', borderWidth: 1, borderColor: kk.creamBorder, marginBottom: 9 },
   matchTop: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 },
-  matchMode: { color: colors.white, fontSize: 13, fontWeight: '900' },
-  matchPoints: { color: colors.gold, fontSize: 14, fontWeight: '900' },
-  matchMeta: { color: colors.muted, fontSize: 11, marginTop: 7 },
-  verification: { color: colors.iceBlue, fontSize: 9, fontWeight: '900', letterSpacing: 0.8, marginTop: 8 },
-  footer: { color: colors.iceBlue, fontSize: 9, fontWeight: '900', letterSpacing: 1.2, textAlign: 'center', marginTop: 8, paddingTop: 20 },
+  matchMode: { color: kk.ink, fontSize: 13, fontWeight: '900' },
+  matchPoints: { color: kk.inkAccent, fontSize: 14, fontWeight: '900' },
+  matchMeta: { color: kk.inkSoft, fontSize: 11, marginTop: 7 },
+  verification: { color: kk.inkLink, fontSize: 9, fontWeight: '900', letterSpacing: 0.8, marginTop: 8 },
+  footer: { color: kk.inkLink, fontSize: 9, fontWeight: '900', letterSpacing: 1.2, textAlign: 'center', marginTop: 8, paddingTop: 20 },
 });

@@ -2,7 +2,8 @@ import React, { useEffect, useState } from 'react';
 import { Pressable, SafeAreaView, ScrollView, StatusBar, StyleSheet, Text, View } from 'react-native';
 import type { User } from 'firebase/auth';
 import { collection, onSnapshot, orderBy, query } from 'firebase/firestore';
-import { colors } from '../theme/colors';
+import { kk } from '../theme/kk';
+import { LinearGradient } from 'expo-linear-gradient';
 import type { SupportedLocale } from '../i18n/locales';
 import { db } from '../services/firebase';
 
@@ -62,7 +63,8 @@ export default function StatisticsScreen({ locale, authUser, onBack }: Props) {
 
   return (
     <SafeAreaView style={styles.safe}>
-      <StatusBar barStyle="light-content" />
+      <StatusBar barStyle="dark-content" />
+      <LinearGradient colors={[kk.bgTop, kk.bgMid, kk.bgLow, kk.bgBottom]} locations={[0, 0.3, 0.55, 1]} style={StyleSheet.absoluteFill} />
       <ScrollView contentContainerStyle={styles.container} showsVerticalScrollIndicator={false}>
         <Pressable onPress={onBack} style={styles.back}>
           <Text style={styles.backText}>‹  {labels.back}</Text>
@@ -115,20 +117,20 @@ export default function StatisticsScreen({ locale, authUser, onBack }: Props) {
 }
 
 const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: colors.midnightNavy },
+  safe: { flex: 1, backgroundColor: kk.bgBottom },
   container: { flexGrow: 1, padding: 22, paddingTop: (StatusBar.currentHeight ?? 0) + 12, paddingBottom: 56 },
   back: { alignSelf: 'flex-start', paddingVertical: 8, marginBottom: 24 },
-  backText: { color: colors.iceBlue, fontSize: 14, fontWeight: '800' },
-  eyebrow: { color: colors.iceBlue, fontSize: 10, fontWeight: '900', letterSpacing: 2 },
-  title: { color: colors.white, fontSize: 26, fontWeight: '900', marginTop: 6 },
-  subtitle: { color: colors.muted, fontSize: 12, lineHeight: 18, marginTop: 8, marginBottom: 22 },
-  modeCard: { padding: 15, borderRadius: 14, backgroundColor: '#102746', borderWidth: 1, borderColor: '#294968', marginBottom: 11 },
-  modeTitle: { color: colors.gold, fontSize: 12, fontWeight: '900', letterSpacing: 1, marginBottom: 15 },
+  backText: { color: kk.inkLink, fontSize: 14, fontWeight: '800' },
+  eyebrow: { color: kk.inkAccent, fontSize: 10, fontWeight: '900', letterSpacing: 2 },
+  title: { color: kk.ink, fontSize: 26, fontWeight: '900', marginTop: 6 },
+  subtitle: { color: kk.inkSoft, fontSize: 12, lineHeight: 18, marginTop: 8, marginBottom: 22 },
+  modeCard: { padding: 15, borderRadius: 14, backgroundColor: '#FDEBB4', borderWidth: 1, borderColor: kk.creamBorder, marginBottom: 11 },
+  modeTitle: { color: kk.inkAccent, fontSize: 12, fontWeight: '900', letterSpacing: 1, marginBottom: 15 },
   metrics: { flexDirection: 'row', gap: 8 },
   metric: { flex: 1, minWidth: 0 },
-  metricValue: { color: colors.white, fontSize: 22, fontWeight: '900' },
-  metricLabel: { color: colors.muted, fontSize: 9, fontWeight: '800', letterSpacing: 0.4, marginTop: 5 },
-  infoCard: { padding: 15, borderRadius: 14, backgroundColor: '#102746', borderWidth: 1, borderColor: '#294968' },
-  infoText: { color: colors.white, fontSize: 12, lineHeight: 18 },
-  footer: { color: colors.iceBlue, fontSize: 9, fontWeight: '900', letterSpacing: 1.2, textAlign: 'center', marginTop: 8, paddingTop: 20 },
+  metricValue: { color: kk.ink, fontSize: 22, fontWeight: '900' },
+  metricLabel: { color: kk.inkSoft, fontSize: 9, fontWeight: '800', letterSpacing: 0.4, marginTop: 5 },
+  infoCard: { padding: 15, borderRadius: 14, backgroundColor: '#FDEBB4', borderWidth: 1, borderColor: kk.creamBorder },
+  infoText: { color: kk.ink, fontSize: 12, lineHeight: 18 },
+  footer: { color: kk.inkLink, fontSize: 9, fontWeight: '900', letterSpacing: 1.2, textAlign: 'center', marginTop: 8, paddingTop: 20 },
 });
