@@ -37,6 +37,7 @@ import { buildDailyChallenge, pickDailyTemplate, pickWeeklyMissions } from './sr
 import { claimBonus, subscribeClaimedBonuses } from './src/services/bonuses';
 import AuthScreen from './src/screens/AuthScreen';
 import BookQuizScreen from './src/screens/BookQuizScreen';
+import ChronoQuizScreen from './src/screens/ChronoQuizScreen';
 import type { PlayMode } from './src/screens/PlayScreen';
 import SettingsScreen from './src/screens/SettingsScreen';
 import { flushPendingReports } from './src/services/reports';
@@ -61,7 +62,7 @@ import { checkUpdateRequired, type UpdateRequired } from './src/services/updateC
 
 const LANGUAGE_KEY = '@litmyst/language';
 
-type Screen = 'splash' | 'gate' | 'home' | 'challenges' | 'play' | 'authorQuiz' | 'bookQuiz' | 'characterQuiz' | 'settings' | 'profile' | 'matchHistory' | 'statistics' | 'leaderboard' | 'tournament' | 'duels' | 'collections';
+type Screen = 'splash' | 'gate' | 'home' | 'challenges' | 'play' | 'authorQuiz' | 'bookQuiz' | 'characterQuiz' | 'chronoQuiz' | 'settings' | 'profile' | 'matchHistory' | 'statistics' | 'leaderboard' | 'tournament' | 'duels' | 'collections';
 
 export default function App() {
   return (
@@ -79,6 +80,7 @@ function AppContent() {
   });
   const [hints, setHints] = useState<HintInventory>({ fiftyFifty: 0, revealAnswer: 0 });
   const [screen, setScreen] = useState<Screen>('splash');
+  const [chronoKind, setChronoKind] = useState<'author' | 'book' | 'character'>('book');
   const [locale, setLocale] = useState<SupportedLocale | null>(null);
   const [settingsLoaded, setSettingsLoaded] = useState(false);
   const [authUser, setAuthUser] = useState<User | null>(null);
@@ -174,7 +176,7 @@ function AppContent() {
       }
 
       // Quiz screens own their exit confirmation and handle this event first.
-      if (screen === 'authorQuiz' || screen === 'bookQuiz' || screen === 'characterQuiz') {
+      if (screen === 'authorQuiz' || screen === 'bookQuiz' || screen === 'characterQuiz' || screen === 'chronoQuiz') {
         return false;
       }
 
@@ -382,11 +384,11 @@ function AppContent() {
   }, [lastNotification, authUser, screen]);
   const quizScreens: Record<QuizMode, Screen> = { author: 'authorQuiz', book: 'bookQuiz', character: 'characterQuiz' };
   const startMode = (mode: PlayMode) => {
-    if (mode.startsWith('chrono-')) return;   // la schermata di gioco Cronologia non c'e' ancora
+    if (mode.startsWith('chrono-')) { setDailyRun(false); setDuelRun(null); setChronoKind(mode.slice(7) as 'author' | 'book' | 'character'); setScreen('chronoQuiz'); return; }
     setDailyRun(false); setDuelRun(null); setScreen(quizScreens[mode as QuizMode]);
   };
   const startDuel = (run: DuelRun) => { setDailyRun(false); setDuelRun(run); setScreen(quizScreens[run.mode]); };
-  const quizScreenNames: Record<string, true> = { authorQuiz: true, bookQuiz: true, characterQuiz: true };
+  const quizScreenNames: Record<string, true> = { authorQuiz: true, bookQuiz: true, characterQuiz: true, chronoQuiz: true };
   const leaveQuiz = () => { const wasDuel = duelRun !== null; setDailyRun(false); setDuelRun(null); setScreen(wasDuel ? 'duels' : 'home'); };
   const dailyTemplate = pickDailyTemplate(todayKey());
   const dailyDone = (claimedBonusIds ?? []).includes(dailyBonusId(todayKey()));
@@ -453,6 +455,7 @@ function AppContent() {
   if (screen === 'settings') {
     return <SettingsScreen locale={activeLocale} nickname={userProfile?.nickname ?? authUser.displayName ?? 'Player'} authUser={authUser} selectedLocale={locale} onChangeLocale={changeLocale} onBack={() => setScreen('home')} />;
   }
+  if (screen === 'chronoQuiz') return <ChronoQuizScreen key={chronoKind} kind={chronoKind} locale={activeLocale} onBack={() => setScreen('play')} />;
   if (screen === 'authorQuiz' || screen === 'bookQuiz' || screen === 'characterQuiz') {
     const kind = screen === 'authorQuiz' ? 'author' : screen === 'bookQuiz' ? 'book' : 'character';
     return <BookQuizScreen key={kind} kind={kind} locale={activeLocale} daily={dailyRun ? dailyTemplate : null} duel={duelRun} onBack={leaveQuiz} />;
