@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Image, Platform, Pressable, ScrollView, StatusBar, StyleSheet, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -7,6 +7,7 @@ import { img } from './images';
 import { Chevron, KText, ScreenHeaderBack, Star } from './parts';
 import type { SupportedLocale } from '../../i18n/locales';
 import { clearTournamentFeedback, useTournamentFeedback } from '../../services/tournaments';
+import { playSound } from '../../services/sound';
 
 export type QuizKind = 'author' | 'book' | 'character' | 'chrono-author' | 'chrono-book' | 'chrono-character';
 
@@ -228,6 +229,8 @@ type FeedbackProps = { correct: boolean; title: string; detail: string; buttonLa
 
 export function FeedbackCard({ correct, title, detail, buttonLabel, onContinue }: FeedbackProps) {
   const s = useS();
+  // La carta compare una volta a ogni risposta: e' il punto giusto per il suono (quiz e Chrono la usano entrambi).
+  useEffect(() => { playSound(correct ? 'correct' : 'wrong'); }, []); // eslint-disable-line react-hooks/exhaustive-deps
   return (
     <KCard cream style={{ marginHorizontal: s(15), paddingVertical: s(12), paddingHorizontal: s(14), alignItems: 'center', borderColor: correct ? 'rgba(46,158,46,0.8)' : 'rgba(198,40,40,0.8)', elevation: 8, shadowColor: '#6B4A10', shadowOpacity: 0.35, shadowRadius: 10, shadowOffset: { width: 0, height: 4 } }}>
       <KText style={{ fontFamily: fonts.condHeavyItalic, fontSize: s(30), lineHeight: s(32), color: correct ? '#1F7A2E' : '#B3261E' }}>{title}</KText>

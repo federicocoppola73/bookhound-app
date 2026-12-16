@@ -1,12 +1,14 @@
 import React, { useState } from 'react';
 import type { User } from 'firebase/auth';
-import { Pressable, SafeAreaView, ScrollView, StatusBar, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Pressable, SafeAreaView, ScrollView, StatusBar, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
 import { kk } from '../theme/kk';
 import { LinearGradient } from 'expo-linear-gradient';
 import type { SupportedLocale } from '../i18n/locales';
 import { translations } from '../i18n/translations';
 import ReportProblemModal from '../components/ReportProblemModal';
 import appConfig from '../../app.json';
+import { soundCopy } from '../i18n/soundCopy';
+import { setEffectsEnabled, setMusicEnabled, useSoundSettings } from '../services/sound';
 
 type Props = {
   locale: SupportedLocale;
@@ -29,6 +31,8 @@ const languages: { code: SupportedLocale | null; label: string; nativeLabel: str
 export default function SettingsScreen({ locale, nickname, authUser, selectedLocale, onChangeLocale, onBack }: Props) {
   const t = translations[locale];
   const [reportVisible, setReportVisible] = useState(false);
+  const sound = useSoundSettings();
+  const sc = soundCopy[locale];
 
   return (
     <SafeAreaView style={styles.safe}>
@@ -58,8 +62,17 @@ export default function SettingsScreen({ locale, nickname, authUser, selectedLoc
           <Pressable onPress={() => setReportVisible(true)} style={styles.reportButton}><Text style={styles.reportButtonText}>{t.reportOpen}</Text></Pressable>
         </View>
         <View style={styles.comingSoon}>
-          <Text style={styles.section}>{t.audioSection}</Text>
-          <Text style={styles.description}>{t.audioComingSoon}</Text>
+          <Text style={styles.section}>{sc.section}</Text>
+          <Text style={styles.description}>{sc.description}</Text>
+          {([['effects', sound.effects, setEffectsEnabled], ['music', sound.music, setMusicEnabled]] as const).map(([key, value, setter]) => (
+            <View key={key} style={styles.soundRow}>
+              <View style={{ flex: 1, paddingRight: 12 }}>
+                <Text style={styles.optionLabel}>{key === 'effects' ? sc.effects : sc.music}</Text>
+                <Text style={styles.soundHint}>{key === 'effects' ? sc.effectsHint : sc.musicHint}</Text>
+              </View>
+              <Switch value={value} onValueChange={(next) => void setter(next)} trackColor={{ false: kk.creamTrack, true: kk.inkAccent }} thumbColor="#FFFFFF" accessibilityLabel={key === 'effects' ? sc.effects : sc.music} />
+            </View>
+          ))}
         </View>
         <View style={styles.comingSoon}>
           <Text style={styles.section}>{t.dataSourceSection}</Text>
@@ -88,6 +101,8 @@ const styles = StyleSheet.create({
   optionLabelSelected: { color: kk.inkAccent },
   radio: { color: kk.inkLink, fontSize: 18 },
   comingSoon: { marginTop: 30, padding: 16, borderRadius: 14, backgroundColor: '#FDEBB4', borderWidth: 1, borderColor: kk.creamBorder },
+  soundRow: { flexDirection: 'row', alignItems: 'center', minHeight: 52, paddingVertical: 4 },
+  soundHint: { color: kk.inkSoft, fontSize: 11, lineHeight: 15, marginTop: 2 },
   reportButton: { minHeight: 44, borderRadius: 11, backgroundColor: kk.yellow, alignItems: 'center', justifyContent: 'center', marginTop: 4 },
   reportButtonText: { color: kk.navyText, fontSize: 12, fontWeight: '900' },
   footer: { color: kk.inkLink, fontSize: 9, fontWeight: '900', letterSpacing: 1.2, textAlign: 'center', marginTop: 30, paddingTop: 20 },

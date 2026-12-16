@@ -62,6 +62,7 @@ import { claimDailyCard, type CardDrop } from './src/services/collections';
 import { collectionsCopy } from './src/i18n/collectionsCopy';
 import MissionRewardModal, { type MissionReward } from './src/components/kk/MissionRewardModal';
 import UpdateRequiredModal from './src/components/kk/UpdateRequiredModal';
+import { initSound, playSound, setMusicWanted } from './src/services/sound';
 import { checkUpdateRequired, type UpdateRequired } from './src/services/updateCheck';
 
 const LANGUAGE_KEY = '@litmyst/language';
@@ -256,6 +257,12 @@ function AppContent() {
 
   // The same counter is shown in red on the trophy of the tab bar, on every screen.
   useEffect(() => { setTabBadge('challenges', duelBadge); }, [duelBadge]);
+
+  // Audio: le impostazioni si leggono subito; la musica suona solo su caricamento, home e profilo (con dissolvenza quando si esce).
+  useEffect(() => { void initSound(); }, []);
+  useEffect(() => { setMusicWanted(screen === 'splash' || screen === 'home' || screen === 'profile'); }, [screen]);
+  // Figurina del giorno: il suono parte quando compare la finestra (dopo l'eventuale premio giornaliero).
+  useEffect(() => { if (screen === 'home' && !dailyReward && cardDrop) playSound('card'); }, [screen, dailyReward, cardDrop]);
 
   useEffect(() => {
     if (!authUser) {
