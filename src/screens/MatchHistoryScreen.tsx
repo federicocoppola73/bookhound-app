@@ -14,12 +14,12 @@ type MatchResult = {
 };
 
 const MODE_LABELS: Record<string, Record<SupportedLocale, string>> = {
-  author: { it:'Autori', en:'Authors', es:'Autores', fr:'Auteurs', de:'Autoren' },
-  book: { it:'Libri', en:'Books', es:'Libros', fr:'Livres', de:'Bücher' },
-  character: { it:'Personaggi', en:'Characters', es:'Personajes', fr:'Personnages', de:'Figuren' },
-  'chrono-author': { it:'Chrono Autori', en:'Chrono Authors', es:'Chrono Autores', fr:'Chrono Auteurs', de:'Chrono Autoren' },
-  'chrono-book': { it:'Chrono Libri', en:'Chrono Books', es:'Chrono Libros', fr:'Chrono Livres', de:'Chrono Bücher' },
-  'chrono-character': { it:'Chrono Personaggi', en:'Chrono Characters', es:'Chrono Personajes', fr:'Chrono Personnages', de:'Chrono Figuren' },
+  author: { it:'Autore ID', en:'Author ID', es:'Autor ID', fr:'Auteur ID', de:'Autoren-ID' },
+  book: { it:'Libro ID', en:'Book ID', es:'Libro ID', fr:'Livre ID', de:'Buch-ID' },
+  character: { it:'Personaggio ID', en:'Character ID', es:'Personaje ID', fr:'Personnage ID', de:'Figuren-ID' },
+  'chrono-author': { it:'Chrono Autore', en:'Chrono Author', es:'Chrono Autor', fr:'Chrono Auteur', de:'Chrono Autor' },
+  'chrono-book': { it:'Chrono Libro', en:'Chrono Book', es:'Chrono Libro', fr:'Chrono Livre', de:'Chrono Buch' },
+  'chrono-character': { it:'Chrono Personaggio', en:'Chrono Character', es:'Chrono Personaje', fr:'Chrono Personnage', de:'Chrono Figur' },
   player: { it:'Giocatore', en:'Player', es:'Jugador', fr:'Joueur', de:'Spieler' },
   club: { it:'Club', en:'Club', es:'Club', fr:'Club', de:'Verein' },
   career: { it:'Carriera', en:'Career Path', es:'Trayectoria', fr:'Parcours', de:'Karriereweg' },

@@ -63,6 +63,9 @@ const MODE_LABELS: Record<string, Record<SupportedLocale, string>> = {
   author:{it:'Autore ID',en:'Author ID',es:'Autor ID',fr:'Auteur ID',de:'Autoren-ID'},
   book:{it:'Libro ID',en:'Book ID',es:'Libro ID',fr:'Livre ID',de:'Buch-ID'},
   character:{it:'Personaggio ID',en:'Character ID',es:'Personaje ID',fr:'Personnage ID',de:'Figuren-ID'},
+  'chrono-author':{it:'Chrono Autore',en:'Chrono Author',es:'Chrono Autor',fr:'Chrono Auteur',de:'Chrono Autor'},
+  'chrono-book':{it:'Chrono Libro',en:'Chrono Book',es:'Chrono Libro',fr:'Chrono Livre',de:'Chrono Buch'},
+  'chrono-character':{it:'Chrono Personaggio',en:'Chrono Character',es:'Chrono Personaje',fr:'Chrono Personnage',de:'Chrono Figur'},
 };
 
 export default function ProfileScreen({ locale, authUser, userProfile, onBack, onTabPress, onSignOut, onViewAllHistory, onViewStatistics, onViewCollections, onViewBadges, rank, nationalRank, pointsGlobalRank, pointsNationalRank, onOpenLeaderboard }: Props) {
@@ -298,7 +301,10 @@ export default function ProfileScreen({ locale, authUser, userProfile, onBack, o
   const Row = ({ children }: { children: React.ReactNode }) => <View style={{ flexDirection: 'row', marginHorizontal: s(15), columnGap: s(8), marginBottom: s(8) }}>{children}</View>;
   const fieldLabel = { fontFamily: fonts.heavy, fontSize: s(13), letterSpacing: 0.8, color: kk.inkSoft, marginTop: s(10), marginBottom: s(4), textTransform: 'uppercase' as const };
   const inputStyle = { height: s(44), borderRadius: s(14), borderWidth: 1, borderColor: kk.creamBorder, backgroundColor: '#FFF4D2', paddingHorizontal: s(14), color: kk.ink, fontFamily: fonts.semi, fontSize: s(16) };
-  const modeArt = (mode: string) => (mode === 'author' ? img.modeAuthor : mode === 'book' ? img.modeBook : img.modeCharacter);
+  const modeArt = (mode: string) => ({
+    author: img.modeAuthor, book: img.modeBook, character: img.modeCharacter,
+    'chrono-author': img.modeChronoAuthor, 'chrono-book': img.modeChronoBook, 'chrono-character': img.modeChronoCharacter,
+  } as Record<string, number>)[mode] ?? img.modeCharacter;
   const errorStyle = { fontFamily: fonts.bold, fontSize: s(14), color: '#B3261E', marginTop: s(8) };
   const hintStyle = { fontFamily: fonts.semi, fontSize: s(13), lineHeight: s(17), color: kk.inkSoft, marginTop: s(6) };
 
