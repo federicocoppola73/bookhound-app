@@ -34,14 +34,15 @@ export default function BadgeShareCard({ badgeId, level, locale, nickname }: Pro
 
       <KText numberOfLines={2} style={{ marginTop: 34, textAlign: 'center', fontFamily: fonts.heavy, fontSize: 16, letterSpacing: 1.5, color: kk.soft, textTransform: 'uppercase' }}>{headline}</KText>
 
-      <Image source={badgeImage(badge, level)} resizeMode="contain" style={{ width: 220, height: 220, marginTop: 10 }} />
+      {/* Il badge e' l'unico elemento che si restringe se i testi sono lunghi: cosi' il riquadro con il QR in fondo non esce mai dalla scheda. */}
+      <Image source={badgeImage(badge, level)} resizeMode="contain" style={{ width: 220, height: 220, minHeight: 80, flexShrink: 1, marginTop: 10 }} />
 
       <KText style={{ marginTop: 6, textAlign: 'center', fontFamily: fonts.condHeavyItalic, fontSize: text.name.length > 14 ? 38 : 50, lineHeight: text.name.length > 14 ? 42 : 54, color: kk.white, textTransform: 'uppercase' }}>{text.name}</KText>
       {tier && tierLabel ? <KText style={{ marginTop: 2, textAlign: 'center', fontFamily: fonts.heavy, fontSize: 18, letterSpacing: 2, color: TIER_COLORS[tier], textTransform: 'uppercase' }}>{tierLabel}</KText> : null}
       <KText style={{ marginTop: 8, textAlign: 'center', fontFamily: fonts.semi, fontSize: 18, lineHeight: 23, color: kk.soft }}>{badgeDescription(locale, badgeId, level)}</KText>
       <KText style={{ marginTop: 6, textAlign: 'center', fontFamily: fonts.bold, fontSize: 18, color: kk.yellow }}>{t.challenge}</KText>
 
-      <View style={{ marginTop: 'auto', alignSelf: 'stretch', alignItems: 'center' }}>
+      <View style={{ marginTop: 'auto', alignSelf: 'stretch', alignItems: 'center', flexShrink: 0 }}>
         <KText style={{ fontFamily: fonts.condHeavyItalic, fontSize: 18, letterSpacing: 0.5, textAlign: 'center', color: kk.yellow }}>{kkCopy[locale].tagline}</KText>
         <View style={{ alignSelf: 'stretch', marginTop: 12, padding: 12, borderRadius: 14, backgroundColor: kk.card, borderWidth: 1, borderColor: 'rgba(96,150,215,0.38)', flexDirection: 'row', alignItems: 'center' }}>
           {/* Codice QR fisso verso SHARE_URL (assets/ui/qr_litmyst.png): va rigenerato se l'indirizzo cambia. */}
