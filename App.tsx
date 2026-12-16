@@ -68,6 +68,8 @@ import { checkUpdateRequired, type UpdateRequired } from './src/services/updateC
 const LANGUAGE_KEY = '@litmyst/language';
 
 type Screen = 'splash' | 'gate' | 'home' | 'challenges' | 'play' | 'authorQuiz' | 'bookQuiz' | 'characterQuiz' | 'chronoQuiz' | 'settings' | 'profile' | 'matchHistory' | 'statistics' | 'leaderboard' | 'tournament' | 'duels' | 'collections' | 'badges';
+// Schermate in cui suona la musica: caricamento, accesso, home, profilo e le pagine che si aprono dal profilo.
+const MUSIC_SCREENS: Screen[] = ['splash', 'gate', 'home', 'profile', 'badges', 'collections', 'statistics', 'matchHistory'];
 
 export default function App() {
   return (
@@ -258,9 +260,9 @@ function AppContent() {
   // The same counter is shown in red on the trophy of the tab bar, on every screen.
   useEffect(() => { setTabBadge('challenges', duelBadge); }, [duelBadge]);
 
-  // Audio: le impostazioni si leggono subito; la musica suona solo su caricamento, home e profilo (con dissolvenza quando si esce).
+  // Audio: le impostazioni si leggono subito; la musica suona solo nelle schermate di MUSIC_SCREENS (con dissolvenza quando si esce).
   useEffect(() => { void initSound(); }, []);
-  useEffect(() => { setMusicWanted(screen === 'splash' || screen === 'home' || screen === 'profile'); }, [screen]);
+  useEffect(() => { setMusicWanted(MUSIC_SCREENS.includes(screen)); }, [screen]);
   // Figurina del giorno: il suono parte quando compare la finestra (dopo l'eventuale premio giornaliero).
   useEffect(() => { if (screen === 'home' && !dailyReward && cardDrop) playSound('card'); }, [screen, dailyReward, cardDrop]);
 

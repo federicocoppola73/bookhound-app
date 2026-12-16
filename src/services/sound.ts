@@ -6,7 +6,7 @@ import { createAudioPlayer, setAudioModeAsync, type AudioPlayer } from 'expo-aud
 /**
  * Suoni e musica dell'app. Tutto e' facoltativo: qualunque errore audio viene ignorato e il gioco prosegue in silenzio.
  * - Effetti: risposta giusta/sbagliata, badge sbloccato, figurina ottenuta.
- * - Musica: solo su caricamento, home e profilo (la decide App.tsx con setMusicWanted).
+ * - Musica: solo nelle schermate elencate in MUSIC_SCREENS di App.tsx (la decide App.tsx con setMusicWanted).
  * Entrambi si spengono dalle Impostazioni; con il telefono in silenzioso non si sente nulla.
  * I file sono generati da scripts/generate_audio.py.
  */

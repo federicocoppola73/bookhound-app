@@ -42,6 +42,6 @@ Da rifare prima di ogni build di rilascio.
 
 ## Suoni e musica
 
-- Effetti (`assets/audio/correct.wav`, `wrong.wav`, `badge.wav`, `card.wav`): risposta giusta/sbagliata (carta di esito di quiz e Chrono), badge appena sbloccato, figurina del giorno. Musica (`music.wav`, loop di circa 27 s): solo su caricamento, home e profilo, con dissolvenza in entrata e in uscita.
+- Effetti (`assets/audio/correct.wav`, `wrong.wav`, `badge.wav`, `card.wav`): risposta giusta/sbagliata (carta di esito di quiz e Chrono), badge appena sbloccato, figurina del giorno. Musica (`music.wav`, loop di circa 27 s): su caricamento, accesso, home, profilo e pagine aperte dal profilo (badge, figurine, statistiche, storico), con dissolvenza in entrata e in uscita; l'elenco e' `MUSIC_SCREENS` in `App.tsx`.
 - Servizio: `src/services/sound.ts` (expo-audio). Con il telefono in silenzioso non suona; ogni errore audio viene ignorato. Interruttori "Effetti sonori" e "Musica" nelle Impostazioni (testi in `src/i18n/soundCopy.ts`), salvati in `@litmyst/sound-settings`.
 - I file sono sintetizzati da `scripts/generate_audio.py` (numpy e scipy): nessun campione esterno, quindi nessuna licenza da rispettare. Per cambiare carattere o tempo si modificano le note e i timbri nello script e si rilancia.
