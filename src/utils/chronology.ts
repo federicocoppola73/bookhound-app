@@ -13,9 +13,9 @@ export type ChronoLevel = 'veryEasy' | 'easy' | 'medium' | 'hard';
 export const CHRONO_LEVELS: ChronoLevel[] = ['veryEasy', 'easy', 'medium', 'hard'];
 
 export const CHRONO_CARDS = 4;
-export const CHRONO_MAX_ATTEMPTS = 3;
-/** Punti di un round risolto al primo, secondo, terzo tentativo. */
-export const CHRONO_POINTS = [100, 60, 30];
+export const CHRONO_MAX_ATTEMPTS = 4;
+/** Punti di un round risolto al primo, secondo, terzo, quarto tentativo. */
+export const CHRONO_POINTS = [100, 70, 45, 25];
 
 /** Anni tra una carta e la successiva (minimo e massimo). */
 export const CHRONO_GAPS: Record<ChronoLevel, { min: number; max: number }> = {
@@ -160,7 +160,7 @@ export function checkChronoGuess(solution: string[], guess: string[]): ChronoChe
   return { correct, solved: guess.length === solution.length && correct.every(Boolean) };
 }
 
-/** Punti di un round risolto al tentativo `attempt` (1, 2, 3); 0 se non risolto o oltre i tentativi. */
+/** Punti di un round risolto al tentativo `attempt` (da 1 a 4); 0 se non risolto o oltre i tentativi. */
 export function chronoPoints(attempt: number): number {
   return Number.isInteger(attempt) && attempt >= 1 && attempt <= CHRONO_MAX_ATTEMPTS ? CHRONO_POINTS[attempt - 1] : 0;
 }

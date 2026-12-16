@@ -22,8 +22,8 @@ const check = (ok: boolean, text: string) => { if (!ok) { errors += 1; console.e
 // regole di base
 check(chronoYearOf({ nas: '1946-06-14' }) === 1946 && chronoYearOf({ nas: -700 }) === -700 && chronoYearOf({ a: 1887 }) === 1887 && chronoYearOf({}) === undefined, 'anno');
 check(formatChronoYear(-650, 'it') === '650 a.C.' && formatChronoYear(1887, 'en') === '1887', 'formato anno');
-check(chronoPoints(1) === 100 && chronoPoints(2) === 60 && chronoPoints(3) === 30 && chronoPoints(4) === 0 && chronoPoints(0) === 0, 'punti');
-check(chronoCountsAsCorrect(3) && !chronoCountsAsCorrect(null) && chronoCountsAsAccurate(1) && !chronoCountsAsAccurate(2), 'conteggi');
+check(chronoPoints(1) === 100 && chronoPoints(2) === 70 && chronoPoints(3) === 45 && chronoPoints(4) === 25 && chronoPoints(5) === 0 && chronoPoints(0) === 0, 'punti');
+check(chronoCountsAsCorrect(4) && !chronoCountsAsCorrect(5) && !chronoCountsAsCorrect(null) && chronoCountsAsAccurate(1) && !chronoCountsAsAccurate(2), 'conteggi');
 const c = checkChronoGuess(['a', 'b', 'c', 'd'], ['a', 'c', 'b', 'd']);
 check(c.correct.join() === 'true,false,false,true' && !c.solved && checkChronoGuess(['a', 'b'], ['a', 'b']).solved, 'controllo tentativo');
 check(createChronoRound([{ id: 'x', year: 1 }], 'easy') === null, 'pochi dati');

@@ -3,7 +3,7 @@
  * - Badge SINGOLI (thresholds = null): si sbloccano una volta, immagine oro, nessuna scritta del livello.
  * - Badge A LIVELLI: bronzo, argento, oro; thresholds[i] è il traguardo del livello i + 1.
  */
-export const BADGE_IDS = ['kickoff', 'streak7', 'sharpshooter', 'duelist', 'collector', 'biographer', 'librarian', 'protagonist', 'weekendpodium', 'weekpodium'] as const;
+export const BADGE_IDS = ['kickoff', 'streak7', 'sharpshooter', 'duelist', 'collector', 'biographer', 'librarian', 'protagonist', 'archivist', 'chronologist', 'timetraveler', 'weekendpodium', 'weekpodium'] as const;
 export type BadgeId = (typeof BADGE_IDS)[number];
 export type BadgeTier = 'bronze' | 'silver' | 'gold';
 export const TIERS: BadgeTier[] = ['bronze', 'silver', 'gold'];
@@ -45,6 +45,18 @@ export const BADGES: BadgeDef[] = [
     images: [require('../../assets/ui/badges/badge_protagonist_bronze.png'), require('../../assets/ui/badges/badge_protagonist_silver.png'), require('../../assets/ui/badges/badge_protagonist_gold.png')],
   },
   {
+    id: 'archivist', thresholds: [5, 20, 50],
+    images: [require('../../assets/ui/badges/badge_archivist_bronze.png'), require('../../assets/ui/badges/badge_archivist_silver.png'), require('../../assets/ui/badges/badge_archivist_gold.png')],
+  },
+  {
+    id: 'chronologist', thresholds: [5, 20, 50],
+    images: [require('../../assets/ui/badges/badge_chronologist_bronze.png'), require('../../assets/ui/badges/badge_chronologist_silver.png'), require('../../assets/ui/badges/badge_chronologist_gold.png')],
+  },
+  {
+    id: 'timetraveler', thresholds: [5, 20, 50],
+    images: [require('../../assets/ui/badges/badge_timetraveler_bronze.png'), require('../../assets/ui/badges/badge_timetraveler_silver.png'), require('../../assets/ui/badges/badge_timetraveler_gold.png')],
+  },
+  {
     id: 'weekendpodium', thresholds: [5, 10, 20],
     images: [require('../../assets/ui/badges/badge_weekendpodium_bronze.png'), require('../../assets/ui/badges/badge_weekendpodium_silver.png'), require('../../assets/ui/badges/badge_weekendpodium_gold.png')],
   },
@@ -54,8 +66,8 @@ export const BADGES: BadgeDef[] = [
   },
 ];
 
-/** Badge delle tre modalità di quiz: id del badge -> modalità dei risultati (users/{uid}/results.mode). */
-export const MODE_BADGES: Partial<Record<BadgeId, string>> = { biographer: 'author', librarian: 'book', protagonist: 'character' };
+/** Badge delle sei modalità di quiz: id del badge -> modalità dei risultati (users/{uid}/results.mode). */
+export const MODE_BADGES: Partial<Record<BadgeId, string>> = { biographer: 'author', librarian: 'book', protagonist: 'character', archivist: 'chrono-author', chronologist: 'chrono-book', timetraveler: 'chrono-character' };
 
 export const BADGE_LOCKED_IMAGE: number = require('../../assets/ui/badges/badge_locked.png');
 

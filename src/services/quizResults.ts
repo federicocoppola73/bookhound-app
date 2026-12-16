@@ -10,9 +10,12 @@ import { levelFromXp } from '../utils/level';
 import { clearTournamentFeedback, readTournamentSlots, setTournamentFeedback, writeTournamentSlots, type TournamentFeedback } from './tournaments';
 
 export type QuizMode = 'author' | 'book' | 'character' ;
+/** Modalità con risultato salvato: i tre quiz e le tre Cronologia. */
+export type ResultMode = QuizMode | 'chrono-author' | 'chrono-book' | 'chrono-character';
+const RESULT_MODES: ResultMode[] = ['author', 'book', 'character', 'chrono-author', 'chrono-book', 'chrono-character'];
 
 export type CompletedQuizResult = {
-  mode: QuizMode;
+  mode: ResultMode;
   points: number;
   correctAnswers: number;
   totalQuestions: number;
@@ -73,7 +76,7 @@ export async function recordCompletedQuiz(
   const hintsUsed = Number.isSafeInteger(result.hintsUsed) ? Math.max(0, Math.min(50, result.hintsUsed as number)) : 0;
 
   if (
-    !['author', 'book', 'character'].includes(mode) ||
+    !RESULT_MODES.includes(mode) ||
     !Number.isSafeInteger(points) ||
     points < 0 ||
     points > 2000 ||

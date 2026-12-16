@@ -1,10 +1,10 @@
 /**
- * Cronologia: 4 carte da mettere in ordine di anno (libri, autori o personaggi), 10 round per partita, 3 tentativi per round.
+ * Cronologia: 4 carte da mettere in ordine di anno (libri, autori o personaggi), 10 round per partita, 4 tentativi per round.
  * Si toccano le carte dalla piu' antica alla piu' recente; dopo "Conferma" le carte al posto giusto restano bloccate.
  * La logica (scelta delle carte, controllo, punti) e' in utils/chronology.ts.
- * Per ora il risultato non viene salvato in classifica, statistiche o XP: servono modalita' dedicate nei dati e nelle regole.
+ * A fine partita il risultato si salva come gli altri quiz (modalita' chrono-author, chrono-book, chrono-character): XP, punti, statistiche e badge.
  */
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ActivityIndicator, Pressable, StatusBar, StyleSheet, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -19,6 +19,9 @@ import { CHRONO_LEVEL, CHRONO_QUESTION, CHRONO_TEXT } from '../i18n/chronoCopy';
 import { translations } from '../i18n/translations';
 import type { SupportedLocale } from '../i18n/locales';
 import { useQuizExitConfirmation } from '../hooks/useQuizExitConfirmation';
+import { auth } from '../services/firebase';
+import { getRoundHints, resetRoundHints } from '../services/quizHints';
+import { calculateQuizXp, createQuizResultId, recordCompletedQuiz } from '../services/quizResults';
 import { findBookItem, getBookData, loadBookData, refreshBookData } from '../services/bookData';
 import { nameOfRef, pickName, type BookDataset, type BookItem, type BookKind } from '../utils/bookFormat';
 import {
@@ -103,7 +106,38 @@ function ChronoGame({ kind, locale, onBack, data }: Props & { data: BookDataset 
   const [showResult, setShowResult] = useState(false);
   const [countdownKey, setCountdownKey] = useState(0);
   const [countdownActive, setCountdownActive] = useState(true);
+  const [saveFailed, setSaveFailed] = useState(false);
+  const [saveReason, setSaveReason] = useState('');
+  const resultIdRef = useRef<string | null>(null);
   const handleBack = useQuizExitConfirmation(locale, showResult, onBack);
+
+  useEffect(() => { resetRoundHints(); }, []);
+
+  // Fine partita: il risultato si salva come negli altri quiz (XP, punti, statistiche, tornei, badge).
+  useEffect(() => {
+    if (!showResult || rounds.length !== CHRONO_GAME_LENGTH) return;
+    setSaveFailed(false);
+    const user = auth.currentUser;
+    if (!user) {
+      console.warn('Chrono result was not saved because no authenticated user is available.');
+      setSaveFailed(true);
+      setSaveReason('no-user');
+      return;
+    }
+    const resultId = resultIdRef.current ?? createQuizResultId(user.uid);
+    resultIdRef.current = resultId;
+    void recordCompletedQuiz(user.uid, resultId, {
+      mode: `chrono-${kind}`,
+      points: totalPoints,
+      correctAnswers: solvedCount,
+      totalQuestions: CHRONO_GAME_LENGTH,
+      hintsUsed: getRoundHints(),
+    }).catch((error) => {
+      console.warn('Unable to save completed chrono result:', error);
+      setSaveFailed(true);
+      setSaveReason(String((error as { code?: string; message?: string })?.code ?? (error as Error)?.message ?? error));
+    });
+  }, [showResult]);
 
   const total = rounds.length;
   const round = rounds[Math.min(roundIndex, total - 1)];
@@ -178,6 +212,8 @@ function ChronoGame({ kind, locale, onBack, data }: Props & { data: BookDataset 
     setRounds(createChronoGame(data.items[kind]));
     setRoundIndex(0);
     resetRoundState();
+    resultIdRef.current = null;
+    resetRoundHints();
     setSolvedCount(0);
     setTotalPoints(0);
     setShowResult(false);
@@ -237,7 +273,7 @@ function ChronoGame({ kind, locale, onBack, data }: Props & { data: BookDataset 
             ) : null}
           </>
         ) : (
-          <QuizResult locale={locale} overlay={null} bonus={null} saveFailedText={null} title={t.resultTitle} scoreLabel={t.resultScore} correct={solvedCount} total={total} points={totalPoints} pointsLabel={t.pointsLabel} xp={0} correctLabel={t.correctAnswers} playAgainLabel={t.playAgain} homeLabel={t.backHome} onPlayAgain={restart} onHome={handleBack} />
+          <QuizResult locale={locale} overlay={null} bonus={null} saveFailedText={saveFailed ? `${copy.saveFailed} (${saveReason})` : null} title={t.resultTitle} scoreLabel={t.resultScore} correct={solvedCount} total={total} points={totalPoints} pointsLabel={t.pointsLabel} xp={calculateQuizXp(solvedCount)} correctLabel={t.correctAnswers} playAgainLabel={t.playAgain} homeLabel={t.backHome} onPlayAgain={restart} onHome={handleBack} />
         )}
       </QuizFrame>
       <QuizCountdown key={countdownKey} locale={locale} onComplete={() => setCountdownActive(false)} />

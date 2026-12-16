@@ -14,6 +14,12 @@ type MatchResult = {
 };
 
 const MODE_LABELS: Record<string, Record<SupportedLocale, string>> = {
+  author: { it:'Autori', en:'Authors', es:'Autores', fr:'Auteurs', de:'Autoren' },
+  book: { it:'Libri', en:'Books', es:'Libros', fr:'Livres', de:'Bücher' },
+  character: { it:'Personaggi', en:'Characters', es:'Personajes', fr:'Personnages', de:'Figuren' },
+  'chrono-author': { it:'Chrono Autori', en:'Chrono Authors', es:'Chrono Autores', fr:'Chrono Auteurs', de:'Chrono Autoren' },
+  'chrono-book': { it:'Chrono Libri', en:'Chrono Books', es:'Chrono Libros', fr:'Chrono Livres', de:'Chrono Bücher' },
+  'chrono-character': { it:'Chrono Personaggi', en:'Chrono Characters', es:'Chrono Personajes', fr:'Chrono Personnages', de:'Chrono Figuren' },
   player: { it:'Giocatore', en:'Player', es:'Jugador', fr:'Joueur', de:'Spieler' },
   club: { it:'Club', en:'Club', es:'Club', fr:'Club', de:'Verein' },
   career: { it:'Carriera', en:'Career Path', es:'Trayectoria', fr:'Parcours', de:'Karriereweg' },

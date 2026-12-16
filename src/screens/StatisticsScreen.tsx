@@ -14,6 +14,9 @@ const MODES = [
   { id:'author', labels:{it:'AUTORI',en:'AUTHORS',es:'AUTORES',fr:'AUTEURS',de:'AUTOREN'} },
   { id:'book', labels:{it:'LIBRI',en:'BOOKS',es:'LIBROS',fr:'LIVRES',de:'BÜCHER'} },
   { id:'character', labels:{it:'PERSONAGGI',en:'CHARACTERS',es:'PERSONAJES',fr:'PERSONNAGES',de:'FIGUREN'} },
+  { id:'chrono-author', labels:{it:'CHRONO AUTORI',en:'CHRONO AUTHORS',es:'CHRONO AUTORES',fr:'CHRONO AUTEURS',de:'CHRONO AUTOREN'} },
+  { id:'chrono-book', labels:{it:'CHRONO LIBRI',en:'CHRONO BOOKS',es:'CHRONO LIBROS',fr:'CHRONO LIVRES',de:'CHRONO BÜCHER'} },
+  { id:'chrono-character', labels:{it:'CHRONO PERSONAGGI',en:'CHRONO CHARACTERS',es:'CHRONO PERSONAJES',fr:'CHRONO PERSONNAGES',de:'CHRONO FIGUREN'} },
 ] as const;
 
 const EMPTY_STATS = (): ModeStats => ({ matches: 0, correctAnswers: 0, totalQuestions: 0 });

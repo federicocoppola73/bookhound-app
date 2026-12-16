@@ -29,6 +29,12 @@ ICONS = {
     'librarian': '<path d="M40 46 H50 V78 H40 Z M52 40 H62 V78 H52 Z M64 48 L73 46 L80 76 L71 78 Z"/><path d="M36 84 H84"/>',
     # Character ID: busto di persona
     'protagonist': '<circle cx="60" cy="49" r="9"/><path d="M42 83 C42 69 50 63 60 63 C70 63 78 69 78 83 Z"/>',
+    # Chrono Author: calendario
+    'archivist': '<rect x="40" y="46" width="40" height="38" rx="5"/><path d="M40 58 H80 M51 40 V50 M69 40 V50"/><path d="M50 69 H52 M59 69 H61 M68 69 H70"/>',
+    # Chrono Book: tre barre in ordine crescente (ordinare)
+    'chronologist': '<path d="M42 48 H56 M42 62 H68 M42 76 H80"/>',
+    # Chrono Character: clessidra
+    'timetraveler': '<path d="M46 40 H74 M46 84 H74"/><path d="M50 40 V46 C50 54 60 58 60 62 C60 66 50 70 50 78 V84 M70 40 V46 C70 54 60 58 60 62 C60 66 70 70 70 78 V84"/>',
     # Tornei: podio, con il cerchio (weekend) o la stella (settimana)
     'weekendpodium': f'<path d="{PODIUM}"/><circle cx="60" cy="39" r="5"/>',
     'weekpodium': f'<path d="{PODIUM}"/><path d="{star(60, 39, 7.5)}"/>',
