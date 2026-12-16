@@ -41,7 +41,7 @@ export default function BadgeShareCard({ badgeId, level, locale, nickname }: Pro
       {/* Il livello sta in una targhetta scura: i colori bronzo, argento e oro non si leggerebbero sullo sfondo sabbia. */}
       {tier && tierLabel ? <View style={{ marginTop: 4, paddingHorizontal: 16, paddingVertical: 3, borderRadius: 12, backgroundColor: kk.card }}><KText style={{ textAlign: 'center', fontFamily: fonts.heavy, fontSize: 18, letterSpacing: 2, color: TIER_COLORS[tier], textTransform: 'uppercase' }}>{tierLabel}</KText></View> : null}
       <KText style={{ marginTop: 8, textAlign: 'center', fontFamily: fonts.semi, fontSize: 18, lineHeight: 23, color: kk.ink }}>{badgeDescription(locale, badgeId, level)}</KText>
-      <KText style={{ marginTop: 6, textAlign: 'center', fontFamily: fonts.bold, fontSize: 18, color: kk.inkAccent }}>{t.challenge}</KText>
+      <KText style={{ marginTop: 6, textAlign: 'center', fontFamily: fonts.bold, fontSize: 18, color: kk.navyText }}>{t.challenge}</KText>
 
       <View style={{ marginTop: 'auto', alignSelf: 'stretch', alignItems: 'center', flexShrink: 0 }}>
         <KText style={{ fontFamily: fonts.condHeavyItalic, fontSize: 18, letterSpacing: 0.5, textAlign: 'center', color: kk.navyText }}>{kkCopy[locale].tagline}</KText>
