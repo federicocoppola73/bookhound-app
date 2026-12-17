@@ -68,8 +68,9 @@ import { checkUpdateRequired, type UpdateRequired } from './src/services/updateC
 const LANGUAGE_KEY = '@litmyst/language';
 
 type Screen = 'splash' | 'gate' | 'home' | 'challenges' | 'play' | 'authorQuiz' | 'bookQuiz' | 'characterQuiz' | 'chronoQuiz' | 'settings' | 'profile' | 'matchHistory' | 'statistics' | 'leaderboard' | 'tournament' | 'duels' | 'collections' | 'badges';
-// Schermate in cui suona la musica: caricamento, accesso, home, profilo e le pagine che si aprono dal profilo.
-const MUSIC_SCREENS: Screen[] = ['splash', 'gate', 'home', 'profile', 'badges', 'collections', 'statistics', 'matchHistory'];
+// Schermate in cui la musica NON suona: solo i quiz (i tre per autori/libri/personaggi e le modalità Chrono).
+// Ovunque altrove (caricamento, accesso, home, Gioca, Sfide, tornei, duelli, classifiche, profilo, impostazioni…) la musica suona.
+const QUIZ_SCREENS: Screen[] = ['authorQuiz', 'bookQuiz', 'characterQuiz', 'chronoQuiz'];
 
 export default function App() {
   return (
@@ -260,9 +261,9 @@ function AppContent() {
   // The same counter is shown in red on the trophy of the tab bar, on every screen.
   useEffect(() => { setTabBadge('challenges', duelBadge); }, [duelBadge]);
 
-  // Audio: le impostazioni si leggono subito; la musica suona solo nelle schermate di MUSIC_SCREENS (con dissolvenza quando si esce).
+  // Audio: le impostazioni si leggono subito; la musica suona in tutte le schermate tranne i quiz di QUIZ_SCREENS (con dissolvenza quando si entra/esce).
   useEffect(() => { void initSound(); }, []);
-  useEffect(() => { setMusicWanted(MUSIC_SCREENS.includes(screen)); }, [screen]);
+  useEffect(() => { setMusicWanted(!QUIZ_SCREENS.includes(screen)); }, [screen]);
   // Figurina del giorno: il suono parte quando compare la finestra (dopo l'eventuale premio giornaliero).
   useEffect(() => { if (screen === 'home' && !dailyReward && cardDrop) playSound('card'); }, [screen, dailyReward, cardDrop]);
 
