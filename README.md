@@ -47,4 +47,4 @@ Da rifare prima di ogni build di rilascio.
 - I file sono sintetizzati da `scripts/generate_audio.py` (numpy e scipy): nessun campione esterno, quindi nessuna licenza da rispettare. Per cambiare carattere o tempo si modificano le note e i timbri nello script e si rilancia.
 
 ## Titoli di livello
-- Ogni fascia di livelli ha un titolo (1-5, 6-10, 11-30, 31-50, 51-70, 71-90, oltre 90) in `src/utils/levelTitle.ts`, nelle cinque lingue. Si calcola dal livello, non si salva su Firestore. Si vede nella Home (sopra gli XP) e nel Profilo (sopra la riga del livello).
+- Ogni fascia di livelli ha un titolo (1-5, 6-10, 11-30, 31-50, 51-70, 71-90, oltre 90) in `src/utils/levelTitle.ts`, nelle cinque lingue. Si calcola dal livello, non si salva su Firestore. Si vede nella Home (sopra gli XP) e nel Profilo (sopra la riga del livello). Toccando la scheda degli XP nella Home si apre il riepilogo `LevelsModal` con le fasce e gli XP totali per raggiungerle (calcolati da `levelStartXp`).
