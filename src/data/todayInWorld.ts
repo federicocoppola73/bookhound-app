@@ -1,6 +1,6 @@
 import type { Localized } from './challenges';
 
-export type WorldFact = { year: number; title: Localized; text: Localized };
+export type WorldFact = { year: number; md?: string; title: Localized; text: Localized };
 
 /** "Oggi nel mondo": un fatto al giorno dal mondo dei libri, scelto in base al giorno dell'anno (vedi pickFactOfTheDay). */
 export const WORLD_FACTS: WorldFact[] = [
@@ -255,6 +255,171 @@ export const WORLD_FACTS: WorldFact[] = [
       es: 'El 26 de junio de 1997 sale en el Reino Unido Harry Potter y la piedra filosofal de J. K. Rowling, con una primera tirada de pocos cientos de ejemplares.',
       fr: 'Le 26 juin 1997 paraît au Royaume-Uni Harry Potter à l’école des sorciers de J. K. Rowling, avec un premier tirage de quelques centaines d’exemplaires seulement.',
       de: 'Am 26. Juni 1997 erscheint im Vereinigten Königreich Harry Potter und der Stein der Weisen von J. K. Rowling, mit einer ersten Auflage von nur wenigen hundert Exemplaren.',
+    },
+  },
+  {
+    year: 1719, md: '04-25',
+    title: { it: 'Esce Robinson Crusoe', en: 'Robinson Crusoe is published', es: 'Se publica Robinson Crusoe', fr: 'Parution de Robinson Crusoé', de: 'Robinson Crusoe erscheint' },
+    text: {
+      it: 'Il 25 aprile 1719 esce a Londra Robinson Crusoe di Daniel Defoe, spesso considerato il primo romanzo in lingua inglese.',
+      en: 'On 25 April 1719 Daniel Defoe’s Robinson Crusoe is published in London, often called the first novel in English.',
+      es: 'El 25 de abril de 1719 se publica en Londres Robinson Crusoe de Daniel Defoe, considerada a menudo la primera novela en lengua inglesa.',
+      fr: 'Le 25 avril 1719 paraît à Londres Robinson Crusoé de Daniel Defoe, souvent considéré comme le premier roman de langue anglaise.',
+      de: 'Am 25. April 1719 erscheint in London Daniel Defoes Robinson Crusoe, oft als erster englischsprachiger Roman bezeichnet.',
+    },
+  },
+  {
+    year: 1726, md: '10-28',
+    title: { it: 'Esce I viaggi di Gulliver', en: 'Gulliver’s Travels is published', es: 'Se publican los viajes de Gulliver', fr: 'Parution des Voyages de Gulliver', de: 'Gullivers Reisen erscheint' },
+    text: {
+      it: 'Il 28 ottobre 1726 esce a Londra, senza il nome dell’autore, I viaggi di Gulliver di Jonathan Swift: una satira in forma di racconto di viaggio.',
+      en: 'On 28 October 1726 Jonathan Swift’s Gulliver’s Travels is published in London without the author’s name: a satire disguised as a travel story.',
+      es: 'El 28 de octubre de 1726 se publica en Londres, sin el nombre del autor, Los viajes de Gulliver de Jonathan Swift: una sátira disfrazada de relato de viajes.',
+      fr: 'Le 28 octobre 1726 paraissent à Londres, sans nom d’auteur, Les Voyages de Gulliver de Jonathan Swift : une satire déguisée en récit de voyage.',
+      de: 'Am 28. Oktober 1726 erscheint in London ohne Nennung des Autors Jonathan Swifts Gullivers Reisen: eine Satire in Form eines Reiseberichts.',
+    },
+  },
+  {
+    year: 1812, md: '02-07',
+    title: { it: 'Nasce Charles Dickens', en: 'Charles Dickens is born', es: 'Nace Charles Dickens', fr: 'Naissance de Charles Dickens', de: 'Charles Dickens wird geboren' },
+    text: {
+      it: 'Il 7 febbraio 1812 nasce a Portsmouth Charles Dickens, autore di Oliver Twist, Canto di Natale e Grandi speranze.',
+      en: 'On 7 February 1812 Charles Dickens, author of Oliver Twist, A Christmas Carol and Great Expectations, is born in Portsmouth.',
+      es: 'El 7 de febrero de 1812 nace en Portsmouth Charles Dickens, autor de Oliver Twist, Cuento de Navidad y Grandes esperanzas.',
+      fr: 'Le 7 février 1812 naît à Portsmouth Charles Dickens, auteur d’Oliver Twist, d’Un chant de Noël et des Grandes Espérances.',
+      de: 'Am 7. Februar 1812 wird in Portsmouth Charles Dickens geboren, Autor von Oliver Twist, Eine Weihnachtsgeschichte und Große Erwartungen.',
+    },
+  },
+  {
+    year: 1821, md: '11-11',
+    title: { it: 'Nasce Dostoevskij', en: 'Dostoevsky is born', es: 'Nace Dostoievski', fr: 'Naissance de Dostoïevski', de: 'Dostojewski wird geboren' },
+    text: {
+      it: 'L’11 novembre 1821 nasce a Mosca Fëdor Dostoevskij, l’autore di Delitto e castigo e dei Fratelli Karamazov.',
+      en: 'On 11 November 1821 Fyodor Dostoevsky, author of Crime and Punishment and The Brothers Karamazov, is born in Moscow.',
+      es: 'El 11 de noviembre de 1821 nace en Moscú Fiódor Dostoievski, autor de Crimen y castigo y de Los hermanos Karamázov.',
+      fr: 'Le 11 novembre 1821 naît à Moscou Fiodor Dostoïevski, auteur de Crime et Châtiment et des Frères Karamazov.',
+      de: 'Am 11. November 1821 wird in Moskau Fjodor Dostojewski geboren, der Autor von Schuld und Sühne und Die Brüder Karamasow.',
+    },
+  },
+  {
+    year: 1835, md: '11-30',
+    title: { it: 'Nasce Mark Twain', en: 'Mark Twain is born', es: 'Nace Mark Twain', fr: 'Naissance de Mark Twain', de: 'Mark Twain wird geboren' },
+    text: {
+      it: 'Il 30 novembre 1835 nasce in Missouri Samuel Clemens, che il mondo conoscerà come Mark Twain, autore di Tom Sawyer e Huckleberry Finn.',
+      en: 'On 30 November 1835 Samuel Clemens, whom the world will know as Mark Twain, author of Tom Sawyer and Huckleberry Finn, is born in Missouri.',
+      es: 'El 30 de noviembre de 1835 nace en Misuri Samuel Clemens, al que el mundo conocerá como Mark Twain, autor de Tom Sawyer y Huckleberry Finn.',
+      fr: 'Le 30 novembre 1835 naît dans le Missouri Samuel Clemens, que le monde connaîtra sous le nom de Mark Twain, auteur de Tom Sawyer et de Huckleberry Finn.',
+      de: 'Am 30. November 1835 wird in Missouri Samuel Clemens geboren, den die Welt als Mark Twain kennen wird, Autor von Tom Sawyer und Huckleberry Finn.',
+    },
+  },
+  {
+    year: 1847, md: '10-16',
+    title: { it: 'Esce Jane Eyre', en: 'Jane Eyre is published', es: 'Se publica Jane Eyre', fr: 'Parution de Jane Eyre', de: 'Jane Eyre erscheint' },
+    text: {
+      it: 'Il 16 ottobre 1847 esce Jane Eyre, firmato con lo pseudonimo maschile Currer Bell: dietro c’è Charlotte Brontë.',
+      en: 'On 16 October 1847 Jane Eyre is published under the male pseudonym Currer Bell: behind it is Charlotte Brontë.',
+      es: 'El 16 de octubre de 1847 se publica Jane Eyre, firmada con el seudónimo masculino Currer Bell: detrás está Charlotte Brontë.',
+      fr: 'Le 16 octobre 1847 paraît Jane Eyre, signé du pseudonyme masculin Currer Bell : derrière se cache Charlotte Brontë.',
+      de: 'Am 16. Oktober 1847 erscheint Jane Eyre unter dem männlichen Pseudonym Currer Bell: Dahinter steckt Charlotte Brontë.',
+    },
+  },
+  {
+    year: 1882, md: '01-25',
+    title: { it: 'Nasce Virginia Woolf', en: 'Virginia Woolf is born', es: 'Nace Virginia Woolf', fr: 'Naissance de Virginia Woolf', de: 'Virginia Woolf wird geboren' },
+    text: {
+      it: 'Il 25 gennaio 1882 nasce a Londra Virginia Woolf, tra le voci più importanti del romanzo del Novecento, autrice di La signora Dalloway.',
+      en: 'On 25 January 1882 Virginia Woolf, one of the great voices of the twentieth-century novel and author of Mrs Dalloway, is born in London.',
+      es: 'El 25 de enero de 1882 nace en Londres Virginia Woolf, una de las grandes voces de la novela del siglo XX y autora de La señora Dalloway.',
+      fr: 'Le 25 janvier 1882 naît à Londres Virginia Woolf, l’une des grandes voix du roman du XXe siècle, autrice de Mrs Dalloway.',
+      de: 'Am 25. Januar 1882 wird in London Virginia Woolf geboren, eine der großen Stimmen des Romans im 20. Jahrhundert und Autorin von Mrs Dalloway.',
+    },
+  },
+  {
+    year: 1883, md: '07-03',
+    title: { it: 'Nasce Franz Kafka', en: 'Franz Kafka is born', es: 'Nace Franz Kafka', fr: 'Naissance de Franz Kafka', de: 'Franz Kafka wird geboren' },
+    text: {
+      it: 'Il 3 luglio 1883 nasce a Praga Franz Kafka, l’autore di La metamorfosi e Il processo. Quasi tutte le sue opere escono dopo la morte.',
+      en: 'On 3 July 1883 Franz Kafka, author of The Metamorphosis and The Trial, is born in Prague. Nearly all his work is published after his death.',
+      es: 'El 3 de julio de 1883 nace en Praga Franz Kafka, autor de La metamorfosis y El proceso. Casi toda su obra se publica tras su muerte.',
+      fr: 'Le 3 juillet 1883 naît à Prague Franz Kafka, auteur de La Métamorphose et du Procès. Presque toute son œuvre paraît après sa mort.',
+      de: 'Am 3. Juli 1883 wird in Prag Franz Kafka geboren, der Autor von Die Verwandlung und Der Prozess. Fast sein ganzes Werk erscheint erst nach seinem Tod.',
+    },
+  },
+  {
+    year: 1884, md: '12-10',
+    title: { it: 'Esce Huckleberry Finn', en: 'Huckleberry Finn is published', es: 'Se publica Huckleberry Finn', fr: 'Parution de Huckleberry Finn', de: 'Huckleberry Finn erscheint' },
+    text: {
+      it: 'Il 10 dicembre 1884 esce nel Regno Unito Le avventure di Huckleberry Finn di Mark Twain, che negli Stati Uniti arriverà a febbraio.',
+      en: 'On 10 December 1884 Mark Twain’s Adventures of Huckleberry Finn is published in the United Kingdom, with the US edition following in February.',
+      es: 'El 10 de diciembre de 1884 se publica en el Reino Unido Las aventuras de Huckleberry Finn de Mark Twain; en Estados Unidos llegará en febrero.',
+      fr: 'Le 10 décembre 1884 paraît au Royaume-Uni Les Aventures de Huckleberry Finn de Mark Twain ; l’édition américaine suivra en février.',
+      de: 'Am 10. Dezember 1884 erscheint im Vereinigten Königreich Mark Twains Die Abenteuer des Huckleberry Finn; die US-Ausgabe folgt im Februar.',
+    },
+  },
+  {
+    year: 1899, md: '07-21',
+    title: { it: 'Nasce Ernest Hemingway', en: 'Ernest Hemingway is born', es: 'Nace Ernest Hemingway', fr: 'Naissance d’Ernest Hemingway', de: 'Ernest Hemingway wird geboren' },
+    text: {
+      it: 'Il 21 luglio 1899 nasce a Oak Park, in Illinois, Ernest Hemingway, autore di Il vecchio e il mare e Premio Nobel per la letteratura nel 1954.',
+      en: 'On 21 July 1899 Ernest Hemingway, author of The Old Man and the Sea and winner of the 1954 Nobel Prize in Literature, is born in Oak Park, Illinois.',
+      es: 'El 21 de julio de 1899 nace en Oak Park, Illinois, Ernest Hemingway, autor de El viejo y el mar y Premio Nobel de Literatura en 1954.',
+      fr: 'Le 21 juillet 1899 naît à Oak Park, dans l’Illinois, Ernest Hemingway, auteur du Vieil Homme et la Mer et prix Nobel de littérature en 1954.',
+      de: 'Am 21. Juli 1899 wird in Oak Park, Illinois, Ernest Hemingway geboren, Autor von Der alte Mann und das Meer und Literaturnobelpreisträger von 1954.',
+    },
+  },
+  {
+    year: 1903, md: '06-25',
+    title: { it: 'Nasce George Orwell', en: 'George Orwell is born', es: 'Nace George Orwell', fr: 'Naissance de George Orwell', de: 'George Orwell wird geboren' },
+    text: {
+      it: 'Il 25 giugno 1903 nasce in India Eric Blair, che firmerà i suoi libri con il nome George Orwell: La fattoria degli animali e 1984.',
+      en: 'On 25 June 1903 Eric Blair is born in India; he will sign his books George Orwell: Animal Farm and Nineteen Eighty-Four.',
+      es: 'El 25 de junio de 1903 nace en la India Eric Blair, que firmará sus libros como George Orwell: Rebelión en la granja y 1984.',
+      fr: 'Le 25 juin 1903 naît en Inde Eric Blair, qui signera ses livres George Orwell : La Ferme des animaux et 1984.',
+      de: 'Am 25. Juni 1903 wird in Indien Eric Blair geboren, der seine Bücher als George Orwell veröffentlichen wird: Farm der Tiere und 1984.',
+    },
+  },
+  {
+    year: 1910, md: '11-20',
+    title: { it: 'Muore Lev Tolstoj', en: 'Leo Tolstoy dies', es: 'Muere Lev Tolstói', fr: 'Mort de Léon Tolstoï', de: 'Leo Tolstoi stirbt' },
+    text: {
+      it: 'Il 20 novembre 1910 muore nella stazione di Astapovo Lev Tolstoj, l’autore di Guerra e pace e Anna Karenina, dopo aver lasciato la sua casa pochi giorni prima.',
+      en: 'On 20 November 1910 Leo Tolstoy, author of War and Peace and Anna Karenina, dies at the Astapovo railway station, days after leaving his home.',
+      es: 'El 20 de noviembre de 1910 muere en la estación de Astápovo Lev Tolstói, autor de Guerra y paz y Ana Karénina, pocos días después de abandonar su casa.',
+      fr: 'Le 20 novembre 1910 meurt dans la gare d’Astapovo Léon Tolstoï, auteur de Guerre et Paix et d’Anna Karénine, quelques jours après avoir quitté sa maison.',
+      de: 'Am 20. November 1910 stirbt Leo Tolstoi, Autor von Krieg und Frieden und Anna Karenina, im Bahnhof von Astapowo, wenige Tage nachdem er sein Haus verlassen hatte.',
+    },
+  },
+  {
+    year: 1924, md: '06-03',
+    title: { it: 'Muore Franz Kafka', en: 'Franz Kafka dies', es: 'Muere Franz Kafka', fr: 'Mort de Franz Kafka', de: 'Franz Kafka stirbt' },
+    text: {
+      it: 'Il 3 giugno 1924 muore vicino a Vienna Franz Kafka, a 40 anni. Aveva chiesto all’amico Max Brod di bruciare i suoi manoscritti, ma Brod non lo fece.',
+      en: 'On 3 June 1924 Franz Kafka dies near Vienna at the age of 40. He had asked his friend Max Brod to burn his manuscripts, but Brod did not.',
+      es: 'El 3 de junio de 1924 muere cerca de Viena Franz Kafka, a los 40 años. Había pedido a su amigo Max Brod que quemara sus manuscritos, pero Brod no lo hizo.',
+      fr: 'Le 3 juin 1924 meurt près de Vienne Franz Kafka, à 40 ans. Il avait demandé à son ami Max Brod de brûler ses manuscrits, mais Brod ne l’a pas fait.',
+      de: 'Am 3. Juni 1924 stirbt Franz Kafka im Alter von 40 Jahren bei Wien. Er hatte seinen Freund Max Brod gebeten, seine Manuskripte zu verbrennen, doch Brod tat es nicht.',
+    },
+  },
+  {
+    year: 1941, md: '03-28',
+    title: { it: 'Muore Virginia Woolf', en: 'Virginia Woolf dies', es: 'Muere Virginia Woolf', fr: 'Mort de Virginia Woolf', de: 'Virginia Woolf stirbt' },
+    text: {
+      it: 'Il 28 marzo 1941 muore Virginia Woolf. Lascia una scrittura che ha cambiato il modo di raccontare i pensieri dei personaggi.',
+      en: 'On 28 March 1941 Virginia Woolf dies. She leaves a body of writing that changed how novels show their characters’ thoughts.',
+      es: 'El 28 de marzo de 1941 muere Virginia Woolf. Deja una escritura que cambió la forma de contar los pensamientos de los personajes.',
+      fr: 'Le 28 mars 1941 meurt Virginia Woolf. Elle laisse une écriture qui a changé la façon de raconter les pensées des personnages.',
+      de: 'Am 28. März 1941 stirbt Virginia Woolf. Sie hinterlässt ein Werk, das die Art veränderte, die Gedanken der Figuren zu erzählen.',
+    },
+  },
+  {
+    year: 1953, md: '10-19',
+    title: { it: 'Esce Fahrenheit 451', en: 'Fahrenheit 451 is published', es: 'Se publica Fahrenheit 451', fr: 'Parution de Fahrenheit 451', de: 'Fahrenheit 451 erscheint' },
+    text: {
+      it: 'Il 19 ottobre 1953 esce Fahrenheit 451 di Ray Bradbury: il titolo indica la temperatura a cui, secondo l’autore, la carta prende fuoco.',
+      en: 'On 19 October 1953 Ray Bradbury’s Fahrenheit 451 is published: the title is the temperature at which, according to the author, paper catches fire.',
+      es: 'El 19 de octubre de 1953 se publica Fahrenheit 451 de Ray Bradbury: el título indica la temperatura a la que, según el autor, el papel se prende fuego.',
+      fr: 'Le 19 octobre 1953 paraît Fahrenheit 451 de Ray Bradbury : le titre est la température à laquelle, selon l’auteur, le papier s’enflamme.',
+      de: 'Am 19. Oktober 1953 erscheint Ray Bradburys Fahrenheit 451: Der Titel nennt die Temperatur, bei der Papier laut Autor Feuer fängt.',
     },
   },
 ];
