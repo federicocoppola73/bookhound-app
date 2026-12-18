@@ -1,11 +1,13 @@
 import type { Localized } from './challenges';
+import { pickFactByDate, type AutoFacts } from './factOfDay';
+import OGGI from './oggi.json';
 
 export type WorldFact = { year: number; md?: string; title: Localized; text: Localized };
 
 /** "Oggi nel mondo": un fatto al giorno dal mondo dei libri, scelto in base al giorno dell'anno (vedi pickFactOfTheDay). */
 export const WORLD_FACTS: WorldFact[] = [
   {
-    year: 1321,
+    year: 1321, md: '09-14',
     title: { it: 'Muore Dante Alighieri', en: 'Dante Alighieri dies', es: 'Muere Dante Alighieri', fr: 'Mort de Dante Alighieri', de: 'Dante Alighieri stirbt' },
     text: {
       it: 'Nel settembre 1321 Dante Alighieri muore a Ravenna, poco dopo aver terminato la Divina Commedia, il poema che lo rende il padre della letteratura italiana.',
@@ -38,7 +40,7 @@ export const WORLD_FACTS: WorldFact[] = [
     },
   },
   {
-    year: 1623,
+    year: 1623, md: '11-08',
     title: { it: 'Il First Folio di Shakespeare', en: 'Shakespeare’s First Folio', es: 'El First Folio de Shakespeare', fr: 'Le First Folio de Shakespeare', de: 'Shakespeares First Folio' },
     text: {
       it: 'Nel 1623, sette anni dopo la morte di Shakespeare, due suoi colleghi attori pubblicano il First Folio, la prima raccolta delle sue opere teatrali: senza di essa metà dei suoi drammi sarebbe andata perduta.',
@@ -49,7 +51,7 @@ export const WORLD_FACTS: WorldFact[] = [
     },
   },
   {
-    year: 1818,
+    year: 1818, md: '01-01',
     title: { it: 'Esce Frankenstein', en: 'Frankenstein is published', es: 'Se publica Frankenstein', fr: 'Parution de Frankenstein', de: 'Frankenstein erscheint' },
     text: {
       it: 'Il 1° gennaio 1818 esce a Londra, senza il nome dell’autrice, Frankenstein di Mary Shelley, iniziato quando aveva appena diciotto anni.',
@@ -71,7 +73,7 @@ export const WORLD_FACTS: WorldFact[] = [
     },
   },
   {
-    year: 1843,
+    year: 1843, md: '12-19',
     title: { it: 'Canto di Natale', en: 'A Christmas Carol', es: 'Cuento de Navidad', fr: 'Un chant de Noël', de: 'Eine Weihnachtsgeschichte' },
     text: {
       it: 'Il 19 dicembre 1843 Charles Dickens pubblica Canto di Natale: la storia dell’avaro Scrooge e dei tre spiriti diventa un classico delle feste.',
@@ -93,7 +95,7 @@ export const WORLD_FACTS: WorldFact[] = [
     },
   },
   {
-    year: 1881,
+    year: 1881, md: '07-07',
     title: { it: 'Nasce Pinocchio', en: 'Pinocchio is born', es: 'Nace Pinocho', fr: 'Naissance de Pinocchio', de: 'Pinocchio wird geboren' },
     text: {
       it: 'Il 7 luglio 1881 il Giornale per i bambini pubblica la prima puntata della storia di Pinocchio, scritta da Carlo Collodi.',
@@ -104,7 +106,7 @@ export const WORLD_FACTS: WorldFact[] = [
     },
   },
   {
-    year: 1883,
+    year: 1883, md: '11-14',
     title: { it: 'L’isola del tesoro', en: 'Treasure Island', es: 'La isla del tesoro', fr: 'L’Île au trésor', de: 'Die Schatzinsel' },
     text: {
       it: 'Il 14 novembre 1883 esce in volume L’isola del tesoro di Robert Louis Stevenson, il romanzo che ha fissato l’immagine dei pirati con mappe e bauli del tesoro.',
@@ -126,7 +128,7 @@ export const WORLD_FACTS: WorldFact[] = [
     },
   },
   {
-    year: 1897,
+    year: 1897, md: '05-26',
     title: { it: 'Esce Dracula', en: 'Dracula is published', es: 'Se publica Drácula', fr: 'Parution de Dracula', de: 'Dracula erscheint' },
     text: {
       it: 'Il 26 maggio 1897 Bram Stoker pubblica Dracula, il romanzo che dà al vampiro del conte transilvano la forma che conosciamo ancora oggi.',
@@ -148,7 +150,7 @@ export const WORLD_FACTS: WorldFact[] = [
     },
   },
   {
-    year: 1913,
+    year: 1913, md: '11-14',
     title: { it: 'Proust inizia la Recherche', en: 'Proust begins the Search', es: 'Proust inicia En busca del tiempo perdido', fr: 'Proust lance la Recherche', de: 'Proust beginnt die Recherche' },
     text: {
       it: 'Il 14 novembre 1913 esce Dalla parte di Swann, primo volume di Alla ricerca del tempo perduto di Marcel Proust, uno dei romanzi più lunghi mai scritti.',
@@ -159,7 +161,7 @@ export const WORLD_FACTS: WorldFact[] = [
     },
   },
   {
-    year: 1922,
+    year: 1922, md: '02-02',
     title: { it: 'Esce l’Ulisse', en: 'Ulysses is published', es: 'Se publica el Ulises', fr: 'Parution d’Ulysse', de: 'Ulysses erscheint' },
     text: {
       it: 'Il 2 febbraio 1922, giorno del quarantesimo compleanno dell’autore, esce a Parigi l’Ulisse di James Joyce, stampato dalla libreria Shakespeare and Company.',
@@ -170,7 +172,7 @@ export const WORLD_FACTS: WorldFact[] = [
     },
   },
   {
-    year: 1925,
+    year: 1925, md: '04-10',
     title: { it: 'Esce Il grande Gatsby', en: 'The Great Gatsby is published', es: 'Se publica El gran Gatsby', fr: 'Parution de Gatsby le Magnifique', de: 'Der große Gatsby erscheint' },
     text: {
       it: 'Il 10 aprile 1925 F. Scott Fitzgerald pubblica Il grande Gatsby, il racconto dell’America degli anni Venti tra feste, ricchezza e illusioni.',
@@ -181,7 +183,7 @@ export const WORLD_FACTS: WorldFact[] = [
     },
   },
   {
-    year: 1937,
+    year: 1937, md: '09-21',
     title: { it: 'Esce Lo Hobbit', en: 'The Hobbit is published', es: 'Se publica El hobbit', fr: 'Parution du Hobbit', de: 'Der Hobbit erscheint' },
     text: {
       it: 'Il 21 settembre 1937 J. R. R. Tolkien pubblica Lo Hobbit: nasce così il viaggio di Bilbo Baggins, che apre la strada al Signore degli Anelli.',
@@ -192,7 +194,7 @@ export const WORLD_FACTS: WorldFact[] = [
     },
   },
   {
-    year: 1943,
+    year: 1943, md: '04-06',
     title: { it: 'Il Piccolo Principe', en: 'The Little Prince', es: 'El principito', fr: 'Le Petit Prince', de: 'Der kleine Prinz' },
     text: {
       it: 'Il 6 aprile 1943 esce a New York Il Piccolo Principe di Antoine de Saint-Exupéry, uno dei libri più tradotti al mondo.',
@@ -203,7 +205,7 @@ export const WORLD_FACTS: WorldFact[] = [
     },
   },
   {
-    year: 1949,
+    year: 1949, md: '06-08',
     title: { it: 'Esce 1984', en: 'Nineteen Eighty-Four is published', es: 'Se publica 1984', fr: 'Parution de 1984', de: '1984 erscheint' },
     text: {
       it: 'L’8 giugno 1949 George Orwell pubblica 1984, il romanzo sul Grande Fratello che ha dato al linguaggio parole come “neolingua” e “bispensiero”.',
@@ -214,7 +216,7 @@ export const WORLD_FACTS: WorldFact[] = [
     },
   },
   {
-    year: 1954,
+    year: 1954, md: '07-29',
     title: { it: 'Esce La Compagnia dell’Anello', en: 'The Fellowship of the Ring is published', es: 'Se publica La Comunidad del Anillo', fr: 'Parution de La Communauté de l’Anneau', de: 'Die Gefährten erscheint' },
     text: {
       it: 'Il 29 luglio 1954 esce La Compagnia dell’Anello, il primo volume del Signore degli Anelli di J. R. R. Tolkien.',
@@ -236,7 +238,7 @@ export const WORLD_FACTS: WorldFact[] = [
     },
   },
   {
-    year: 1995,
+    year: 1995, md: '04-23',
     title: { it: 'Giornata mondiale del libro', en: 'World Book Day', es: 'Día Mundial del Libro', fr: 'Journée mondiale du livre', de: 'Welttag des Buches' },
     text: {
       it: 'Nel 1995 l’UNESCO sceglie il 23 aprile come Giornata mondiale del libro e del diritto d’autore, oggi celebrata in moltissimi paesi.',
@@ -247,7 +249,7 @@ export const WORLD_FACTS: WorldFact[] = [
     },
   },
   {
-    year: 1997,
+    year: 1997, md: '06-26',
     title: { it: 'Esce Harry Potter', en: 'Harry Potter is published', es: 'Se publica Harry Potter', fr: 'Parution de Harry Potter', de: 'Harry Potter erscheint' },
     text: {
       it: 'Il 26 giugno 1997 esce nel Regno Unito Harry Potter e la pietra filosofale di J. K. Rowling: la tiratura iniziale è di poche centinaia di copie.',
@@ -425,7 +427,5 @@ export const WORLD_FACTS: WorldFact[] = [
 ];
 
 export function pickFactOfTheDay(now: Date = new Date()): WorldFact {
-  const start = new Date(now.getFullYear(), 0, 0);
-  const dayOfYear = Math.floor((now.getTime() - start.getTime()) / 86400000);
-  return WORLD_FACTS[dayOfYear % WORLD_FACTS.length];
+  return pickFactByDate(WORLD_FACTS, OGGI as unknown as AutoFacts, now) as WorldFact;
 }
